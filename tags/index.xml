@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>Tags on 橙琳</title>
+        <link>https://orinnge.com/tags/</link>
+        <description>Recent content in Tags on 橙琳</description>
+        <generator>Hugo -- gohugo.io</generator>
+        <language>zh-cn</language>
+        <copyright>橙琳Rinn</copyright>
+        <lastBuildDate>Sat, 09 Nov 2024 03:40:28 +0800</lastBuildDate><atom:link href="https://orinnge.com/tags/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>测试</title>
+        <link>https://orinnge.com/tags/%E6%B5%8B%E8%AF%95/</link>
+        <pubDate>Fri, 08 Nov 2024 15:30:32 +0800</pubDate>
+        
+        <guid>https://orinnge.com/tags/%E6%B5%8B%E8%AF%95/</guid>
+        <description></description>
+        </item>
+        
+    </channel>
+</rss>

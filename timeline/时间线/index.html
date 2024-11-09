@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-cn" dir="ltr">
+    <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="更新日志\r20241107 试用了hugo，感觉投文章的方式还有博客的可自定义性太戳中我了，决定使用hugo。 20241106 Wordpress文章的markdown转换不是很理想，无奈之下删除容器，转投试用Halo。因为之前搭建出问题经验颇多，原理理解的比较到位，稍微修改了一下配置参数，成功搭建。 20241105 解决一系列初期建站遇到的问题，在Wordpress、Typecho、Hexo、Hugo各种框架和相应的各种主题间犹豫不定，选定的每种主题都有一些小细节想要自己修改但大多数情况修改失败感觉浪费了很多时间的懊恼。最终暂时选定Wordpress的LoLiMeow主题，感觉其代码优化的非常流畅，并且美化效果比较喜欢而且可自定义（代码以及资源替换方面）的方式比较多。但是Wordpress原生不支持Markdown语法非常的不方便（好在Obsidian有上传Wordpress的插件，一般我的笔记会先记录在Obsidian上）。所谓未料胜、先料败，因此打算再建一个Hugo框架的博客，当作自己的镜像站，出问题了就Hugo顶上，暂定主题为stack，想要的功能基本都有，且一直在更新。 20241101 成功用Docker-compose搭好环境（Nginx+Mysql+PHP），暂定Wordpress框架（因为看issue里Typecho作者好像没有精力更新），Docker环境使得整个文件夹也方便备份。 20241031 日常折腾的时候，看到初之音博客，受Mikusa大佬的启发，打算自己也建一个博客用来整理自己四处折腾的知识，不用每次打算推翻重新做的时候，再从头开始找资料，所以当即开始查资料准备建站。 ">
+<title></title>
+
+<link rel='canonical' href='http://localhost:1313/timeline/%E6%97%B6%E9%97%B4%E7%BA%BF/'>
+
+<link rel="stylesheet" href="/scss/style.min.b9c8156d464c343bdacaf14a871581fb94cbbdb9dd5cbce4ba017361187cc930.css"><meta property='og:title' content="">
+<meta property='og:description' content="更新日志\r20241107 试用了hugo，感觉投文章的方式还有博客的可自定义性太戳中我了，决定使用hugo。 20241106 Wordpress文章的markdown转换不是很理想，无奈之下删除容器，转投试用Halo。因为之前搭建出问题经验颇多，原理理解的比较到位，稍微修改了一下配置参数，成功搭建。 20241105 解决一系列初期建站遇到的问题，在Wordpress、Typecho、Hexo、Hugo各种框架和相应的各种主题间犹豫不定，选定的每种主题都有一些小细节想要自己修改但大多数情况修改失败感觉浪费了很多时间的懊恼。最终暂时选定Wordpress的LoLiMeow主题，感觉其代码优化的非常流畅，并且美化效果比较喜欢而且可自定义（代码以及资源替换方面）的方式比较多。但是Wordpress原生不支持Markdown语法非常的不方便（好在Obsidian有上传Wordpress的插件，一般我的笔记会先记录在Obsidian上）。所谓未料胜、先料败，因此打算再建一个Hugo框架的博客，当作自己的镜像站，出问题了就Hugo顶上，暂定主题为stack，想要的功能基本都有，且一直在更新。 20241101 成功用Docker-compose搭好环境（Nginx+Mysql+PHP），暂定Wordpress框架（因为看issue里Typecho作者好像没有精力更新），Docker环境使得整个文件夹也方便备份。 20241031 日常折腾的时候，看到初之音博客，受Mikusa大佬的启发，打算自己也建一个博客用来整理自己四处折腾的知识，不用每次打算推翻重新做的时候，再从头开始找资料，所以当即开始查资料准备建站。 ">
+<meta property='og:url' content='http://localhost:1313/timeline/%E6%97%B6%E9%97%B4%E7%BA%BF/'>
+<meta property='og:site_name' content='橙琳'>
+<meta property='og:type' content='article'><meta property='article:section' content='Timeline' />
+<meta name="twitter:title" content="">
+<meta name="twitter:description" content="更新日志\r20241107 试用了hugo，感觉投文章的方式还有博客的可自定义性太戳中我了，决定使用hugo。 20241106 Wordpress文章的markdown转换不是很理想，无奈之下删除容器，转投试用Halo。因为之前搭建出问题经验颇多，原理理解的比较到位，稍微修改了一下配置参数，成功搭建。 20241105 解决一系列初期建站遇到的问题，在Wordpress、Typecho、Hexo、Hugo各种框架和相应的各种主题间犹豫不定，选定的每种主题都有一些小细节想要自己修改但大多数情况修改失败感觉浪费了很多时间的懊恼。最终暂时选定Wordpress的LoLiMeow主题，感觉其代码优化的非常流畅，并且美化效果比较喜欢而且可自定义（代码以及资源替换方面）的方式比较多。但是Wordpress原生不支持Markdown语法非常的不方便（好在Obsidian有上传Wordpress的插件，一般我的笔记会先记录在Obsidian上）。所谓未料胜、先料败，因此打算再建一个Hugo框架的博客，当作自己的镜像站，出问题了就Hugo顶上，暂定主题为stack，想要的功能基本都有，且一直在更新。 20241101 成功用Docker-compose搭好环境（Nginx+Mysql+PHP），暂定Wordpress框架（因为看issue里Typecho作者好像没有精力更新），Docker环境使得整个文件夹也方便备份。 20241031 日常折腾的时候，看到初之音博客，受Mikusa大佬的启发，打算自己也建一个博客用来整理自己四处折腾的知识，不用每次打算推翻重新做的时候，再从头开始找资料，所以当即开始查资料准备建站。 ">
+    <link rel="shortcut icon" href="/favicon.ico" />
+
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column compact"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        
+            
+            <figure class="site-avatar">
+                <a href="/">
+                
+                    
+                    
+                    
+                        
+                        <img src="/img/avatar_hu13739649187745961479.png" width="300"
+                            height="300" class="site-logo" loading="lazy" alt="Avatar">
+                    
+                
+                </a>
+                
+            </figure>
+            
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">橙琳</a></h1>
+            <h2 class="site-description"></h2>
+        </div>
+    </header><ol class="menu" id="main-menu">
+        
+        
+        
+        <li  class='current' >
+            <a href='/timeline/%E6%97%B6%E9%97%B4%E7%BA%BF/' >
+                
+                
+                
+                <span>时光</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>暗色模式</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    
+
+            <main class="main full-width">
+    <article class="main-article">
+    <header class="article-header">
+
+    <div class="article-details">
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/timeline/%E6%97%B6%E9%97%B4%E7%BA%BF/"></a>
+        </h2>
+    
+        
+    </div>
+
+    
+    
+    
+    
+    <footer class="article-time">
+        
+
+        
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                <time class="article-time--reading">
+                    阅读时长: 2 分钟
+                </time>
+            </div>
+        
+    </footer>
+    
+
+    
+</div>
+
+</header>
+
+    <section class="article-content">
+    
+    
+    <h3 id="更新日志">更新日志
+</h3><ul>
+<li>20241107  试用了hugo，感觉投文章的方式还有博客的可自定义性太戳中我了，决定使用hugo。</li>
+<li>20241106  Wordpress文章的markdown转换不是很理想，无奈之下删除容器，转投试用Halo。因为之前搭建出问题经验颇多，原理理解的比较到位，稍微修改了一下配置参数，成功搭建。</li>
+<li>20241105  解决一系列初期建站遇到的问题，在Wordpress、Typecho、Hexo、Hugo各种框架和相应的各种主题间犹豫不定，选定的每种主题都有一些小细节想要自己修改但大多数情况修改失败感觉浪费了很多时间的懊恼。最终暂时选定Wordpress的<a class="link" href="https://www.boxmoe.com/468.html"  target="_blank" rel="noopener"
+    >LoLiMeow主题</a>，感觉其代码优化的非常流畅，并且美化效果比较喜欢而且可自定义（代码以及资源替换方面）的方式比较多。但是Wordpress原生不支持Markdown语法非常的不方便（好在Obsidian有上传Wordpress的插件，一般我的笔记会先记录在Obsidian上）。所谓未料胜、先料败，因此打算再建一个Hugo框架的博客，当作自己的镜像站，出问题了就Hugo顶上，暂定主题为<a class="link" href="https://github.com/CaiJimmy/hugo-theme-stack"  target="_blank" rel="noopener"
+    >stack</a>，想要的功能基本都有，且一直在更新。</li>
+<li>20241101  成功用Docker-compose搭好环境（Nginx+Mysql+PHP），暂定Wordpress框架（因为看issue里Typecho作者好像没有精力更新），Docker环境使得整个文件夹也方便备份。</li>
+<li>20241031  日常折腾的时候，看到<a class="link" href="https://www.himiku.com/"  target="_blank" rel="noopener"
+    >初之音</a>博客，受Mikusa大佬的启发，打算自己也建一个博客用来整理自己四处折腾的知识，不用每次打算推翻重新做的时候，再从头开始找资料，所以当即开始查资料准备建站。</li>
+</ul>
+
+</section>
+
+
+    <footer class="article-footer">
+    
+
+    </footer>
+
+
+    
+</article>
+
+    
+
+    
+
+     
+    
+        
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+        2024 橙琳
+    </section>
+    
+    <section class="powerby">
+        使用 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> 构建 <br />
+        主题 <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="3.29.0">Stack</a></b> 由 <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a> 设计
+    </section>
+</footer>
+
+
+    
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+    
+    <div class="pswp__bg"></div>
+
+    
+    <div class="pswp__scroll-wrap">
+
+        
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+                
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                
+                
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div><script 
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.js"integrity="sha256-ePwmChbbvXbsO02lbM3HoHbSHTHFAeChekF1xKJdleo="crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe-ui-default.min.js"integrity="sha256-UKkzOn/w1mBxRmLLGrSeyB4e1xbrp4xylgAWb3M42pU="crossorigin="anonymous"
+                defer
+                >
+            </script><link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/default-skin/default-skin.min.css"crossorigin="anonymous"
+            ><link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.css"crossorigin="anonymous"
+            >
+
+            </main>
+        </div>
+        <script 
+                src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
+                
+                >
+            </script><script type="text/javascript" src="/ts/main.968e851f351ac5242a9baaad347b9bb62465d2ff267a0e40382516e9000b485d.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+    </body>
+</html>

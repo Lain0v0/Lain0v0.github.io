@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>Timelines on 橙琳</title>
+        <link>http://localhost:1313/timeline/</link>
+        <description>Recent content in Timelines on 橙琳</description>
+        <generator>Hugo -- gohugo.io</generator>
+        <language>zh-cn</language>
+        <copyright>橙琳</copyright><atom:link href="http://localhost:1313/timeline/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title></title>
+        <link>http://localhost:1313/timeline/%E6%97%B6%E9%97%B4%E7%BA%BF/</link>
+        <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+        
+        <guid>http://localhost:1313/timeline/%E6%97%B6%E9%97%B4%E7%BA%BF/</guid>
+        <description>&lt;h3 id=&#34;更新日志&#34;&gt;更新日志
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;20241107  试用了hugo，感觉投文章的方式还有博客的可自定义性太戳中我了，决定使用hugo。&lt;/li&gt;
+&lt;li&gt;20241106  Wordpress文章的markdown转换不是很理想，无奈之下删除容器，转投试用Halo。因为之前搭建出问题经验颇多，原理理解的比较到位，稍微修改了一下配置参数，成功搭建。&lt;/li&gt;
+&lt;li&gt;20241105  解决一系列初期建站遇到的问题，在Wordpress、Typecho、Hexo、Hugo各种框架和相应的各种主题间犹豫不定，选定的每种主题都有一些小细节想要自己修改但大多数情况修改失败感觉浪费了很多时间的懊恼。最终暂时选定Wordpress的&lt;a class=&#34;link&#34; href=&#34;https://www.boxmoe.com/468.html&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;LoLiMeow主题&lt;/a&gt;，感觉其代码优化的非常流畅，并且美化效果比较喜欢而且可自定义（代码以及资源替换方面）的方式比较多。但是Wordpress原生不支持Markdown语法非常的不方便（好在Obsidian有上传Wordpress的插件，一般我的笔记会先记录在Obsidian上）。所谓未料胜、先料败，因此打算再建一个Hugo框架的博客，当作自己的镜像站，出问题了就Hugo顶上，暂定主题为&lt;a class=&#34;link&#34; href=&#34;https://github.com/CaiJimmy/hugo-theme-stack&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;stack&lt;/a&gt;，想要的功能基本都有，且一直在更新。&lt;/li&gt;
+&lt;li&gt;20241101  成功用Docker-compose搭好环境（Nginx+Mysql+PHP），暂定Wordpress框架（因为看issue里Typecho作者好像没有精力更新），Docker环境使得整个文件夹也方便备份。&lt;/li&gt;
+&lt;li&gt;20241031  日常折腾的时候，看到&lt;a class=&#34;link&#34; href=&#34;https://www.himiku.com/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;初之音&lt;/a&gt;博客，受Mikusa大佬的启发，打算自己也建一个博客用来整理自己四处折腾的知识，不用每次打算推翻重新做的时候，再从头开始找资料，所以当即开始查资料准备建站。&lt;/li&gt;
+&lt;/ul&gt;</description>
+        </item>
+        
+    </channel>
+</rss>
