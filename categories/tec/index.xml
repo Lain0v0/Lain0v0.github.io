@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>技术 on 橙琳</title>
+        <link>https://orinnge.com/categories/tec/</link>
+        <description>Recent content in 技术 on 橙琳</description>
+        <generator>Hugo -- gohugo.io</generator>
+        <language>zh-cn</language>
+        <copyright>橙琳Rinn</copyright><atom:link href="https://orinnge.com/categories/tec/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>个人博客搭建（Wordpress、Halo）</title>
+        <link>https://orinnge.com/posts/dynamic-blog-setup/</link>
+        <pubDate>Mon, 11 Nov 2024 19:08:07 +0800</pubDate>
+        
+        <guid>https://orinnge.com/posts/dynamic-blog-setup/</guid>
+        <description>&lt;img src="https://orinnge.com/posts/dynamic-blog-setup/title.webp" alt="Featured image of post 个人博客搭建（Wordpress、Halo）" /&gt;&lt;p&gt;日常折腾时，受&lt;a class=&#34;link&#34; href=&#34;https://www.himiku.com/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;初之音&lt;/a&gt;大佬的博客的启发，想着自己也可以搭建一个用来整合知识，这样就不用每过一段时间想更新或重新建立一遍曾经搭建好的东西的时候，再从头开始查找资料，甚至书签里保存的网页资料再也打不开。&lt;/p&gt;
+&lt;p&gt;想到就做，查阅各种资料和视频后，综合来看比较推崇的有Wordpress、Typecho、Halo、Hexo、Hugo，这五款博客框架。前三款是动态博客，后两款是静态博客，区别可以参考&lt;a class=&#34;link&#34; href=&#34;https://hugo.matrixcore.top/hugo/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;ʕ•ᴥ•ʔ Bear Blog&lt;/a&gt;。由于大佬用的是Typecho，我想玩点不一样的，所以最先的使用目标是用户数最多，教程最丰富的Worpress。&lt;/p&gt;</description>
+        </item>
+        
+    </channel>
+</rss>

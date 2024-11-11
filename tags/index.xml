@@ -7,7 +7,31 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>橙琳Rinn</copyright>
-        <lastBuildDate>Sat, 09 Nov 2024 03:40:28 +0800</lastBuildDate><atom:link href="https://orinnge.com/tags/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Mon, 11 Nov 2024 19:53:57 +0800</lastBuildDate><atom:link href="https://orinnge.com/tags/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>Docker</title>
+        <link>https://orinnge.com/tags/docker/</link>
+        <pubDate>Mon, 11 Nov 2024 19:08:07 +0800</pubDate>
+        
+        <guid>https://orinnge.com/tags/docker/</guid>
+        <description></description>
+        </item>
+        <item>
+        <title>Nginx</title>
+        <link>https://orinnge.com/tags/nginx/</link>
+        <pubDate>Mon, 11 Nov 2024 19:08:07 +0800</pubDate>
+        
+        <guid>https://orinnge.com/tags/nginx/</guid>
+        <description></description>
+        </item>
+        <item>
+        <title>建站</title>
+        <link>https://orinnge.com/tags/%E5%BB%BA%E7%AB%99/</link>
+        <pubDate>Mon, 11 Nov 2024 19:08:07 +0800</pubDate>
+        
+        <guid>https://orinnge.com/tags/%E5%BB%BA%E7%AB%99/</guid>
+        <description></description>
+        </item>
+        <item>
         <title>测试</title>
         <link>https://orinnge.com/tags/%E6%B5%8B%E8%AF%95/</link>
         <pubDate>Fri, 08 Nov 2024 15:30:32 +0800</pubDate>

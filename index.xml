@@ -7,6 +7,17 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>橙琳Rinn</copyright><atom:link href="https://orinnge.com/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>个人博客搭建（Wordpress、Halo）</title>
+        <link>https://orinnge.com/posts/dynamic-blog-setup/</link>
+        <pubDate>Mon, 11 Nov 2024 19:08:07 +0800</pubDate>
+        
+        <guid>https://orinnge.com/posts/dynamic-blog-setup/</guid>
+        <description>&lt;img src="https://orinnge.com/posts/dynamic-blog-setup/title.webp" alt="Featured image of post 个人博客搭建（Wordpress、Halo）" /&gt;&lt;p&gt;日常折腾时，受&lt;a class=&#34;link&#34; href=&#34;https://www.himiku.com/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;初之音&lt;/a&gt;大佬的博客的启发，想着自己也可以搭建一个用来整合知识，这样就不用每过一段时间想更新或重新建立一遍曾经搭建好的东西的时候，再从头开始查找资料，甚至书签里保存的网页资料再也打不开。&lt;/p&gt;
+&lt;p&gt;想到就做，查阅各种资料和视频后，综合来看比较推崇的有Wordpress、Typecho、Halo、Hexo、Hugo，这五款博客框架。前三款是动态博客，后两款是静态博客，区别可以参考&lt;a class=&#34;link&#34; href=&#34;https://hugo.matrixcore.top/hugo/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;ʕ•ᴥ•ʔ Bear Blog&lt;/a&gt;。由于大佬用的是Typecho，我想玩点不一样的，所以最先的使用目标是用户数最多，教程最丰富的Worpress。&lt;/p&gt;</description>
+        </item>
+        <item>
         <title>这是一个测试文章</title>
         <link>https://orinnge.com/posts/test/</link>
         <pubDate>Fri, 08 Nov 2024 15:30:32 +0800</pubDate>
@@ -77,46 +88,17 @@
     &gt;Jimmy&lt;/a&gt; 设计&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h2 id=&#34;更新日志&#34;&gt;&lt;a href=&#34;#%e6%9b%b4%e6%96%b0%e6%97%a5%e5%bf%97&#34; class=&#34;header-anchor&#34;&gt;&lt;/a&gt;更新日志
-&lt;/h2&gt;&lt;!-- raw HTML omitted --&gt;
-&lt;!-- raw HTML omitted --&gt;
-&lt;!-- raw HTML omitted --&gt;
-&lt;table&gt;
-  &lt;thead&gt;
-      &lt;tr&gt;
-          &lt;th&gt;日期&lt;/th&gt;
-          &lt;th&gt;说明&lt;/th&gt;
-      &lt;/tr&gt;
-  &lt;/thead&gt;
-  &lt;tbody&gt;
-      &lt;tr&gt;
-          &lt;td&gt;&lt;strong&gt;20241109&lt;/strong&gt;&lt;/td&gt;
-          &lt;td&gt;修改了字体、时间显示、图标样式、友链样式、页面布局&lt;/td&gt;
-      &lt;/tr&gt;
-      &lt;tr&gt;
-          &lt;td&gt;&lt;strong&gt;20241107&lt;/strong&gt;&lt;/td&gt;
-          &lt;td&gt;试用了hugo，感觉投文章的方式还有博客的可自定义性太戳中我了，决定使用hugo&lt;/td&gt;
-      &lt;/tr&gt;
-      &lt;tr&gt;
-          &lt;td&gt;&lt;strong&gt;20241106&lt;/strong&gt;&lt;/td&gt;
-          &lt;td&gt;Wordpress文章的markdown转换不是很理想，无奈之下删除容器，转投试用Halo。因为之前搭建出问题经验颇多，原理理解的比较到位，稍微修改了一下配置参数，成功搭建&lt;/td&gt;
-      &lt;/tr&gt;
-      &lt;tr&gt;
-          &lt;td&gt;&lt;strong&gt;20241105&lt;/strong&gt;&lt;/td&gt;
-          &lt;td&gt;解决一系列初期建站遇到的问题，在Wordpress、Typecho、Hexo、Hugo各种框架和相应的各种主题间犹豫不定，选定的每种主题都有一些小细节想要自己修改但大多数情况修改失败感觉浪费了很多时间的懊恼。最终暂时选定Wordpress的&lt;a class=&#34;link&#34; href=&#34;https://www.boxmoe.com/468.html&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;20241109&lt;/strong&gt;　修改了字体、时间显示、图标样式、友链样式、页面布局。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;20241107&lt;/strong&gt;　试用了hugo，感觉投文章的方式还有博客的可自定义性太戳中我了，决定使用hugo。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;20241106&lt;/strong&gt;　Wordpress文章的markdown转换不是很理想，无奈之下删除容器，转投试用Halo。因为之前搭建出问题经验颇多，原理理解的比较到位，稍微修改了一下配置参数，成功搭建。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;20241105&lt;/strong&gt;　解决一系列初期建站遇到的问题，在Wordpress、Typecho、Hexo、Hugo各种框架和相应的各种主题间犹豫不定，选定的每种主题都有一些小细节想要自己修改但大多数情况修改失败感觉浪费了很多时间的懊恼。最终暂时选定Wordpress的&lt;a class=&#34;link&#34; href=&#34;https://www.boxmoe.com/468.html&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;LoLiMeow主题&lt;/a&gt;，感觉其代码优化的非常流畅，并且美化效果比较喜欢而且可自定义（代码以及资源替换方面）的方式比较多。但是Wordpress原生不支持Markdown语法非常的不方便（好在Obsidian有上传Wordpress的插件，一般我的笔记会先记录在Obsidian上）。所谓未料胜、先料败，因此打算再建一个Hugo框架的博客，当作自己的镜像站，出问题了就Hugo顶上，暂定主题为&lt;a class=&#34;link&#34; href=&#34;https://github.com/CaiJimmy/hugo-theme-stack&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
-    &gt;stack&lt;/a&gt;，想要的功能基本都有，且一直在更新&lt;/td&gt;
-      &lt;/tr&gt;
-      &lt;tr&gt;
-          &lt;td&gt;&lt;strong&gt;20241101&lt;/strong&gt;&lt;/td&gt;
-          &lt;td&gt;成功用Docker-compose搭好环境（Nginx+Mysql+PHP），暂定Wordpress框架（因为看issue里Typecho作者好像没有精力更新），Docker环境使得整个文件夹也方便备份&lt;/td&gt;
-      &lt;/tr&gt;
-      &lt;tr&gt;
-          &lt;td&gt;&lt;strong&gt;20241031&lt;/strong&gt;&lt;/td&gt;
-          &lt;td&gt;日常折腾的时候，看到&lt;a class=&#34;link&#34; href=&#34;https://www.himiku.com/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
-    &gt;初之音&lt;/a&gt;博客，受Mikusa大佬的启发，打算自己也建一个博客用来整理自己四处折腾的知识，不用每次打算推翻重新做的时候，再从头开始找资料，所以当即开始查资料准备建站&lt;/td&gt;
-      &lt;/tr&gt;
-  &lt;/tbody&gt;
-&lt;/table&gt;</description>
+    &gt;stack&lt;/a&gt;，想要的功能基本都有，且一直在更新。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;20241101&lt;/strong&gt;　成功用Docker-compose搭好环境（Nginx+Mysql+PHP），暂定Wordpress框架（因为看issue里Typecho作者好像没有精力更新），Docker环境使得整个文件夹也方便备份。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;20241031&lt;/strong&gt;　日常折腾的时候，看到&lt;a class=&#34;link&#34; href=&#34;https://www.himiku.com/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;初之音&lt;/a&gt;博客，受Mikusa大佬的启发，打算自己也建一个博客用来整理自己四处折腾的知识，不用每次打算推翻重新做的时候，再从头开始找资料，所以当即开始查资料准备建站。&lt;/li&gt;
+&lt;/ul&gt;</description>
         </item>
         <item>
         <title>关于我</title>

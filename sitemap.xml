@@ -2,11 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://orinnge.com/tags/docker/</loc>
+    <lastmod>2024-11-11T19:53:57+08:00</lastmod>
+  </url><url>
+    <loc>https://orinnge.com/tags/nginx/</loc>
+    <lastmod>2024-11-11T19:53:57+08:00</lastmod>
+  </url><url>
     <loc>https://orinnge.com/post/</loc>
-    <lastmod>2024-11-09T03:40:28+08:00</lastmod>
+    <lastmod>2024-11-11T19:53:57+08:00</lastmod>
   </url><url>
     <loc>https://orinnge.com/tags/</loc>
-    <lastmod>2024-11-09T03:40:28+08:00</lastmod>
+    <lastmod>2024-11-11T19:53:57+08:00</lastmod>
+  </url><url>
+    <loc>https://orinnge.com/posts/dynamic-blog-setup/</loc>
+    <lastmod>2024-11-11T19:53:57+08:00</lastmod>
+  </url><url>
+    <loc>https://orinnge.com/tags/%E5%BB%BA%E7%AB%99/</loc>
+    <lastmod>2024-11-11T19:53:57+08:00</lastmod>
   </url><url>
     <loc>https://orinnge.com/tags/%E6%B5%8B%E8%AF%95/</loc>
     <lastmod>2024-11-09T03:40:28+08:00</lastmod>
@@ -15,7 +27,7 @@
     <lastmod>2024-11-09T03:40:28+08:00</lastmod>
   </url><url>
     <loc>https://orinnge.com/page/</loc>
-    <lastmod>2024-11-10T04:41:35+08:00</lastmod>
+    <lastmod>2024-11-11T20:02:21+08:00</lastmod>
   </url><url>
     <loc>https://orinnge.com/archives/</loc>
     <lastmod>2024-11-08T02:00:12+08:00</lastmod>
@@ -24,7 +36,7 @@
     <lastmod>2024-11-07T01:24:37+08:00</lastmod>
   </url><url>
     <loc>https://orinnge.com/timeline/</loc>
-    <lastmod>2024-11-09T15:50:03+08:00</lastmod>
+    <lastmod>2024-11-11T20:02:21+08:00</lastmod>
   </url><url>
     <loc>https://orinnge.com/categories/blog/</loc>
     <lastmod>2024-11-09T03:02:02+08:00</lastmod>
@@ -37,6 +49,9 @@
   </url><url>
     <loc>https://orinnge.com/about/</loc>
     <lastmod>2024-11-10T04:41:35+08:00</lastmod>
+  </url><url>
+    <loc>https://orinnge.com/categories/tec/</loc>
+    <lastmod>2024-11-11T19:47:21+08:00</lastmod>
   </url><url>
     <loc>https://orinnge.com/search/</loc>
     <lastmod>2024-11-07T19:33:03+08:00</lastmod>
