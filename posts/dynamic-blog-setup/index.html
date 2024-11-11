@@ -10,7 +10,7 @@
 <meta property='og:description' content="本文介绍了如何通过云服务器主机，使用Docker-compose搭建Wordpress、Halo个人博客网站">
 <meta property='og:url' content='https://orinnge.com/posts/dynamic-blog-setup/'>
 <meta property='og:site_name' content='琳琳小屋'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:tag' content='建站' /><meta property='article:tag' content='Docker' /><meta property='article:tag' content='Nginx' /><meta property='article:published_time' content='2024-11-11T19:08:07&#43;08:00'/><meta property='article:modified_time' content='2024-11-11T19:53:57&#43;08:00'/><meta property='og:image' content='https://orinnge.com/posts/dynamic-blog-setup/title.webp' />
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:tag' content='建站' /><meta property='article:tag' content='Docker' /><meta property='article:tag' content='Nginx' /><meta property='article:published_time' content='2024-11-11T19:08:07&#43;08:00'/><meta property='article:modified_time' content='2024-11-12T02:30:19&#43;08:00'/><meta property='og:image' content='https://orinnge.com/posts/dynamic-blog-setup/title.webp' />
 <meta name="twitter:title" content="个人博客搭建（Wordpress、Halo）">
 <meta name="twitter:description" content="本文介绍了如何通过云服务器主机，使用Docker-compose搭建Wordpress、Halo个人博客网站"><meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content='https://orinnge.com/posts/dynamic-blog-setup/title.webp' />
@@ -484,8 +484,9 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3</span><span>cd web
 </span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4</span><span>mkdir certs
 </span></span></code></pre></div><h3 id="申请证书"><a href="#%e7%94%b3%e8%af%b7%e8%af%81%e4%b9%a6" class="header-anchor"></a>申请证书
-</h3><p>为域名申请证书，域名需要有证书才能使用https访问。可以为多个域名申请同一个证书并存在同一个路径下，这里是存在<code>/home/web/cert</code>里</p>
-<p>acme.sh会自动创建定时任务每60天重新申请一次证书，非常方便，更多用法可以去<a class="link" href="https://github.com/acmesh-official/acme.sh"  target="_blank" rel="noopener"
+</h3><p>为域名申请证书，域名需要有证书才能使用https访问，先安装<code>acme.sh</code></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>curl https://get.acme.sh | sh
+</span></span></code></pre></div><p>可以为多个域名申请同一个证书并存在同一个路径下，这里是存在<code>/home/web/cert</code>里，acme.sh会自动创建定时任务每60天重新申请一次证书，非常方便，更多用法可以去<a class="link" href="https://github.com/acmesh-official/acme.sh"  target="_blank" rel="noopener"
     >acme.sh</a></p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>~/.acme.sh/acme.sh --register-account -m 你的邮箱 --issue -d 你的域名1号 -d 你的域名2号 -d 你的域名3号  --standalone --key-file /home/web/certs/key.pem --cert-file /home/web/certs/cert.pem  --force
 </span></span></code></pre></div><h2 id="wordpress搭建"><a href="#wordpress%e6%90%ad%e5%bb%ba" class="header-anchor"></a>Wordpress搭建
@@ -828,7 +829,7 @@
 
 
         <span>
-            最后更新于 2024-11-11 19:53 CST
+            最后更新于 2024-11-12 02:30 CST
         </span>
     </section></footer>
 
@@ -843,6 +844,51 @@
      
     
         
+    <script src="//cdn.jsdelivr.net/npm/twikoo@1.6.39/dist/twikoo.all.min.js"></script>
+<div id="tcomment"></div>
+<style>
+    .twikoo {
+        background-color: var(--card-background);
+        border-radius: var(--card-border-radius);
+        box-shadow: var(--shadow-l1);
+        padding: var(--card-padding);
+    }
+    :root[data-scheme="dark"] {
+        --twikoo-body-text-color-main: rgba(255, 255, 255, 0.9);
+        --twikoo-body-text-color: rgba(255, 255, 255, 0.7);
+    }
+    .twikoo .el-input-group__prepend,
+    .twikoo .tk-action-icon,
+    .twikoo .tk-submit-action-icon,
+    .twikoo .tk-time,
+    .twikoo .tk-comments-no,
+    .twikoo .tk-comments-count {
+        color: var(--twikoo-body-text-color);
+    }
+    .twikoo .el-input__inner,
+    .twikoo .el-textarea__inner,
+    .twikoo .tk-preview-container,
+    .twikoo .tk-content,
+    .twikoo .tk-nick,
+    .twikoo .tk-send {
+        color: var(--twikoo-body-text-color-main);
+    }
+    .twikoo .el-button{
+        color: var(--twikoo-body-text-color)!important;
+    }
+    .twikoo .el-input__count {
+        color: var(--twikoo-body-text-color) !important;
+    }
+    .OwO .OwO-body {
+        background-color: var(--body-background) !important;
+        color: var(--body-text-color) !important;
+    }
+</style><script>
+    twikoo.init({
+        envId: 'https:\/\/comments.orinnge.com\/',
+        el: '#tcomment',})
+</script>
+
     
 
     <footer class="site-footer">
