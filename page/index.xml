@@ -7,7 +7,7 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>橙琳Rinn</copyright>
-        <lastBuildDate>Wed, 13 Nov 2024 04:01:06 +0800</lastBuildDate><atom:link href="https://orinnge.com/page/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Thu, 14 Nov 2024 02:23:33 +0800</lastBuildDate><atom:link href="https://orinnge.com/page/index.xml" rel="self" type="application/rss+xml" /><item>
         <title>归档</title>
         <link>https://orinnge.com/archives/</link>
         <pubDate>Tue, 05 Nov 2024 00:00:00 +0800</pubDate>
@@ -38,6 +38,7 @@
 &lt;/ul&gt;
 &lt;h2 id=&#34;更新日志&#34;&gt;&lt;a href=&#34;#%e6%9b%b4%e6%96%b0%e6%97%a5%e5%bf%97&#34; class=&#34;header-anchor&#34;&gt;&lt;/a&gt;更新日志
 &lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;20241114&lt;/strong&gt;　细化了各部分字体大小、字重，页面布局，关闭自动播放，增加可折叠块&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;20241112&lt;/strong&gt;　更新了评论系统，添加了邮件通知&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;20241109&lt;/strong&gt;　修改了字体、时间显示、图标样式、友链样式、页面布局。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;20241107&lt;/strong&gt;　试用了hugo，感觉投文章的方式还有博客的可自定义性太戳中我了，决定使用hugo。&lt;/li&gt;

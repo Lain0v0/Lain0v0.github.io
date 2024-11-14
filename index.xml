@@ -7,6 +7,46 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>橙琳Rinn</copyright><atom:link href="https://orinnge.com/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>用了几年的公网ip被偷偷停用了</title>
+        <link>https://orinnge.com/posts/public-ip/</link>
+        <pubDate>Fri, 15 Nov 2024 03:20:32 +0800</pubDate>
+        
+        <guid>https://orinnge.com/posts/public-ip/</guid>
+        <description>&lt;h2 id=&#34;碎碎念&#34;&gt;&lt;a href=&#34;#%e7%a2%8e%e7%a2%8e%e5%bf%b5&#34; class=&#34;header-anchor&#34;&gt;&lt;/a&gt;碎碎念
+&lt;/h2&gt;&lt;p&gt;起因是，正在开心研究博客的评论系统的时候，需要保存一个密码，发现&lt;code&gt;Bitwarden&lt;/code&gt;却一直在转圈加载。之前因为证书过期也出现这种情况，我没有在意，日常去查看群晖的证书目录、检查&lt;code&gt;acme.sh&lt;/code&gt;容器，发现均正常运行。&lt;/p&gt;
+&lt;p&gt;思考了一会，又猜测可能是ddns没有正确的更新到域名上去，于是又去域名控制台查看更新情况。&lt;br&gt;
+&lt;img src=&#34;https://orinnge.com/posts/public-ip/%E8%A7%A3%E6%9E%90%E5%85%AC%E7%BD%91ip.webp&#34;
+	width=&#34;520&#34;
+	height=&#34;188&#34;
+	srcset=&#34;https://orinnge.com/posts/public-ip/%E8%A7%A3%E6%9E%90%E5%85%AC%E7%BD%91ip_hu11660077552823229409.webp 480w, https://orinnge.com/posts/public-ip/%E8%A7%A3%E6%9E%90%E5%85%AC%E7%BD%91ip_hu13284411097620915141.webp 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;解析公网ip&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;276&#34;
+		data-flex-basis=&#34;663px&#34;
+	
+&gt;&lt;/p&gt;
+&lt;p&gt;查询到的值，和搜索自身ip查到值是一样的，这就很令人纳闷了。&lt;/p&gt;
+&lt;p&gt;于是我又想，难道因为我用的运营商的DNS，被污染了？于是打算换DNSpod试试。然而，正在我打算换，进入路由器后台的时候，发现&lt;br&gt;
+&lt;img src=&#34;https://orinnge.com/posts/public-ip/WanIP.webp&#34;
+	width=&#34;322&#34;
+	height=&#34;147&#34;
+	srcset=&#34;https://orinnge.com/posts/public-ip/WanIP_hu8924491264055637894.webp 480w, https://orinnge.com/posts/public-ip/WanIP_hu8275362934504960333.webp 1024w&#34;
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;WanIP&#34;
+	
+	
+		class=&#34;gallery-image&#34; 
+		data-flex-grow=&#34;219&#34;
+		data-flex-basis=&#34;525px&#34;
+	
+&gt;&lt;/p&gt;</description>
+        </item>
+        <item>
         <title>个人博客搭建（Wordpress、Halo）</title>
         <link>https://orinnge.com/posts/dynamic-blog-setup/</link>
         <pubDate>Mon, 11 Nov 2024 19:08:07 +0800</pubDate>
@@ -28,6 +68,9 @@
 &lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;带序列的呢&lt;/li&gt;
 &lt;/ul&gt;
+&lt;details style=&#34;border-radius:4px;border:1px dashed rgba(187, 181, 181, 0.712);&#34;&gt;
+    这是要被折叠的内容
+&lt;/details&gt;
 &lt;h3 id=&#34;中标题&#34;&gt;&lt;a href=&#34;#%e4%b8%ad%e6%a0%87%e9%a2%98&#34; class=&#34;header-anchor&#34;&gt;&lt;/a&gt;中标题
 &lt;/h3&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34;&gt; 1&lt;/span&gt;&lt;span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;from&lt;/span&gt; typing &lt;span style=&#34;color:#f92672&#34;&gt;import&lt;/span&gt; Iterator
 &lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span style=&#34;white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f&#34;&gt; 2&lt;/span&gt;&lt;span&gt;
@@ -54,7 +97,7 @@
 
 
 &lt;div class=&#34;video-wrapper&#34;&gt;
-    &lt;iframe src=&#34;https://player.bilibili.com/player.html?as_wide=1&amp;amp;high_quality=1&amp;amp;page=PART_NUMBER&amp;bvid=BV1SV4y1q7TL&#34;
+    &lt;iframe src=&#34;https://player.bilibili.com/player.html?as_wide=1&amp;amp;autoplay=0&amp;amp;high_quality=1&amp;amp;page=PART_NUMBER&amp;bvid=BV1SV4y1q7TL&#34;
             scrolling=&#34;no&#34;
             frameborder=&#34;no&#34;
             framespacing=&#34;0&#34;
@@ -94,6 +137,7 @@
 &lt;/ul&gt;
 &lt;h2 id=&#34;更新日志&#34;&gt;&lt;a href=&#34;#%e6%9b%b4%e6%96%b0%e6%97%a5%e5%bf%97&#34; class=&#34;header-anchor&#34;&gt;&lt;/a&gt;更新日志
 &lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;20241114&lt;/strong&gt;　细化了各部分字体大小、字重，页面布局，关闭自动播放，增加可折叠块&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;20241112&lt;/strong&gt;　更新了评论系统，添加了邮件通知&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;20241109&lt;/strong&gt;　修改了字体、时间显示、图标样式、友链样式、页面布局。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;20241107&lt;/strong&gt;　试用了hugo，感觉投文章的方式还有博客的可自定义性太戳中我了，决定使用hugo。&lt;/li&gt;

@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="zh-cn" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="吐槽了公网ip被偷偷收回并且艰难找不回的经历，并且介绍了通过openSSL让内网ip使用https的方法">
+<meta name="keywords" content="公网IP,OpenSSL,Bitwarden,群晖Nas"><title>用了几年的公网ip被偷偷停用了</title>
+
+<link rel='canonical' href='https://orinnge.com/posts/public-ip/'>
+
+<link rel="stylesheet" href="/scss/style.min.7189d61aade409f61eb8a91a2e90253a7bf1cfb6038f57cb02875d7960bf5897.css"><meta property='og:title' content="用了几年的公网ip被偷偷停用了">
+<meta property='og:description' content="吐槽了公网ip被偷偷收回并且艰难找不回的经历，并且介绍了通过openSSL让内网ip使用https的方法">
+<meta property='og:url' content='https://orinnge.com/posts/public-ip/'>
+<meta property='og:site_name' content='琳琳小屋'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:tag' content='Nas' /><meta property='article:published_time' content='2024-11-15T03:20:32&#43;08:00'/><meta property='article:modified_time' content='2024-11-15T03:57:07&#43;08:00'/>
+<meta name="twitter:title" content="用了几年的公网ip被偷偷停用了">
+<meta name="twitter:description" content="吐槽了公网ip被偷偷收回并且艰难找不回的经历，并且介绍了通过openSSL让内网ip使用https的方法">
+    <link rel="shortcut icon" href="/favicon.ico" />
+<style>
+     
+    :root {
+        --article-font-family: "Noto Serif SC", var(--base-font-family);
+    }
+</style>
+
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200..900&display=swap";
+    
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+    
+        document.head.appendChild(customFont);
+    }());
+</script>
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        
+            
+            <figure class="site-avatar">
+                <a href="/">
+                
+                    
+                    
+                    
+                        
+                        <img src="/img/avatar_hu5928561108179281214.webp" width="300"
+                            height="300" class="site-logo" loading="lazy" alt="Avatar">
+                    
+                
+                </a>
+                
+                    <span class="emoji">🍊</span>
+                
+            </figure>
+            
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">琳琳小屋</a></h1>
+            <h2 class="site-description">橙琳就爱瞎折腾！</h2>
+        </div>
+    </header><ol class="menu-social">
+            
+                <li>
+                    <a 
+                        href='https://space.bilibili.com/1999650'
+                        target="_blank"
+                        title="好久没有投稿啦！"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-brand-bilibili"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 10a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4v-6z" /><path d="M8 3l2 3" /><path d="M16 3l-2 3" /><path d="M9 13v-2" /><path d="M15 11v2" /></svg>
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='mailto:rinn@orinnge.com'
+                        target="_blank"
+                        title="点击发射"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-mail"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z" /><path d="M3 7l9 6l9 -6" /></svg>
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://github.com/Lain0v0'
+                        target="_blank"
+                        title="里面什么都没有"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+        </ol><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <polyline points="5 12 3 12 12 3 21 12 19 12" />
+  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+</svg>
+
+
+
+                
+                <span>主页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/archives/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+                
+                <span>归档</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/search/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+                
+                <span>搜索</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/links/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+                
+                <span>链接</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-sun"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" /></svg>
+                        <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-moon-stars"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" /><path d="M17 4a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2" /><path d="M19 11h2m-1 -1v2" /></svg>
+                        <span>夜间模式</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">目录</h2>
+        
+        <div class="widget--toc">
+            <nav id="TableOfContents">
+  <ol>
+    <li><a href="#碎碎念">碎碎念</a></li>
+    <li><a href="#openssl">OpenSSL</a>
+      <ol>
+        <li><a href="#前期准备">前期准备</a></li>
+        <li><a href="#制作证书">制作证书</a></li>
+      </ol>
+    </li>
+    <li><a href="#给nas内网地址加入证书">给Nas内网地址加入证书</a>
+      <ol>
+        <li><a href="#webui通过https访问">WebUI通过https访问</a></li>
+        <li><a href="#拓展">拓展</a></li>
+      </ol>
+    </li>
+    <li><a href="#参考资料">参考资料</a></li>
+  </ol>
+</nav>
+        </div>
+    </section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <header class="article-header">
+
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            <a href="/categories/tec/" >
+                技术
+            </a>
+        
+            <a href="/categories/daily/" >
+                日常
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/posts/public-ip/">用了几年的公网ip被偷偷停用了</a>
+        </h2>
+    
+        
+        <h3 class="article-subtitle">
+            吐槽了公网ip被偷偷收回并且艰难找不回的经历，并且介绍了通过openSSL让内网ip使用https的方法
+        </h3>
+        
+    </div>
+
+    
+    
+    
+    
+    <footer class="article-time">
+        
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published">2024-11-15</time>
+            </div>
+        
+
+        
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                <time class="article-time--reading">
+                    阅读时长: 6 分钟
+                </time>
+            </div>
+        
+    </footer>
+    
+
+    
+</div>
+
+</header>
+
+    <section class="article-content">
+    
+    
+    <h2 id="碎碎念"><a href="#%e7%a2%8e%e7%a2%8e%e5%bf%b5" class="header-anchor"></a>碎碎念
+</h2><p>起因是，正在开心研究博客的评论系统的时候，需要保存一个密码，发现<code>Bitwarden</code>却一直在转圈加载。之前因为证书过期也出现这种情况，我没有在意，日常去查看群晖的证书目录、检查<code>acme.sh</code>容器，发现均正常运行。</p>
+<p>思考了一会，又猜测可能是ddns没有正确的更新到域名上去，于是又去域名控制台查看更新情况。<br>
+<img src="/posts/public-ip/%E8%A7%A3%E6%9E%90%E5%85%AC%E7%BD%91ip.webp"
+	width="520"
+	height="188"
+	srcset="/posts/public-ip/%E8%A7%A3%E6%9E%90%E5%85%AC%E7%BD%91ip_hu11660077552823229409.webp 480w, /posts/public-ip/%E8%A7%A3%E6%9E%90%E5%85%AC%E7%BD%91ip_hu13284411097620915141.webp 1024w"
+	loading="lazy"
+	
+		alt="解析公网ip"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="276"
+		data-flex-basis="663px"
+	
+></p>
+<p>查询到的值，和搜索自身ip查到值是一样的，这就很令人纳闷了。</p>
+<p>于是我又想，难道因为我用的运营商的DNS，被污染了？于是打算换DNSpod试试。然而，正在我打算换，进入路由器后台的时候，发现<br>
+<img src="/posts/public-ip/WanIP.webp"
+	width="322"
+	height="147"
+	srcset="/posts/public-ip/WanIP_hu8924491264055637894.webp 480w, /posts/public-ip/WanIP_hu8275362934504960333.webp 1024w"
+	loading="lazy"
+	
+		alt="WanIP"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="219"
+		data-flex-basis="525px"
+	
+></p>
+<p>这是什么奇怪的IP地址？查询后发现IP地址显示的位置距离我十万八千里，于是恍然大悟， <strong>我被偷偷变成内网了！</strong></p>
+<p>这不能忍啊，愤怒的拨打电信10000的客服电话：“您好…”“人工服务”，“业务繁忙…”“人工服务”，“您可以先查流量…”“人工服务”<br>
+<details style="border-radius:4px;border:1px dashed rgba(187, 181, 181, 0.712);">
+    <ul>
+<li>
+<p>客服1</p>
+<ul>
+<li>“家庭网络不可以申请公网ip”<br>
+“我用了几年了，这两天突然这样的”</li>
+<li>“好的，我帮您设置了，请重新拨号连接”<br>
+“好的，我试试”</li>
+<li>“请问还有什么能帮到您的，结束后按两个1好评”<br>
+「路由器还在重启拨号中，心想这么干脆，应该没问题吧，给了两个1」</li>
+</ul>
+<p>结果还是在内网</p>
+</li>
+<li>
+<p>客服2</p>
+<ul>
+<li>“我看已经帮您设置了公网”<br>
+“我这里显示还是在内网中啊？！”</li>
+<li>“我这里帮您开启公网双zan”<br>
+「没听清zan是什么，也不知道什么是公网双zan，先答应吧」<br>
+“好的，我先重新拨号试试”</li>
+<li>在拨号中…“请问还有什么能帮到您的，结束后按两个1好评”<br>
+「还想让她等一下的，话还没说出口已经是两个1的系统提示了」</li>
+<li>「这回应该解决了吧，先给两个1吧，顺便查了下<code>公网双z</code>」<br>
+<em>靠联想词搜索，原来是<code>公网双栈</code>，有说法是ipv4和ipv6同时公网，又有说法是ipv4内网、ipv6公网，还有说法是开启了ipv6会让ipv4只有内网。</em></li>
+</ul>
+<p>重新拨号完，依旧是内网ip，开启ipv6，获取不到任何地址，一片空白</p>
+</li>
+<li>
+<p>客服3</p>
+<ul>
+<li>“我这里看已经帮您设置了公网双zan”<br>
+“可是我这里ip显示并没有在公网啊？”</li>
+<li>“这是ipv6的公网，您要开启ipv6”<br>
+“我开启了ipv6，显示一片空白，并且我是想要ipv4的公网，之前一直都有的”</li>
+<li>避开ipv4的问题没有回答，“您好，这边帮您切换到了公网单zan，您再拨号试试”<br>
+“好的，我再试试”</li>
+<li>在拨号中…“请问还有什么能帮到您的，结束后按两个1好评”，立马又是系统提示音</li>
+<li>「这回总该解决了吧，于是又给了两个1」</li>
+</ul>
+<p>重新拨号完，这回终于不是内网ip了，是 <strong>联机中断！</strong> 重启路由、重启光猫， <strong>联机中断！</strong></p>
+</li>
+<li>
+<p>客服4</p>
+<ul>
+<li>“已经帮您设置了公网”<br>
+“这次不是公网，是网都没有了。”</li>
+<li>“已经帮您上报，给您运维师傅的联系电话，可以打电话联系”<br>
+“好的，谢谢”</li>
+<li>「我不忍心还是扣了两个1」</li>
+<li>去打了运维的电话，折腾了半天终于电脑拨号恢复了网络，但是依旧连ipv6都没有，因为天很晚了，说要上门查看</li>
+</ul>
+<p>两天过去…中途只有回访的电话，没有运维上门的电话</p>
+</li>
+<li>
+<p>客服5</p>
+<ul>
+<li>“已经是ipv6的公网单栈，不需要开通的。”<br>
+“什么是公网单栈，什么是公网双栈啊？”</li>
+<li>“稍等我查一下，不好意思，系统里也没有具体解释”</li>
+</ul>
+<p>再打给运维，沟通后说师傅很忙要问问有没有时间，然后直接挂断电话再没有回音。（我寻思原来不是你上门啊？）</p>
+</li>
+</ul>
+
+</details></p>
+<p>折腾了好几天，PC端拨号也试验过，情况是不仅公网ipv4没有，甚至ipv6都没有，只能怀疑是光猫有问题，运维上门修也联系不上。</p>
+<p>如果半个月内还没有回音，那就去投诉了，给足他们时间，再好说话的脾气也被磨没了，😡</p>
+<p><strong>既然如此，那就只能先想办法没公网的情况下解决问题了</strong></p>
+<h2 id="openssl"><a href="#openssl" class="header-anchor"></a>OpenSSL
+</h2><p>由于基本只在家用，所以就在想有没有办法直接给IP地址加上SSL证书，搜索后发现不少人也有类似问题。可以使用<a class="link" href="https://slproweb.com/products/Win32OpenSSL.html"  target="_blank" rel="noopener"
+    >OpenSSL</a>制作自签名证书，来给内网加上https。</p>
+<h3 id="前期准备"><a href="#%e5%89%8d%e6%9c%9f%e5%87%86%e5%a4%87" class="header-anchor"></a>前期准备
+</h3><ol>
+<li>先去<a class="link" href="https://slproweb.com/products/Win32OpenSSL.html"  target="_blank" rel="noopener"
+    >OpenSSL</a>官网下载并安装对应系统的安装包，<code>Light</code>版已经足够大多数人使用。</li>
+<li>Windows搜索<code>环境变量</code>→<code>编辑账户的环境变量</code>→在<code>Path</code>中添加OpenSSL安装位置的<code>bin</code>文件夹进入环境变量，例如我添加的路径是<code>C:\Program Files\OpenSSL-Win64\bin</code>，方便随时调用。</li>
+<li>在想存放证书文件的文件夹，按<code>Shift+鼠标右键</code>→<code>在此处打开Powershell窗口</code></li>
+</ol>
+<h3 id="制作证书"><a href="#%e5%88%b6%e4%bd%9c%e8%af%81%e4%b9%a6" class="header-anchor"></a>制作证书
+</h3><p>生成私钥，<code>private</code>可以改成任意名字。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>openssl genpkey -algorithm RSA -out private.key
+</span></span></code></pre></div><p>使用刚刚生成的私钥，生成证书签名请求（CSR）。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>openssl req -new -key private.key -out csr.pem
+</span></span></code></pre></div><p>会提示需要提供一些信息，分别是<code>国</code>、<code>省</code>、<code>市</code>、<code>企业</code>、<code>部门</code>、<code>域名</code>、<code>邮件</code>、<code>密码</code>、<code>可选公司</code>，可以随意填写，我只在域名填了Nas的IP地址，其他都是乱写的。</p>
+<p>使用CSR和私钥生成自签名证书，我直接申请了100年。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>openssl req -x509 -days 36500 -key private.key -in csr.pem -out certificate.crt
+</span></span></code></pre></div><p>这样，证书相关的操作就完成了。</p>
+<h2 id="给nas内网地址加入证书"><a href="#%e7%bb%99nas%e5%86%85%e7%bd%91%e5%9c%b0%e5%9d%80%e5%8a%a0%e5%85%a5%e8%af%81%e4%b9%a6" class="header-anchor"></a>给Nas内网地址加入证书
+</h2><p>我使用的是群晖Nas，所以以群晖为例子来设置，其他Nas应该大同小异。</p>
+<p>进入<code>控制面板</code>-<code>安全性</code>-<code>证书</code>-<code>新增</code>-<code>新增新证书</code>-<code>导入证书</code>，将<code>.key</code>文件加入私钥、<code>.crt</code>文件加入证书，点击<code>确定</code>。<br>
+<img src="/posts/public-ip/%E5%AF%BC%E5%85%A5%E8%AF%81%E4%B9%A6.webp"
+	width="630"
+	height="532"
+	srcset="/posts/public-ip/%E5%AF%BC%E5%85%A5%E8%AF%81%E4%B9%A6_hu6033663136453607868.webp 480w, /posts/public-ip/%E5%AF%BC%E5%85%A5%E8%AF%81%E4%B9%A6_hu17946054158652700603.webp 1024w"
+	loading="lazy"
+	
+		alt="导入证书"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="118"
+		data-flex-basis="284px"
+	
+></p>
+<p>100年的证书就成功添加上去了，然后点击<code>设置</code>，设定证书的使用范围,我将所有的都改成了自签证书。<br>
+<img src="/posts/public-ip/%E9%85%8D%E7%BD%AE%E8%8C%83%E5%9B%B4.webp"
+	width="364"
+	height="144"
+	srcset="/posts/public-ip/%E9%85%8D%E7%BD%AE%E8%8C%83%E5%9B%B4_hu17093626965998952864.webp 480w, /posts/public-ip/%E9%85%8D%E7%BD%AE%E8%8C%83%E5%9B%B4_hu14391235461340993304.webp 1024w"
+	loading="lazy"
+	
+		alt="配置范围"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="252"
+		data-flex-basis="606px"
+	
+></p>
+<p>打开浏览器网页，输入<code>https://NasIP地址/</code> 测试效果，会提示不安全，无所谓，反正是在内网，仍然进入就行了。<br>
+<img src="/posts/public-ip/https%E6%8F%90%E7%A4%BA.webp"
+	width="280"
+	height="83"
+	srcset="/posts/public-ip/https%E6%8F%90%E7%A4%BA_hu5868083418726283024.webp 480w, /posts/public-ip/https%E6%8F%90%E7%A4%BA_hu5837485943448456396.webp 1024w"
+	loading="lazy"
+	
+		alt="https提示"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="337"
+		data-flex-basis="809px"
+	
+></p>
+<p>内网Nas通过https成功访问。</p>
+<h3 id="webui通过https访问"><a href="#webui%e9%80%9a%e8%bf%87https%e8%ae%bf%e9%97%ae" class="header-anchor"></a>WebUI通过https访问
+</h3><p>以Bitwarden为例（因为官方硬性要求WebUI使用https才能使用，如果是安卓客户端，反而可以直接用http登录），如果直接使用<code>https://内网IP:端口</code>的方式会发现无法连接。</p>
+<p>可以进入<code>控制面板</code>-<code>登录门户</code>-<code>高级</code>-<code>反向代理服务器</code>，添加反向代理。 来源是要访问的https端口，目的地是Bitwarden的自己设定的容器端口。<br>
+<img src="/posts/public-ip/%E5%8F%8D%E5%90%91%E4%BB%A3%E7%90%86.webp"
+	width="582"
+	height="552"
+	srcset="/posts/public-ip/%E5%8F%8D%E5%90%91%E4%BB%A3%E7%90%86_hu4560244623377391873.webp 480w, /posts/public-ip/%E5%8F%8D%E5%90%91%E4%BB%A3%E7%90%86_hu11280515148929858572.webp 1024w"
+	loading="lazy"
+	
+		alt="反向代理"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="105"
+		data-flex-basis="253px"
+	
+><br>
+可以发现主机名不让填IP，然而，其实可以不填，直接确定就好。</p>
+<p>这时输入<code>https://内网IP:1111</code>就能访问<code>http://内网IP:2222</code>的Bitwarden的WebUI界面了。</p>
+<h3 id="拓展"><a href="#%e6%8b%93%e5%b1%95" class="header-anchor"></a>拓展
+</h3><p>其他部署的项目也都可以用类似方法，比如<a class="link" href="https://tt-rss.org/"  target="_blank" rel="noopener"
+    >TinyTinyRSS</a>的订阅链接，必须是https，因此可以给<a class="link" href="https://rsshub.netlify.app/"  target="_blank" rel="noopener"
+    >RSSHub</a>也加上证书并反向代理。（然而我直接把TTRSS换成了<a class="link" href="https://miniflux.app/"  target="_blank" rel="noopener"
+    >Miniflux</a></p>
+<p>再比如Transmission老是要求身份验证，也可以换成https进入。<br>
+<img src="/posts/public-ip/transmission%E7%99%BB%E5%BD%95.webp"
+	width="309"
+	height="199"
+	srcset="/posts/public-ip/transmission%E7%99%BB%E5%BD%95_hu6190143893987641380.webp 480w, /posts/public-ip/transmission%E7%99%BB%E5%BD%95_hu767811663622014652.webp 1024w"
+	loading="lazy"
+	
+		alt="transmission登录"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="155"
+		data-flex-basis="372px"
+	
+></p>
+<p>甚至有多余闲置的域名的话，可以直接把内网IP地址解析到域名上使用，还挺好用的，哈哈。</p>
+<h2 id="参考资料"><a href="#%e5%8f%82%e8%80%83%e8%b5%84%e6%96%99" class="header-anchor"></a>参考资料
+</h2><ul>
+<li><a class="link" href="https://www.cnblogs.com/Thato/p/18311581"  target="_blank" rel="noopener"
+    >bitwarden本地搭建(无需购买SSL证书) - THATO - 博客园</a></li>
+<li><a class="link" href="https://www.ssldragon.com/zh/how-to/openssl/create-self-signed-certificate-openssl/"  target="_blank" rel="noopener"
+    >如何使用 OpenSSL 创建自签名证书 - SSL Dragon</a></li>
+</ul>
+
+</section>
+
+
+    <footer class="article-footer">
+    
+    <section class="article-tags">
+        
+            <a href="/tags/nas/">Nas</a>
+        
+    </section>
+
+
+    
+    <section class="article-copyright">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M14.5 9a3.5 4 0 1 0 0 6" />
+</svg>
+
+
+
+        <span>Licensed under CC BY-NC-SA 4.0</span>
+    </section>
+    <section class="article-lastmod">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+        <span>
+            最后更新于 2024-11-15 03:57 CST
+        </span>
+    </section></footer>
+
+
+    
+</article>
+
+    
+
+    
+
+     
+    
+        
+    <script src="//cdn.jsdelivr.net/npm/twikoo@1.6.39/dist/twikoo.all.min.js"></script>
+<div id="tcomment"></div>
+<style>
+    .twikoo {
+        background-color: var(--card-background);
+        border-radius: var(--card-border-radius);
+        box-shadow: var(--shadow-l1);
+        padding: var(--card-padding);
+    }
+    :root[data-scheme="dark"] {
+        --twikoo-body-text-color-main: rgba(255, 255, 255, 0.9);
+        --twikoo-body-text-color: rgba(255, 255, 255, 0.7);
+    }
+    .twikoo .el-input-group__prepend,
+    .twikoo .tk-action-icon,
+    .twikoo .tk-submit-action-icon,
+    .twikoo .tk-time,
+    .twikoo .tk-comments-no,
+    .twikoo .tk-comments-count {
+        color: var(--twikoo-body-text-color);
+    }
+    .twikoo .el-input__inner,
+    .twikoo .el-textarea__inner,
+    .twikoo .tk-preview-container,
+    .twikoo .tk-content,
+    .twikoo .tk-nick,
+    .twikoo .tk-send {
+        color: var(--twikoo-body-text-color-main);
+    }
+    .twikoo .el-button{
+        color: var(--twikoo-body-text-color)!important;
+    }
+    .twikoo .el-input__count {
+        color: var(--twikoo-body-text-color) !important;
+    }
+    .OwO .OwO-body {
+        background-color: var(--body-background) !important;
+        color: var(--body-text-color) !important;
+    }
+</style><script>
+    twikoo.init({
+        envId: 'https:\/\/comments.orinnge.com\/',
+        el: '#tcomment',})
+</script>
+
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+        2024 橙琳Rinn
+    </section>
+    
+    <section class="powerby">
+        
+         
+        <nav> 
+                <span><a href="/sitemap.xml">网站地图</a></span> -  
+                <span><a href="/timeline">时间线</a></span>  - 
+                <span><a href="/about">关于我</a></span>
+        </nav>主题 <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="3.29.0">Stack</a></b> 由 <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a> 设计
+         <title>Blog Run Time</title>
+
+         <div id="runtime">Love U：<span id="time"></span></div> 
+
+        <script>
+            
+            var blogStartTime = new Date("2024-11-01T18:00:00"); 
+
+            function updateRunTime() {
+                var now = new Date();
+                var runtime = now - blogStartTime;
+
+                var days = Math.floor(runtime / (1000 * 60 * 60 * 24));
+                var hours = Math.floor((runtime % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                var minutes = Math.floor((runtime % (1000 * 60 * 60)) / (1000 * 60));
+                var seconds = Math.floor((runtime % (1000 * 60)) / 1000);
+
+                var timeString = days + "d " + hours + "h " + minutes + "m "; 
+                document.getElementById("time").innerHTML = timeString;
+            }
+
+            
+            updateRunTime();
+
+            
+            setInterval(updateRunTime, 60000); 
+        </script>
+
+    </section>
+</footer>
+
+    
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+    
+    <div class="pswp__bg"></div>
+
+    
+    <div class="pswp__scroll-wrap">
+
+        
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+                
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                
+                
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div><script 
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.js"integrity="sha256-ePwmChbbvXbsO02lbM3HoHbSHTHFAeChekF1xKJdleo="crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe-ui-default.min.js"integrity="sha256-UKkzOn/w1mBxRmLLGrSeyB4e1xbrp4xylgAWb3M42pU="crossorigin="anonymous"
+                defer
+                >
+            </script><link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/default-skin/default-skin.min.css"crossorigin="anonymous"
+            ><link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.css"crossorigin="anonymous"
+            >
+
+            </main>
+        </div>
+        <script 
+                src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
+                
+                >
+            </script><script type="text/javascript" src="/ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+    </body>
+</html>
