@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://orinnge.com/archives/'>
 
-<link rel="stylesheet" href="/scss/style.min.7189d61aade409f61eb8a91a2e90253a7bf1cfb6038f57cb02875d7960bf5897.css"><meta property='og:title' content="归档">
+<link rel="stylesheet" href="/scss/style.min.6ef5d68ca4493be590f3859cfcf84067bb575d4dbf49d8e57fd571550a7a41ee.css"><meta property='og:title' content="归档">
 <meta property='og:description' content="">
 <meta property='og:url' content='https://orinnge.com/archives/'>
 <meta property='og:site_name' content='琳琳小屋'>
@@ -32,6 +32,63 @@
         document.head.appendChild(customFont);
     }());
 </script>
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css" />
+<script src="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
+
+
+
+
+<div id="back-top">
+    <a href="#top" title="回到顶部"></a>
+</div>
+<style>
+    #back-top {
+        position: fixed;
+        bottom: 30px;
+        right: 80px;
+    }
+    #back-top a {
+        width: 54px;
+        height: 54px;
+        display: block;
+        background: #ddd url(/images/back_top.svg) no-repeat center center;
+        background-color: rgba(218, 214, 214, 0.87);
+        -webkit-border-radius: 7px;
+        -moz-border-radius: 7px;
+        border-radius: 7px;
+        -webkit-transition: 1s;
+        -moz-transition: 1s;
+        transition: 1s;
+    }
+    #back-top a:hover {
+        background-color: #e88282;
+    }
+</style>
+
+<script type="text/javascript">
+    $("#back-top").hide();
+    $(document).ready(function () {
+        $(window).scroll(function () {
+            if ($(this).scrollTop() > 100) {
+                $('#back-top').fadeIn();
+            } else {
+                $('#back-top').fadeOut();
+            }
+        });
+        $('#back-top a').click(function () {
+            $('body,html').animate({
+                scrollTop: 0
+            }, 800);
+            return false;
+        });
+    });
+</script>
+
     </head>
     <body class="template-archives">
     <script>
@@ -307,6 +364,17 @@
     <div class="archives-group" id="2024">
         <h2 class="archives-date section-title"><a href="/archives/#2024">2024</a></h2>
         <div class="article-list--compact">
+            
+                <article>
+    <a href="/posts/wordpress-questions/">
+        <div class="article-details">
+            <h2 class="article-title">WordPress建站初期常见问题</h2>
+            <footer class="article-time">
+                <time datetime='2024-11-15T14:47:51&#43;08:00'>2024-11-15</time>
+            </footer>
+        </div>
+    </a>
+</article>
             
                 <article>
     <a href="/posts/public-ip/">

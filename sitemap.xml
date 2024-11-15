@@ -2,13 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://orinnge.com/tags/nas/</loc>
-    <lastmod>2024-11-15T03:57:07+08:00</lastmod>
-  </url><url>
     <loc>https://orinnge.com/post/</loc>
-    <lastmod>2024-11-15T03:57:07+08:00</lastmod>
+    <lastmod>2024-11-16T04:37:10+08:00</lastmod>
   </url><url>
     <loc>https://orinnge.com/tags/</loc>
+    <lastmod>2024-11-16T04:37:10+08:00</lastmod>
+  </url><url>
+    <loc>https://orinnge.com/posts/wordpress-questions/</loc>
+    <lastmod>2024-11-16T04:37:10+08:00</lastmod>
+  </url><url>
+    <loc>https://orinnge.com/tags/%E5%BB%BA%E7%AB%99/</loc>
+    <lastmod>2024-11-16T04:37:10+08:00</lastmod>
+  </url><url>
+    <loc>https://orinnge.com/tags/nas/</loc>
     <lastmod>2024-11-15T03:57:07+08:00</lastmod>
   </url><url>
     <loc>https://orinnge.com/posts/public-ip/</loc>
@@ -23,9 +29,6 @@
     <loc>https://orinnge.com/posts/dynamic-blog-setup/</loc>
     <lastmod>2024-11-12T02:30:19+08:00</lastmod>
   </url><url>
-    <loc>https://orinnge.com/tags/%E5%BB%BA%E7%AB%99/</loc>
-    <lastmod>2024-11-12T02:30:19+08:00</lastmod>
-  </url><url>
     <loc>https://orinnge.com/tags/%E6%B5%8B%E8%AF%95/</loc>
     <lastmod>2024-11-14T00:30:19+08:00</lastmod>
   </url><url>
@@ -33,7 +36,7 @@
     <lastmod>2024-11-14T00:30:19+08:00</lastmod>
   </url><url>
     <loc>https://orinnge.com/page/</loc>
-    <lastmod>2024-11-14T02:23:33+08:00</lastmod>
+    <lastmod>2024-11-16T01:57:37+08:00</lastmod>
   </url><url>
     <loc>https://orinnge.com/archives/</loc>
     <lastmod>2024-11-08T02:00:12+08:00</lastmod>
@@ -60,7 +63,7 @@
     <lastmod>2024-11-13T17:13:24+08:00</lastmod>
   </url><url>
     <loc>https://orinnge.com/timeline/</loc>
-    <lastmod>2024-11-14T02:23:33+08:00</lastmod>
+    <lastmod>2024-11-16T01:57:37+08:00</lastmod>
   </url><url>
     <loc>https://orinnge.com/search/</loc>
     <lastmod>2024-11-07T19:33:03+08:00</lastmod>

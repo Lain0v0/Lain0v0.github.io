@@ -6,11 +6,11 @@
 
 <link rel='canonical' href='https://orinnge.com/categories/blog/'>
 
-<link rel="stylesheet" href="/scss/style.min.7189d61aade409f61eb8a91a2e90253a7bf1cfb6038f57cb02875d7960bf5897.css"><meta property='og:title' content="Category: 博客 - 琳琳小屋">
+<link rel="stylesheet" href="/scss/style.min.6ef5d68ca4493be590f3859cfcf84067bb575d4dbf49d8e57fd571550a7a41ee.css"><meta property='og:title' content="Category: 博客 - 琳琳小屋">
 <meta property='og:description' content="记录和分享折腾、游戏、绘画的过程">
 <meta property='og:url' content='https://orinnge.com/categories/blog/'>
 <meta property='og:site_name' content='琳琳小屋'>
-<meta property='og:type' content='website'><meta property='og:updated_time' content=' 2024-11-15T03:57:07&#43;08:00 '/>
+<meta property='og:type' content='website'><meta property='og:updated_time' content=' 2024-11-16T04:37:10&#43;08:00 '/>
 <meta name="twitter:title" content="Category: 博客 - 琳琳小屋">
 <meta name="twitter:description" content="记录和分享折腾、游戏、绘画的过程"><link rel="alternate" type="application/rss&#43;xml" href="https://orinnge.com/categories/blog/index.xml">
     <link rel="shortcut icon" href="/favicon.ico" />
@@ -32,6 +32,63 @@
         document.head.appendChild(customFont);
     }());
 </script>
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css" />
+<script src="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
+
+
+
+
+<div id="back-top">
+    <a href="#top" title="回到顶部"></a>
+</div>
+<style>
+    #back-top {
+        position: fixed;
+        bottom: 30px;
+        right: 80px;
+    }
+    #back-top a {
+        width: 54px;
+        height: 54px;
+        display: block;
+        background: #ddd url(/images/back_top.svg) no-repeat center center;
+        background-color: rgba(218, 214, 214, 0.87);
+        -webkit-border-radius: 7px;
+        -moz-border-radius: 7px;
+        border-radius: 7px;
+        -webkit-transition: 1s;
+        -moz-transition: 1s;
+        transition: 1s;
+    }
+    #back-top a:hover {
+        background-color: #e88282;
+    }
+</style>
+
+<script type="text/javascript">
+    $("#back-top").hide();
+    $(document).ready(function () {
+        $(window).scroll(function () {
+            if ($(this).scrollTop() > 100) {
+                $('#back-top').fadeIn();
+            } else {
+                $('#back-top').fadeOut();
+            }
+        });
+        $('#back-top a').click(function () {
+            $('body,html').animate({
+                scrollTop: 0
+            }, 800);
+            return false;
+        });
+    });
+</script>
+
     </head>
     <body class="">
     <script>
@@ -280,7 +337,7 @@
                     <a href="/archives/#2024">
                         
                             <span class="year">2024</span>
-                            <span class="count">3</span>
+                            <span class="count">4</span>
                         
                     </a> 
                 </div>
@@ -307,11 +364,11 @@
 
     <div class="tagCloud-tags">
         
-            <a href="/categories/blog/" class="font_size_2">
+            <a href="/categories/blog/" class="font_size_3">
                 博客
             </a>
         
-            <a href="/categories/tec/" class="font_size_2">
+            <a href="/categories/tec/" class="font_size_3">
                 技术
             </a>
         
@@ -340,6 +397,10 @@
 
     <div class="tagCloud-tags">
         
+            <a href="/tags/%E5%BB%BA%E7%AB%99/" class="font_size_2">
+                建站
+            </a>
+        
             <a href="/tags/docker/" class="font_size_1">
                 Docker
             </a>
@@ -350,10 +411,6 @@
         
             <a href="/tags/nginx/" class="font_size_1">
                 Nginx
-            </a>
-        
-            <a href="/tags/%E5%BB%BA%E7%AB%99/" class="font_size_1">
-                建站
             </a>
         
             <a href="/tags/%E6%B5%8B%E8%AF%95/" class="font_size_1">
@@ -377,7 +434,7 @@
 
         <div class="section-card">
             <div class="section-details">
-                <h3 class="section-count">2 个页面</h3>
+                <h3 class="section-count">3 个页面</h3>
                 <h1 class="section-term">博客</h1>
                 
             </div>
@@ -385,6 +442,17 @@
     </header>
     
     <section class="article-list--compact">
+        
+            <article>
+    <a href="/posts/wordpress-questions/">
+        <div class="article-details">
+            <h2 class="article-title">WordPress建站初期常见问题</h2>
+            <footer class="article-time">
+                <time datetime='2024-11-15T14:47:51&#43;08:00'>2024-11-15</time>
+            </footer>
+        </div>
+    </a>
+</article>
         
             <article>
     <a href="/posts/dynamic-blog-setup/">

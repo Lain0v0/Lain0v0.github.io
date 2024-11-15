@@ -7,7 +7,31 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>橙琳Rinn</copyright>
-        <lastBuildDate>Tue, 12 Nov 2024 02:30:19 +0800</lastBuildDate><atom:link href="https://orinnge.com/tags/%E5%BB%BA%E7%AB%99/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Sat, 16 Nov 2024 04:37:10 +0800</lastBuildDate><atom:link href="https://orinnge.com/tags/%E5%BB%BA%E7%AB%99/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>WordPress建站初期常见问题</title>
+        <link>https://orinnge.com/posts/wordpress-questions/</link>
+        <pubDate>Fri, 15 Nov 2024 14:47:51 +0800</pubDate>
+        
+        <guid>https://orinnge.com/posts/wordpress-questions/</guid>
+        <description>&lt;h2 id=&#34;自带插件不能删除&#34;&gt;&lt;a href=&#34;#%e8%87%aa%e5%b8%a6%e6%8f%92%e4%bb%b6%e4%b8%8d%e8%83%bd%e5%88%a0%e9%99%a4&#34; class=&#34;header-anchor&#34;&gt;&lt;/a&gt;自带插件不能删除
+&lt;/h2&gt;&lt;p&gt;ssh进入服务器，输入（&lt;code&gt;/home/web&lt;/code&gt;为安装路径）:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;echo &amp;#34;define(&amp;#39;FS_METHOD&amp;#39;, &amp;#39;direct&amp;#39;);&amp;#34; &amp;gt;&amp;gt; /home/web/html/wp-config.php
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;redis报错连接不上&#34;&gt;&lt;a href=&#34;#redis%e6%8a%a5%e9%94%99%e8%bf%9e%e6%8e%a5%e4%b8%8d%e4%b8%8a&#34; class=&#34;header-anchor&#34;&gt;&lt;/a&gt;redis报错连接不上
+&lt;/h2&gt;&lt;p&gt;ssh服务器，输入（&lt;code&gt;/home/web&lt;/code&gt;为安装路径）：&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;echo &amp;#34;define(&amp;#39;WP_REDIS_HOST&amp;#39;, &amp;#39;redis&amp;#39;); define(&amp;#39;WP_REDIS_PORT&amp;#39;, &amp;#39;6379&amp;#39;);&amp;#34; &amp;gt;&amp;gt; /home/web/html/wp-config.php
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;文章页面404&#34;&gt;&lt;a href=&#34;#%e6%96%87%e7%ab%a0%e9%a1%b5%e9%9d%a2404&#34; class=&#34;header-anchor&#34;&gt;&lt;/a&gt;文章页面404
+&lt;/h2&gt;&lt;p&gt;触发原因是固定链接修改后，同时发布文章会显示 &lt;strong&gt;wordpress网站发布失败：此响应不是合法的JSON响应&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;nginx添加伪静态配置规则，在https，server{ } 大括号里面添加下面的代码：&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;location / {
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;try_files $uri $uri/ /index.php?$args;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;# Add trailing slash to */wp-admin requests.
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;rewrite /wp-admin$ $scheme://$host$uri/ permanent;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;主题上传失败&#34;&gt;&lt;a href=&#34;#%e4%b8%bb%e9%a2%98%e4%b8%8a%e4%bc%a0%e5%a4%b1%e8%b4%a5&#34; class=&#34;header-anchor&#34;&gt;&lt;/a&gt;主题上传失败
+&lt;/h2&gt;&lt;p&gt;表现为 &lt;strong&gt;上传的文件大小超过 php.ini 文件中定义的 upload_max_filesize 值&lt;/strong&gt;&lt;/p&gt;</description>
+        </item>
+        <item>
         <title>个人博客搭建（Wordpress、Halo）</title>
         <link>https://orinnge.com/posts/dynamic-blog-setup/</link>
         <pubDate>Mon, 11 Nov 2024 19:08:07 +0800</pubDate>

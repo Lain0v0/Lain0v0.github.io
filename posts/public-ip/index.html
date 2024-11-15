@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://orinnge.com/posts/public-ip/'>
 
-<link rel="stylesheet" href="/scss/style.min.7189d61aade409f61eb8a91a2e90253a7bf1cfb6038f57cb02875d7960bf5897.css"><meta property='og:title' content="用了几年的公网ip被偷偷停用了">
+<link rel="stylesheet" href="/scss/style.min.6ef5d68ca4493be590f3859cfcf84067bb575d4dbf49d8e57fd571550a7a41ee.css"><meta property='og:title' content="用了几年的公网ip被偷偷停用了">
 <meta property='og:description' content="吐槽了公网ip被偷偷收回并且艰难找不回的经历，并且介绍了通过openSSL让内网ip使用https的方法">
 <meta property='og:url' content='https://orinnge.com/posts/public-ip/'>
 <meta property='og:site_name' content='琳琳小屋'>
@@ -32,6 +32,63 @@
         document.head.appendChild(customFont);
     }());
 </script>
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css" />
+<script src="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
+
+
+
+
+<div id="back-top">
+    <a href="#top" title="回到顶部"></a>
+</div>
+<style>
+    #back-top {
+        position: fixed;
+        bottom: 30px;
+        right: 80px;
+    }
+    #back-top a {
+        width: 54px;
+        height: 54px;
+        display: block;
+        background: #ddd url(/images/back_top.svg) no-repeat center center;
+        background-color: rgba(218, 214, 214, 0.87);
+        -webkit-border-radius: 7px;
+        -moz-border-radius: 7px;
+        border-radius: 7px;
+        -webkit-transition: 1s;
+        -moz-transition: 1s;
+        transition: 1s;
+    }
+    #back-top a:hover {
+        background-color: #e88282;
+    }
+</style>
+
+<script type="text/javascript">
+    $("#back-top").hide();
+    $(document).ready(function () {
+        $(window).scroll(function () {
+            if ($(this).scrollTop() > 100) {
+                $('#back-top').fadeIn();
+            } else {
+                $('#back-top').fadeOut();
+            }
+        });
+        $('#back-top a').click(function () {
+            $('body,html').animate({
+                scrollTop: 0
+            }, 800);
+            return false;
+        });
+    });
+</script>
+
     </head>
     <body class="
     article-page
@@ -477,12 +534,12 @@
 </ol>
 <h3 id="制作证书"><a href="#%e5%88%b6%e4%bd%9c%e8%af%81%e4%b9%a6" class="header-anchor"></a>制作证书
 </h3><p>生成私钥，<code>private</code>可以改成任意名字。</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>openssl genpkey -algorithm RSA -out private.key
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">openssl genpkey -algorithm RSA -out private.key
 </span></span></code></pre></div><p>使用刚刚生成的私钥，生成证书签名请求（CSR）。</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>openssl req -new -key private.key -out csr.pem
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">openssl req -new -key private.key -out csr.pem
 </span></span></code></pre></div><p>会提示需要提供一些信息，分别是<code>国</code>、<code>省</code>、<code>市</code>、<code>企业</code>、<code>部门</code>、<code>域名</code>、<code>邮件</code>、<code>密码</code>、<code>可选公司</code>，可以随意填写，我只在域名填了Nas的IP地址，其他都是乱写的。</p>
 <p>使用CSR和私钥生成自签名证书，我直接申请了100年。</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-fallback" data-lang="fallback"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span>openssl req -x509 -days 36500 -key private.key -in csr.pem -out certificate.crt
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">openssl req -x509 -days 36500 -key private.key -in csr.pem -out certificate.crt
 </span></span></code></pre></div><p>这样，证书相关的操作就完成了。</p>
 <h2 id="给nas内网地址加入证书"><a href="#%e7%bb%99nas%e5%86%85%e7%bd%91%e5%9c%b0%e5%9d%80%e5%8a%a0%e5%85%a5%e8%af%81%e4%b9%a6" class="header-anchor"></a>给Nas内网地址加入证书
 </h2><p>我使用的是群晖Nas，所以以群晖为例子来设置，其他Nas应该大同小异。</p>
