@@ -39,36 +39,24 @@
         <description>&lt;h2 id=&#34;碎碎念&#34;&gt;&lt;a href=&#34;#%e7%a2%8e%e7%a2%8e%e5%bf%b5&#34; class=&#34;header-anchor&#34;&gt;&lt;/a&gt;碎碎念
 &lt;/h2&gt;&lt;p&gt;起因是，正在开心研究博客的评论系统的时候，需要保存一个密码，发现&lt;code&gt;Bitwarden&lt;/code&gt;却一直在转圈加载。之前因为证书过期也出现这种情况，我没有在意，日常去查看群晖的证书目录、检查&lt;code&gt;acme.sh&lt;/code&gt;容器，发现均正常运行。&lt;/p&gt;
 &lt;p&gt;思考了一会，又猜测可能是ddns没有正确的更新到域名上去，于是又去域名控制台查看更新情况。&lt;br&gt;
-&lt;img src=&#34;https://orinnge.com/posts/public-ip/%E8%A7%A3%E6%9E%90%E5%85%AC%E7%BD%91ip.webp&#34;
-	width=&#34;520&#34;
-	height=&#34;188&#34;
-	srcset=&#34;https://orinnge.com/posts/public-ip/%E8%A7%A3%E6%9E%90%E5%85%AC%E7%BD%91ip_hu11660077552823229409.webp 480w, https://orinnge.com/posts/public-ip/%E8%A7%A3%E6%9E%90%E5%85%AC%E7%BD%91ip_hu13284411097620915141.webp 1024w&#34;
-	loading=&#34;lazy&#34;
-	
-		alt=&#34;解析公网ip&#34;
-	
-	
-		class=&#34;gallery-image&#34; 
-		data-flex-grow=&#34;276&#34;
-		data-flex-basis=&#34;663px&#34;
-	
-&gt;&lt;/p&gt;
+
+
+&lt;div class=&#34;post-img-view&#34;&gt;
+&lt;a data-fancybox=&#34;gallery&#34; href=&#34;%e8%a7%a3%e6%9e%90%e5%85%ac%e7%bd%91ip.webp&#34;&gt;
+&lt;img src=&#34;%e8%a7%a3%e6%9e%90%e5%85%ac%e7%bd%91ip.webp&#34; alt=&#34;解析公网ip&#34;  /&gt;
+&lt;/a&gt;
+&lt;/div&gt;
+&lt;/p&gt;
 &lt;p&gt;查询到的值，和搜索自身ip查到值是一样的，这就很令人纳闷了。&lt;/p&gt;
 &lt;p&gt;于是我又想，难道因为我用的运营商的DNS，被污染了？于是打算换DNSpod试试。然而，正在我打算换，进入路由器后台的时候，发现&lt;br&gt;
-&lt;img src=&#34;https://orinnge.com/posts/public-ip/WanIP.webp&#34;
-	width=&#34;322&#34;
-	height=&#34;147&#34;
-	srcset=&#34;https://orinnge.com/posts/public-ip/WanIP_hu8924491264055637894.webp 480w, https://orinnge.com/posts/public-ip/WanIP_hu8275362934504960333.webp 1024w&#34;
-	loading=&#34;lazy&#34;
-	
-		alt=&#34;WanIP&#34;
-	
-	
-		class=&#34;gallery-image&#34; 
-		data-flex-grow=&#34;219&#34;
-		data-flex-basis=&#34;525px&#34;
-	
-&gt;&lt;/p&gt;</description>
+
+
+&lt;div class=&#34;post-img-view&#34;&gt;
+&lt;a data-fancybox=&#34;gallery&#34; href=&#34;WanIP.webp&#34;&gt;
+&lt;img src=&#34;WanIP.webp&#34; alt=&#34;WanIP&#34;  /&gt;
+&lt;/a&gt;
+&lt;/div&gt;
+&lt;/p&gt;</description>
         </item>
         <item>
         <title>个人博客搭建（Wordpress、Halo）</title>

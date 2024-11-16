@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://orinnge.com/posts/wordpress-questions/'>
 
-<link rel="stylesheet" href="/scss/style.min.6ef5d68ca4493be590f3859cfcf84067bb575d4dbf49d8e57fd571550a7a41ee.css"><meta property='og:title' content="WordPress建站初期常见问题">
+<link rel="stylesheet" href="/scss/style.min.5d050fde8152f5cc9da80949e57a420fcafff7ecf101bfa4bb6aaea89dae11c9.css"><meta property='og:title' content="WordPress建站初期常见问题">
 <meta property='og:description' content="自带插件不能删除\rssh进入服务器，输入（/home/web为安装路径）:\necho &#34;define(&#39;FS_METHOD&#39;, &#39;direct&#39;);&#34; &gt;&gt; /home/web/html/wp-config.php redis报错连接不上\rssh服务器，输入（/home/web为安装路径）：\necho &#34;define(&#39;WP_REDIS_HOST&#39;, &#39;redis&#39;); define(&#39;WP_REDIS_PORT&#39;, &#39;6379&#39;);&#34; &gt;&gt; /home/web/html/wp-config.php 文章页面404\r触发原因是固定链接修改后，同时发布文章会显示 wordpress网站发布失败：此响应不是合法的JSON响应\nnginx添加伪静态配置规则，在https，server{ } 大括号里面添加下面的代码：\nlocation / { try_files $uri $uri/ /index.php?$args; } # Add trailing slash to */wp-admin requests. rewrite /wp-admin$ $scheme://$host$uri/ permanent; 主题上传失败\r表现为 上传的文件大小超过 php.ini 文件中定义的 upload_max_filesize 值\n">
 <meta property='og:url' content='https://orinnge.com/posts/wordpress-questions/'>
 <meta property='og:site_name' content='琳琳小屋'>
@@ -14,6 +14,24 @@
 <meta name="twitter:title" content="WordPress建站初期常见问题">
 <meta name="twitter:description" content="自带插件不能删除\rssh进入服务器，输入（/home/web为安装路径）:\necho &#34;define(&#39;FS_METHOD&#39;, &#39;direct&#39;);&#34; &gt;&gt; /home/web/html/wp-config.php redis报错连接不上\rssh服务器，输入（/home/web为安装路径）：\necho &#34;define(&#39;WP_REDIS_HOST&#39;, &#39;redis&#39;); define(&#39;WP_REDIS_PORT&#39;, &#39;6379&#39;);&#34; &gt;&gt; /home/web/html/wp-config.php 文章页面404\r触发原因是固定链接修改后，同时发布文章会显示 wordpress网站发布失败：此响应不是合法的JSON响应\nnginx添加伪静态配置规则，在https，server{ } 大括号里面添加下面的代码：\nlocation / { try_files $uri $uri/ /index.php?$args; } # Add trailing slash to */wp-admin requests. rewrite /wp-admin$ $scheme://$host$uri/ permanent; 主题上传失败\r表现为 上传的文件大小超过 php.ini 文件中定义的 upload_max_filesize 值\n">
     <link rel="shortcut icon" href="/favicon.ico" />
+
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-JH3Z5X3LLL"></script>
+      <script>
+        var doNotTrack = false;
+        if ( false ) {
+          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+          var doNotTrack = (dnt == "1" || dnt == "yes");
+        }
+        if (!doNotTrack) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-JH3Z5X3LLL');
+        }
+      </script>
+
+
+
 <style>
      
     :root {
@@ -50,23 +68,35 @@
     #back-top {
         position: fixed;
         bottom: 30px;
-        right: 80px;
+        right: 30px;
     }
+
+    @media (max-width: 768px) {
+        #back-top {
+            bottom: 20px;
+            right: 20px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        #back-top {
+            bottom: 10px;
+            right: 10px;
+        }
+    }
+
     #back-top a {
         width: 54px;
         height: 54px;
         display: block;
-        background: #ddd url(/images/back_top.svg) no-repeat center center;
-        background-color: rgba(218, 214, 214, 0.87);
-        -webkit-border-radius: 7px;
-        -moz-border-radius: 7px;
+        background: #ddd url(/chevron-up.svg) no-repeat center center;
+        background-color: rgba(255, 255, 255, 0);
         border-radius: 7px;
-        -webkit-transition: 1s;
-        -moz-transition: 1s;
         transition: 1s;
     }
+
     #back-top a:hover {
-        background-color: #e88282;
+        background-color: #e95d00;
     }
 </style>
 
@@ -88,6 +118,8 @@
         });
     });
 </script>
+
+
 
     </head>
     <body class="
@@ -370,7 +402,7 @@
     
         
     </div>
-
+    
     
     
     
@@ -390,7 +422,6 @@
                 <time class="article-time--published">2024-11-15</time>
             </div>
         
-
         
             <div>
                 <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -410,7 +441,25 @@
     
 
     
-</div>
+    
+    </div>
+
+<style>
+.article-lastmod-warning {
+    background-color: #ffeb3b;
+    border: 1px solid #fbc02d;
+    border-radius: 5px;
+    padding: 10px 15px;
+    margin-top: 15px;
+    font-family: var(--zh-font-family);
+    font-size: 14px;
+    color: #333;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.article-lastmod-warning span {
+    font-weight: bold;
+}
+</style>
 
 </header>
 
@@ -483,20 +532,14 @@
 </span></span></code></pre></div><p>刷新下页面，上传主题文件</p>
 <h2 id="缺少一个或多个必须的模组"><a href="#%e7%bc%ba%e5%b0%91%e4%b8%80%e4%b8%aa%e6%88%96%e5%a4%9a%e4%b8%aa%e5%bf%85%e9%a1%bb%e7%9a%84%e6%a8%a1%e7%bb%84" class="header-anchor"></a>缺少一个或多个必须的模组
 </h2><p>在 <strong>工具-站点健康</strong> 里显示<br>
-<img src="/posts/wordpress-questions/%E7%BC%BA%E5%B0%91%E6%A8%A1%E7%BB%84.webp"
-	width="483"
-	height="336"
-	srcset="/posts/wordpress-questions/%E7%BC%BA%E5%B0%91%E6%A8%A1%E7%BB%84_hu3883401104890498048.webp 480w, /posts/wordpress-questions/%E7%BC%BA%E5%B0%91%E6%A8%A1%E7%BB%84_hu15279176096699197593.webp 1024w"
-	loading="lazy"
-	
-		alt="缺少模组"
-	
-	
-		class="gallery-image" 
-		data-flex-grow="143"
-		data-flex-basis="345px"
-	
-></p>
+
+
+<div class="post-img-view">
+<a data-fancybox="gallery" href="%e7%bc%ba%e5%b0%91%e6%a8%a1%e7%bb%84.webp">
+<img src="%e7%bc%ba%e5%b0%91%e6%a8%a1%e7%bb%84.webp" alt="缺少模组"  />
+</a>
+</div>
+</p>
 <p>进入容器 <strong>php：填容器名或者镜像ID</strong> 容器</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">docker exec -it php /bin/bash
 </span></span></code></pre></div><p>输入<code>php -m</code>，查看当前的扩展模块，不出意外的是没有：</p>

@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://orinnge.com/posts/public-ip/'>
 
-<link rel="stylesheet" href="/scss/style.min.6ef5d68ca4493be590f3859cfcf84067bb575d4dbf49d8e57fd571550a7a41ee.css"><meta property='og:title' content="用了几年的公网ip被偷偷停用了">
+<link rel="stylesheet" href="/scss/style.min.5d050fde8152f5cc9da80949e57a420fcafff7ecf101bfa4bb6aaea89dae11c9.css"><meta property='og:title' content="用了几年的公网ip被偷偷停用了">
 <meta property='og:description' content="吐槽了公网ip被偷偷收回并且艰难找不回的经历，并且介绍了通过openSSL让内网ip使用https的方法">
 <meta property='og:url' content='https://orinnge.com/posts/public-ip/'>
 <meta property='og:site_name' content='琳琳小屋'>
@@ -14,6 +14,24 @@
 <meta name="twitter:title" content="用了几年的公网ip被偷偷停用了">
 <meta name="twitter:description" content="吐槽了公网ip被偷偷收回并且艰难找不回的经历，并且介绍了通过openSSL让内网ip使用https的方法">
     <link rel="shortcut icon" href="/favicon.ico" />
+
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-JH3Z5X3LLL"></script>
+      <script>
+        var doNotTrack = false;
+        if ( false ) {
+          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+          var doNotTrack = (dnt == "1" || dnt == "yes");
+        }
+        if (!doNotTrack) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-JH3Z5X3LLL');
+        }
+      </script>
+
+
+
 <style>
      
     :root {
@@ -50,23 +68,35 @@
     #back-top {
         position: fixed;
         bottom: 30px;
-        right: 80px;
+        right: 30px;
     }
+
+    @media (max-width: 768px) {
+        #back-top {
+            bottom: 20px;
+            right: 20px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        #back-top {
+            bottom: 10px;
+            right: 10px;
+        }
+    }
+
     #back-top a {
         width: 54px;
         height: 54px;
         display: block;
-        background: #ddd url(/images/back_top.svg) no-repeat center center;
-        background-color: rgba(218, 214, 214, 0.87);
-        -webkit-border-radius: 7px;
-        -moz-border-radius: 7px;
+        background: #ddd url(/chevron-up.svg) no-repeat center center;
+        background-color: rgba(255, 255, 255, 0);
         border-radius: 7px;
-        -webkit-transition: 1s;
-        -moz-transition: 1s;
         transition: 1s;
     }
+
     #back-top a:hover {
-        background-color: #e88282;
+        background-color: #e95d00;
     }
 </style>
 
@@ -88,6 +118,8 @@
         });
     });
 </script>
+
+
 
     </head>
     <body class="
@@ -370,7 +402,7 @@
         </h3>
         
     </div>
-
+    
     
     
     
@@ -390,7 +422,6 @@
                 <time class="article-time--published">2024-11-15</time>
             </div>
         
-
         
             <div>
                 <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -410,7 +441,25 @@
     
 
     
-</div>
+    
+    </div>
+
+<style>
+.article-lastmod-warning {
+    background-color: #ffeb3b;
+    border: 1px solid #fbc02d;
+    border-radius: 5px;
+    padding: 10px 15px;
+    margin-top: 15px;
+    font-family: var(--zh-font-family);
+    font-size: 14px;
+    color: #333;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.article-lastmod-warning span {
+    font-weight: bold;
+}
+</style>
 
 </header>
 
@@ -420,36 +469,24 @@
     <h2 id="碎碎念"><a href="#%e7%a2%8e%e7%a2%8e%e5%bf%b5" class="header-anchor"></a>碎碎念
 </h2><p>起因是，正在开心研究博客的评论系统的时候，需要保存一个密码，发现<code>Bitwarden</code>却一直在转圈加载。之前因为证书过期也出现这种情况，我没有在意，日常去查看群晖的证书目录、检查<code>acme.sh</code>容器，发现均正常运行。</p>
 <p>思考了一会，又猜测可能是ddns没有正确的更新到域名上去，于是又去域名控制台查看更新情况。<br>
-<img src="/posts/public-ip/%E8%A7%A3%E6%9E%90%E5%85%AC%E7%BD%91ip.webp"
-	width="520"
-	height="188"
-	srcset="/posts/public-ip/%E8%A7%A3%E6%9E%90%E5%85%AC%E7%BD%91ip_hu11660077552823229409.webp 480w, /posts/public-ip/%E8%A7%A3%E6%9E%90%E5%85%AC%E7%BD%91ip_hu13284411097620915141.webp 1024w"
-	loading="lazy"
-	
-		alt="解析公网ip"
-	
-	
-		class="gallery-image" 
-		data-flex-grow="276"
-		data-flex-basis="663px"
-	
-></p>
+
+
+<div class="post-img-view">
+<a data-fancybox="gallery" href="%e8%a7%a3%e6%9e%90%e5%85%ac%e7%bd%91ip.webp">
+<img src="%e8%a7%a3%e6%9e%90%e5%85%ac%e7%bd%91ip.webp" alt="解析公网ip"  />
+</a>
+</div>
+</p>
 <p>查询到的值，和搜索自身ip查到值是一样的，这就很令人纳闷了。</p>
 <p>于是我又想，难道因为我用的运营商的DNS，被污染了？于是打算换DNSpod试试。然而，正在我打算换，进入路由器后台的时候，发现<br>
-<img src="/posts/public-ip/WanIP.webp"
-	width="322"
-	height="147"
-	srcset="/posts/public-ip/WanIP_hu8924491264055637894.webp 480w, /posts/public-ip/WanIP_hu8275362934504960333.webp 1024w"
-	loading="lazy"
-	
-		alt="WanIP"
-	
-	
-		class="gallery-image" 
-		data-flex-grow="219"
-		data-flex-basis="525px"
-	
-></p>
+
+
+<div class="post-img-view">
+<a data-fancybox="gallery" href="WanIP.webp">
+<img src="WanIP.webp" alt="WanIP"  />
+</a>
+</div>
+</p>
 <p>这是什么奇怪的IP地址？查询后发现IP地址显示的位置距离我十万八千里，于是恍然大悟， <strong>我被偷偷变成内网了！</strong></p>
 <p>这不能忍啊，愤怒的拨打电信10000的客服电话：“您好…”“人工服务”，“业务繁忙…”“人工服务”，“您可以先查流量…”“人工服务”<br>
 <details style="border-radius:4px;border:1px dashed rgba(187, 181, 181, 0.712);">
@@ -544,68 +581,44 @@
 <h2 id="给nas内网地址加入证书"><a href="#%e7%bb%99nas%e5%86%85%e7%bd%91%e5%9c%b0%e5%9d%80%e5%8a%a0%e5%85%a5%e8%af%81%e4%b9%a6" class="header-anchor"></a>给Nas内网地址加入证书
 </h2><p>我使用的是群晖Nas，所以以群晖为例子来设置，其他Nas应该大同小异。</p>
 <p>进入<code>控制面板</code>-<code>安全性</code>-<code>证书</code>-<code>新增</code>-<code>新增新证书</code>-<code>导入证书</code>，将<code>.key</code>文件加入私钥、<code>.crt</code>文件加入证书，点击<code>确定</code>。<br>
-<img src="/posts/public-ip/%E5%AF%BC%E5%85%A5%E8%AF%81%E4%B9%A6.webp"
-	width="630"
-	height="532"
-	srcset="/posts/public-ip/%E5%AF%BC%E5%85%A5%E8%AF%81%E4%B9%A6_hu6033663136453607868.webp 480w, /posts/public-ip/%E5%AF%BC%E5%85%A5%E8%AF%81%E4%B9%A6_hu17946054158652700603.webp 1024w"
-	loading="lazy"
-	
-		alt="导入证书"
-	
-	
-		class="gallery-image" 
-		data-flex-grow="118"
-		data-flex-basis="284px"
-	
-></p>
+
+
+<div class="post-img-view">
+<a data-fancybox="gallery" href="%e5%af%bc%e5%85%a5%e8%af%81%e4%b9%a6.webp">
+<img src="%e5%af%bc%e5%85%a5%e8%af%81%e4%b9%a6.webp" alt="导入证书"  />
+</a>
+</div>
+</p>
 <p>100年的证书就成功添加上去了，然后点击<code>设置</code>，设定证书的使用范围,我将所有的都改成了自签证书。<br>
-<img src="/posts/public-ip/%E9%85%8D%E7%BD%AE%E8%8C%83%E5%9B%B4.webp"
-	width="364"
-	height="144"
-	srcset="/posts/public-ip/%E9%85%8D%E7%BD%AE%E8%8C%83%E5%9B%B4_hu17093626965998952864.webp 480w, /posts/public-ip/%E9%85%8D%E7%BD%AE%E8%8C%83%E5%9B%B4_hu14391235461340993304.webp 1024w"
-	loading="lazy"
-	
-		alt="配置范围"
-	
-	
-		class="gallery-image" 
-		data-flex-grow="252"
-		data-flex-basis="606px"
-	
-></p>
+
+
+<div class="post-img-view">
+<a data-fancybox="gallery" href="%e9%85%8d%e7%bd%ae%e8%8c%83%e5%9b%b4.webp">
+<img src="%e9%85%8d%e7%bd%ae%e8%8c%83%e5%9b%b4.webp" alt="配置范围"  />
+</a>
+</div>
+</p>
 <p>打开浏览器网页，输入<code>https://NasIP地址/</code> 测试效果，会提示不安全，无所谓，反正是在内网，仍然进入就行了。<br>
-<img src="/posts/public-ip/https%E6%8F%90%E7%A4%BA.webp"
-	width="280"
-	height="83"
-	srcset="/posts/public-ip/https%E6%8F%90%E7%A4%BA_hu5868083418726283024.webp 480w, /posts/public-ip/https%E6%8F%90%E7%A4%BA_hu5837485943448456396.webp 1024w"
-	loading="lazy"
-	
-		alt="https提示"
-	
-	
-		class="gallery-image" 
-		data-flex-grow="337"
-		data-flex-basis="809px"
-	
-></p>
+
+
+<div class="post-img-view">
+<a data-fancybox="gallery" href="https%e6%8f%90%e7%a4%ba.webp">
+<img src="https%e6%8f%90%e7%a4%ba.webp" alt="https提示"  />
+</a>
+</div>
+</p>
 <p>内网Nas通过https成功访问。</p>
 <h3 id="webui通过https访问"><a href="#webui%e9%80%9a%e8%bf%87https%e8%ae%bf%e9%97%ae" class="header-anchor"></a>WebUI通过https访问
 </h3><p>以Bitwarden为例（因为官方硬性要求WebUI使用https才能使用，如果是安卓客户端，反而可以直接用http登录），如果直接使用<code>https://内网IP:端口</code>的方式会发现无法连接。</p>
 <p>可以进入<code>控制面板</code>-<code>登录门户</code>-<code>高级</code>-<code>反向代理服务器</code>，添加反向代理。 来源是要访问的https端口，目的地是Bitwarden的自己设定的容器端口。<br>
-<img src="/posts/public-ip/%E5%8F%8D%E5%90%91%E4%BB%A3%E7%90%86.webp"
-	width="582"
-	height="552"
-	srcset="/posts/public-ip/%E5%8F%8D%E5%90%91%E4%BB%A3%E7%90%86_hu4560244623377391873.webp 480w, /posts/public-ip/%E5%8F%8D%E5%90%91%E4%BB%A3%E7%90%86_hu11280515148929858572.webp 1024w"
-	loading="lazy"
-	
-		alt="反向代理"
-	
-	
-		class="gallery-image" 
-		data-flex-grow="105"
-		data-flex-basis="253px"
-	
-><br>
+
+
+<div class="post-img-view">
+<a data-fancybox="gallery" href="%e5%8f%8d%e5%90%91%e4%bb%a3%e7%90%86.webp">
+<img src="%e5%8f%8d%e5%90%91%e4%bb%a3%e7%90%86.webp" alt="反向代理"  />
+</a>
+</div>
+<br>
 可以发现主机名不让填IP，然而，其实可以不填，直接确定就好。</p>
 <p>这时输入<code>https://内网IP:1111</code>就能访问<code>http://内网IP:2222</code>的Bitwarden的WebUI界面了。</p>
 <h3 id="拓展"><a href="#%e6%8b%93%e5%b1%95" class="header-anchor"></a>拓展
@@ -614,20 +627,14 @@
     >RSSHub</a>也加上证书并反向代理。（然而我直接把TTRSS换成了<a class="link" href="https://miniflux.app/"  target="_blank" rel="noopener"
     >Miniflux</a></p>
 <p>再比如Transmission老是要求身份验证，也可以换成https进入。<br>
-<img src="/posts/public-ip/transmission%E7%99%BB%E5%BD%95.webp"
-	width="309"
-	height="199"
-	srcset="/posts/public-ip/transmission%E7%99%BB%E5%BD%95_hu6190143893987641380.webp 480w, /posts/public-ip/transmission%E7%99%BB%E5%BD%95_hu767811663622014652.webp 1024w"
-	loading="lazy"
-	
-		alt="transmission登录"
-	
-	
-		class="gallery-image" 
-		data-flex-grow="155"
-		data-flex-basis="372px"
-	
-></p>
+
+
+<div class="post-img-view">
+<a data-fancybox="gallery" href="transmission%e7%99%bb%e5%bd%95.webp">
+<img src="transmission%e7%99%bb%e5%bd%95.webp" alt="transmission登录"  />
+</a>
+</div>
+</p>
 <p>甚至有多余闲置的域名的话，可以直接把内网IP地址解析到域名上使用，还挺好用的，哈哈。</p>
 <h2 id="参考资料"><a href="#%e5%8f%82%e8%80%83%e8%b5%84%e6%96%99" class="header-anchor"></a>参考资料
 </h2><ul>
