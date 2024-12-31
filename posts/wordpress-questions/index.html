@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://orinnge.com/posts/wordpress-questions/'>
 
-<link rel="stylesheet" href="/scss/style.min.5d050fde8152f5cc9da80949e57a420fcafff7ecf101bfa4bb6aaea89dae11c9.css"><meta property='og:title' content="WordPress建站初期常见问题">
+<link rel="stylesheet" href="/scss/style.min.13934c78fd96514c1a9edfeb05fd92501f6df7f16bf4db485de25907f3399764.css"><meta property='og:title' content="WordPress建站初期常见问题">
 <meta property='og:description' content="自带插件不能删除\rssh进入服务器，输入（/home/web为安装路径）:\necho &#34;define(&#39;FS_METHOD&#39;, &#39;direct&#39;);&#34; &gt;&gt; /home/web/html/wp-config.php redis报错连接不上\rssh服务器，输入（/home/web为安装路径）：\necho &#34;define(&#39;WP_REDIS_HOST&#39;, &#39;redis&#39;); define(&#39;WP_REDIS_PORT&#39;, &#39;6379&#39;);&#34; &gt;&gt; /home/web/html/wp-config.php 文章页面404\r触发原因是固定链接修改后，同时发布文章会显示 wordpress网站发布失败：此响应不是合法的JSON响应\nnginx添加伪静态配置规则，在https，server{ } 大括号里面添加下面的代码：\nlocation / { try_files $uri $uri/ /index.php?$args; } # Add trailing slash to */wp-admin requests. rewrite /wp-admin$ $scheme://$host$uri/ permanent; 主题上传失败\r表现为 上传的文件大小超过 php.ini 文件中定义的 upload_max_filesize 值\n">
 <meta property='og:url' content='https://orinnge.com/posts/wordpress-questions/'>
 <meta property='og:site_name' content='琳琳小屋'>
@@ -35,14 +35,14 @@
 <style>
      
     :root {
-        --article-font-family: "Noto Serif SC", var(--base-font-family);
+        --article-font-family: "Noto Sans SC", var(--base-font-family);
     }
 </style>
 
 <script>
     (function () {
         const customFont = document.createElement('link');
-        customFont.href = "https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200..900&display=swap";
+        customFont.href = "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@100..900&family=Noto+Serif+SC:wght@200..900&display=swap";
     
         customFont.type = "text/css";
         customFont.rel = "stylesheet";
