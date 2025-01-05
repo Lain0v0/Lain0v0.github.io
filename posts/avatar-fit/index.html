@@ -2,7 +2,7 @@
 <html lang="zh-cn" dir="ltr">
     <head><meta charset='utf-8'>
 <meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="使用Blender和Unity，根据自己身体的真实比例修改模型Avatar与自身匹配，解决日常游戏中因Avatar不匹配而出现的不适感。以及如何布置环境，使tracker能更稳定的进行全身追踪。">
-<meta name="keywords" content="Wordpress,Halo,Docker,nginx,个人博客建站,博客搭建"><title>为VRChat改一个符合自己身体比例的模型</title>
+<meta name="keywords" content="Blender,Unity,VRChat,Avatar,改模,身体比例调整,tracker,VRC匹配身体"><title>为VRChat改一个符合自己身体比例的模型</title>
 
 <link rel='canonical' href='https://orinnge.com/posts/avatar-fit/'>
 
@@ -10,7 +10,7 @@
 <meta property='og:description' content="使用Blender和Unity，根据自己身体的真实比例修改模型Avatar与自身匹配，解决日常游戏中因Avatar不匹配而出现的不适感。以及如何布置环境，使tracker能更稳定的进行全身追踪。">
 <meta property='og:url' content='https://orinnge.com/posts/avatar-fit/'>
 <meta property='og:site_name' content='琳琳小屋'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:tag' content='VRChat' /><meta property='article:tag' content='Blender' /><meta property='article:tag' content='Unity' /><meta property='article:tag' content='全身追踪' /><meta property='article:tag' content='VR' /><meta property='article:tag' content='改模' /><meta property='article:published_time' content='2024-12-31T18:06:42&#43;08:00'/><meta property='article:modified_time' content='2024-12-31T22:12:12&#43;08:00'/><meta property='og:image' content='https://orinnge.com/posts/avatar-fit/title.webp' />
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:tag' content='VRChat' /><meta property='article:tag' content='Blender' /><meta property='article:tag' content='Unity' /><meta property='article:tag' content='全身追踪' /><meta property='article:tag' content='VR' /><meta property='article:tag' content='改模' /><meta property='article:published_time' content='2024-12-31T18:06:42&#43;08:00'/><meta property='article:modified_time' content='2025-01-05T18:55:51&#43;08:00'/><meta property='og:image' content='https://orinnge.com/posts/avatar-fit/title.webp' />
 <meta name="twitter:title" content="为VRChat改一个符合自己身体比例的模型">
 <meta name="twitter:description" content="使用Blender和Unity，根据自己身体的真实比例修改模型Avatar与自身匹配，解决日常游戏中因Avatar不匹配而出现的不适感。以及如何布置环境，使tracker能更稳定的进行全身追踪。"><meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content='https://orinnge.com/posts/avatar-fit/title.webp' />
@@ -533,7 +533,7 @@
 <p>教程还是面向萌新，所以讲的比较基础，使用的方法也是尽量无脑傻瓜操作，老手可以参考思路，省流可以直接看 <strong>身体比例调整</strong> 这一节，非常简单。</p>
 <h2 id="为什么要改"><a href="#%e4%b8%ba%e4%bb%80%e4%b9%88%e8%a6%81%e6%94%b9" class="header-anchor"></a>为什么要改
 </h2><p>为什么要那么麻烦再去修改呢？如果你在VRChat里使用全身追踪的时候遇到了这些烦恼或者类似的情况，一个符合自己身体比例的Avatar或许可以改善这些情况。</p>
-<p>以下是在仅使用3个tracker的情况下。手臂增加2个tracker可以基本解决手臂弯曲相关问题，大腿增加两个tracker可以解决膝盖弯曲相关问题（也有可能会更明显）。</p>
+<p>以下是在仅使用3个tracker的情况下。手臂增加2个tracker可以勉强解决手臂弯曲相关问题，大腿增加两个tracker可以勉强解决膝盖弯曲相关问题（也有可能会更明显）。增加基站优先于增加tracker，多一个基站位置准确性能得到非常大的提升。</p>
 <ul>
 <li>
 <p>手臂伸不直<br>
@@ -850,7 +850,11 @@
 </h2><p>讲了一大堆前置的准备，不仅是方便日常的游玩，也是为了能更准确的测量真实身体在游戏中的比例，方便之后的修改。</p>
 <p>因为是面向新手，我会使用最傻瓜的方法操作，熟手参考流程就行了。</p>
 <h3 id="测量身体比例"><a href="#%e6%b5%8b%e9%87%8f%e8%ba%ab%e4%bd%93%e6%af%94%e4%be%8b" class="header-anchor"></a>测量身体比例
-</h3><p>使用需要修改的原Avatar，切换的到臂展模式，调整到合适的手臂长度（图里我调到的是1.85m），拍照或截图记录下来手柄和足部tracker与Avatar的相对位置。<br>
+</h3><ol>
+<li>使用需要修改的原Avatar，切换的到 <strong>臂展模式</strong> ；</li>
+<li>调整到合适的手臂长度（图里我调到的是1.85m），使腰部tracker与Avatar腰部接近；</li>
+<li>将左、右手柄放在右、左两肩以及右、左两腰，观察位置是否与现实对应；</li>
+<li>拍照或截图记录下来手柄和足部tracker与Avatar的相对位置。<br>
 
 
 <div class="post-img-view">
@@ -858,15 +862,16 @@
 <img src="%e6%b5%8b%e9%87%8f%e8%ba%ab%e4%bd%93%e6%af%94%e4%be%8b.webp" alt="测量身体比例"  />
 </a>
 </div>
-</p>
-<p><em>合适的手臂长度：
-如果想要后续操作最简单，推荐调整手臂长度至足部tracker位置与现实中位置一致，后续只需要调整Avatar手臂的长度；
-或者调整手臂长度至手柄位置与现实中位置一致，后续只需要调整Avatar腿的长度，但是缩短退后需要将身体原点重置为0，稍微麻烦一点；
-我选择的是同时调整手臂和腿的长度，因为最复杂，也方便一次演示多种情况。</em></p>
+</li>
+</ol>
+<p><em>合适的手臂长度：<br>
+如果想要后续操作最简单，调整手臂长度至足部tracker位置与现实中位置一致，后续只需要调整Avatar手臂的长度；<br>
+或者调整手臂长度至手柄位置与现实中位置一致，后续只需要调整Avatar腿的长度，但是缩短退后需要将身体原点重置为0，稍微麻烦一点；<br>
+我选择的是同时调整手臂和腿的长度，因为最复杂，也方便一次演示多种情况，而且对原模型的比例影响最小。</em></p>
 <p>接下来我会以Chiffon和我自己的身体比例为例，来演示如何修改，两种方法各有各的优点和局限，选择自己喜欢就好（我选择的是都用）。</p>
 <h3 id="方法一blender调整"><a href="#%e6%96%b9%e6%b3%95%e4%b8%80blender%e8%b0%83%e6%95%b4" class="header-anchor"></a>方法一：Blender调整
 </h3><p>更精准，更彻底，更灵活的调整，同时又相当于有个独属于自己的身体，适合经常改模的小伙伴或者只用一套骨骼适配所有衣服的Avatar。</p>
-<p>之前的教程推荐了使用M3插件。为了更加的对于萌新友好，且M3插件已经转收费，我会关闭它并且全程尽量只使用鼠标操作，确保再小白也能学会。</p>
+<p>之前的教程推荐了使用M3插件。为了更加的对于Blender苦手友好，且M3插件已经转收费，我会关闭它并且全程尽量只使用鼠标操作，确保再小白也能学会。</p>
 <p>顺便再更新一下更傻瓜的Blender和中文安装方法，目前我使用的是最新的长期服务版Blender4.2。<br>
 <details style="border-radius:4px;border:1px dashed rgba(187, 181, 181, 0.712);">
     <p>使用辣椒酱大佬的<a class="link" href="https://www.bilibili.com/video/BV1es4y1v79q/"  target="_blank" rel="noopener"
@@ -1366,7 +1371,7 @@
 
 
         <span>
-            最后更新于 2024-12-31 22:12 CST
+            最后更新于 2025-01-05 18:55 CST
         </span>
     </section></footer>
 
@@ -1377,39 +1382,6 @@
     
 
     
-
-<aside class="related-content--wrapper">
-    <h2 class="section-title">相关文章</h2>
-    <div class="related-content">
-        <div class="flex article-list--tile">
-            
-                
-<article class="has-image">
-    <a href="/posts/dynamic-blog-setup/">
-        
-        
-            <div class="article-image">
-                <img src="/posts/dynamic-blog-setup/title.9a99dcf352e42c2bb879ca98bdfdbc07_hu18240297459224006552.webp" 
-                        width="250" 
-                        height="150" 
-                        loading="lazy"
-                        alt="Featured image of post 个人博客搭建（Wordpress、Halo）"
-                        data-key="dynamic-blog-setup" 
-                        data-hash="md5-mpnc81LkLCu4ecqYvf28Bw==">
-                
-            </div>
-        
-
-        <div class="article-details">
-            <h2 class="article-title">个人博客搭建（Wordpress、Halo）</h2>
-        </div>
-    </a>
-</article>
-
-            
-        </div>
-    </div>
-</aside>
 
      
     
@@ -1465,7 +1437,9 @@
     <section class="copyright">
         &copy; 
         
-        2024 橙琳Rinn
+            2024 - 
+        
+        2025 橙琳Rinn
     </section>
     
     <section class="powerby">
