@@ -7,13 +7,23 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>橙琳Rinn</copyright>
-        <lastBuildDate>Sun, 05 Jan 2025 19:01:40 +0800</lastBuildDate><atom:link href="https://orinnge.com/tags/%E5%85%A8%E8%BA%AB%E8%BF%BD%E8%B8%AA/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Sat, 11 Jan 2025 00:22:45 +0800</lastBuildDate><atom:link href="https://orinnge.com/tags/%E5%85%A8%E8%BA%AB%E8%BF%BD%E8%B8%AA/index.xml" rel="self" type="application/rss+xml" /><item>
         <title>为VRChat改一个符合自己身体比例的模型</title>
         <link>https://orinnge.com/posts/avatar-fit/</link>
         <pubDate>Tue, 31 Dec 2024 18:06:42 +0800</pubDate>
         
         <guid>https://orinnge.com/posts/avatar-fit/</guid>
-        <description>&lt;img src="https://orinnge.com/posts/avatar-fit/title.webp" alt="Featured image of post 为VRChat改一个符合自己身体比例的模型" /&gt;&lt;p&gt;自从上一个教程视频已经过去了一年多，是时候更新一下了（ &lt;del&gt;才不是因为拖延症&lt;/del&gt;）。&lt;/p&gt;
+        <description>&lt;img src="https://orinnge.com/posts/avatar-fit/title.webp" alt="Featured image of post 为VRChat改一个符合自己身体比例的模型" /&gt;&lt;div class=&#34;video-wrapper&#34;&gt;
+    &lt;iframe src=&#34;https://player.bilibili.com/player.html?as_wide=1&amp;amp;autoplay=0&amp;amp;high_quality=1&amp;amp;page=PART_NUMBER&amp;bvid=BV1nDcEe1EM7&#34;
+            scrolling=&#34;no&#34;
+            frameborder=&#34;no&#34;
+            framespacing=&#34;0&#34;
+            allowfullscreen=&#34;true&#34;
+    &gt;
+    &lt;/iframe&gt;
+&lt;/div&gt;
+
+&lt;p&gt;自从上一个教程视频已经过去了一年多，是时候更新一下了（ &lt;del&gt;才不是因为拖延症&lt;/del&gt;）。&lt;/p&gt;
 &lt;p&gt;其实是上半年的时候，因为换了素体，身体不再那么与Avatar适配，单纯的的拉长拉短Avatar比例虽然勉强能用，但总不是那么完美，一些小细节总是会出现各种bug。于是去翻了翻官方文档，想看看VRChat游戏中，Avatar校准的基础原理是什么，接着就翻到了这个&lt;a class=&#34;link&#34; href=&#34;https://www.youtube.com/watch?v=2sfTEBAl8sA&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;Kung&amp;rsquo;s guide&lt;/a&gt;。&lt;/p&gt;
 &lt;p&gt;参考上面的教程，自己适配调试了一段时间，确认各方面没啥问题后录好了素材，但是，因为五月病拖延症犯了，一直拖到了现在。&lt;/p&gt;</description>
