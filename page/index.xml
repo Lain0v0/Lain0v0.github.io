@@ -7,7 +7,27 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>橙琳Rinn</copyright>
-        <lastBuildDate>Sun, 17 Nov 2024 03:36:57 +0800</lastBuildDate><atom:link href="https://orinnge.com/page/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Wed, 15 Jan 2025 00:09:52 +0800</lastBuildDate><atom:link href="https://orinnge.com/page/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>舞蹈歌单</title>
+        <link>https://orinnge.com/dancelist/</link>
+        <pubDate>Sat, 11 Jan 2025 18:06:42 +0800</pubDate>
+        
+        <guid>https://orinnge.com/dancelist/</guid>
+        <description>&lt;div class=&#34;card-container&#34;&gt;
+    &lt;article class=&#34;card&#34;&gt;
+        &lt;a href=&#34;&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;
+            &lt;img src=&#34;&#34; class=&#34;card-image&#34; alt=&#34;&#34;&gt;
+            &lt;div class=&#34;card-content&#34;&gt;
+                &lt;div class=&#34;card-line&#34;&gt;&lt;/div&gt;
+                &lt;div class=&#34;card-line&#34;&gt;&lt;/div&gt;
+                &lt;div class=&#34;card-line&#34;&gt;&lt;/div&gt;
+                &lt;div class=&#34;card-line&#34;&gt;&lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/a&gt;
+    &lt;/article&gt;
+&lt;/div&gt;</description>
+        </item>
+        <item>
         <title>归档</title>
         <link>https://orinnge.com/archives/</link>
         <pubDate>Tue, 05 Nov 2024 00:00:00 +0800</pubDate>
@@ -38,6 +58,7 @@
 &lt;/ul&gt;
 &lt;h2 id=&#34;更新日志&#34;&gt;&lt;a href=&#34;#%e6%9b%b4%e6%96%b0%e6%97%a5%e5%bf%97&#34; class=&#34;header-anchor&#34;&gt;&lt;/a&gt;更新日志
 &lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;20250115&lt;/strong&gt;　增加了日常在VRChat跳舞的歌单，方便快速找歌&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;20241117&lt;/strong&gt;　再次更新了样式,虽然就我一个人看，但还是加了谷歌分析&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;20241114&lt;/strong&gt;　细化了各部分字体大小、字重，页面布局，关闭自动播放，增加可折叠块&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;20241112&lt;/strong&gt;　更新了评论系统，添加了邮件通知&lt;/li&gt;
