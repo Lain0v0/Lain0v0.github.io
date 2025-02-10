@@ -7,7 +7,7 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>橙琳Rinn</copyright>
-        <lastBuildDate>Fri, 17 Jan 2025 00:29:47 +0800</lastBuildDate><atom:link href="https://orinnge.com/page/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Mon, 10 Feb 2025 19:33:22 +0800</lastBuildDate><atom:link href="https://orinnge.com/page/index.xml" rel="self" type="application/rss+xml" /><item>
         <title>舞蹈歌单</title>
         <link>https://orinnge.com/dancelist/</link>
         <pubDate>Thu, 16 Jan 2025 22:10:42 +0800</pubDate>
@@ -41,7 +41,20 @@
         <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
         
         <guid>https://orinnge.com/about/</guid>
-        <description>&lt;img src="https://orinnge.com/about/wallpaper.webp" alt="Featured image of post 关于我" /&gt;&lt;p&gt;我是橙琳，也是Rinn，还是Lain0v0，这是混迹网络最常用的三个诨号。&lt;/p&gt;</description>
+        <description>&lt;img src="https://orinnge.com/about/wallpaper.webp" alt="Featured image of post 关于我" /&gt;&lt;h1 id=&#34;欢迎来到琳琳小屋&#34;&gt;&lt;a href=&#34;#%e6%ac%a2%e8%bf%8e%e6%9d%a5%e5%88%b0%e7%90%b3%e7%90%b3%e5%b0%8f%e5%b1%8b&#34; class=&#34;header-anchor&#34;&gt;&lt;/a&gt;欢迎来到琳琳小屋！
+&lt;/h1&gt;&lt;p&gt;这里主要分享一些自己的折腾记录，不记下来忘记的超级快！现在想想，甚至hugo搭建博客的流程我都已经忘记的差不多了！&lt;/p&gt;
+&lt;p&gt;偶尔会分享一些自己做东西的教程、绘画、以及日常生活之类的，很杂，想到什么就写什么。&lt;/p&gt;
+&lt;h2 id=&#34;薛定谔の身份&#34;&gt;&lt;a href=&#34;#%e8%96%9b%e5%ae%9a%e8%b0%94%e3%81%ae%e8%ba%ab%e4%bb%bd&#34; class=&#34;header-anchor&#34;&gt;&lt;/a&gt;薛定谔の身份
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;中文&lt;/strong&gt;：橙琳（试图伪装成萌妹的ID）&lt;br&gt;
+&lt;del&gt;自从某个游戏开始用被叫习惯了一直沿用至今，以至于叫这个名字比叫本名反应还快&lt;/del&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;国际&lt;/strong&gt;：Rinn（假装自己很酷的简写）&lt;br&gt;
+&lt;del&gt;由于VRChat各个国家的人都有，使用英文名比较方便，原先的都被占用了，用习惯后固定下来&lt;/del&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;历史&lt;/strong&gt;：Lain0v0（灵感来自《玲音》+颜文字防御）&lt;br&gt;
+&lt;del&gt;玲音同款名字，取在英文名之前，以前发作品的以及自己画的Logo都是用的这个id，不好再更改了&lt;/del&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&amp;ldquo;在互联网海域漂浮的水母，虽然透明但偶尔会发出虹色荧光&amp;rdquo;&lt;/p&gt;</description>
         </item>
         <item>
         <title>时间线</title>
