@@ -7,7 +7,15 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>橙琳Rinn</copyright><atom:link href="https://orinnge.com/index.xml" rel="self" type="application/rss+xml" /><item>
-        <title>舞蹈歌单</title>
+        <title>Rinn&#39;s DanceList - PyPy</title>
+        <link>https://orinnge.com/dancelist/pypy/</link>
+        <pubDate>Sun, 23 Mar 2025 13:52:42 +0800</pubDate>
+        
+        <guid>https://orinnge.com/dancelist/pypy/</guid>
+        <description></description>
+        </item>
+        <item>
+        <title>Rinn&#39;s DanceList - Love❤</title>
         <link>https://orinnge.com/dancelist/</link>
         <pubDate>Thu, 16 Jan 2025 22:10:42 +0800</pubDate>
         
@@ -203,6 +211,7 @@
 &lt;/ul&gt;
 &lt;h2 id=&#34;更新日志&#34;&gt;&lt;a href=&#34;#%e6%9b%b4%e6%96%b0%e6%97%a5%e5%bf%97&#34; class=&#34;header-anchor&#34;&gt;&lt;/a&gt;更新日志
 &lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;20250324&lt;/strong&gt;　增加了PyPyDance的歌单列表，方便个人收藏记录&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;20250115&lt;/strong&gt;　增加了日常在VRChat跳舞的歌单，方便快速找歌&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;20241117&lt;/strong&gt;　再次更新了样式,虽然就我一个人看，但还是加了谷歌分析&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;20241114&lt;/strong&gt;　细化了各部分字体大小、字重，页面布局，关闭自动播放，增加可折叠块&lt;/li&gt;
