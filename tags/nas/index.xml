@@ -7,7 +7,19 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>橙琳Rinn</copyright>
-        <lastBuildDate>Tue, 25 Mar 2025 16:40:07 +0800</lastBuildDate><atom:link href="https://orinnge.com/tags/nas/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Sun, 28 Sep 2025 17:25:59 +0800</lastBuildDate><atom:link href="https://orinnge.com/tags/nas/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>Docker-Compose的日常使用</title>
+        <link>https://orinnge.com/posts/docker-compose-use/</link>
+        <pubDate>Sun, 28 Sep 2025 16:58:09 +0800</pubDate>
+        
+        <guid>https://orinnge.com/posts/docker-compose-use/</guid>
+        <description>&lt;h2 id=&#34;前言&#34;&gt;&lt;a href=&#34;#%e5%89%8d%e8%a8%80&#34; class=&#34;header-anchor&#34;&gt;&lt;/a&gt;前言
+&lt;/h2&gt;&lt;p&gt;Docker-compose相比Docker，简单来说，就是把所有需要配置的信息都填写进一个yaml文件里，直接通过yaml文件一键配置与构建容器。&lt;/p&gt;
+&lt;p&gt;而且一个项目可以同时设置多个容器，省去了重复配置以及重复容器太多造成混乱的烦恼。&lt;/p&gt;
+&lt;p&gt;例如，好几个项目需要用到数据库容器，配置多了以后容易分辨不出曾经哪个数据库对应哪个项目。&lt;/p&gt;
+&lt;p&gt;目前群晖的&lt;strong&gt;Container Manager&lt;/strong&gt;能支持使用Docker-compose，将近一年使用下来体验良好。因此，我打算将已有的Docker容器，逐步转为Docker-compose构建。&lt;/p&gt;</description>
+        </item>
+        <item>
         <title>用了几年的公网ip被偷偷停用了</title>
         <link>https://orinnge.com/posts/public-ip/</link>
         <pubDate>Fri, 15 Nov 2024 03:20:32 +0800</pubDate>
