@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="zh-cn" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="本文讲述了动漫媒体库从准备到整理搭建最后到观看的全过程">
+<meta name="keywords" content="动漫,整理,媒体库,emby,docker,mpv"><title>我的动漫媒体库搭建指北</title>
+
+<link rel='canonical' href='https://orinnge.com/posts/anime-video/'>
+
+<link rel="stylesheet" href="/scss/style.min.86480abcca874a4d9561e7a963f90f67a794410e9905ca07037d2ccdbfe0d417.css"><meta property='og:title' content="我的动漫媒体库搭建指北">
+<meta property='og:description' content="本文讲述了动漫媒体库从准备到整理搭建最后到观看的全过程">
+<meta property='og:url' content='https://orinnge.com/posts/anime-video/'>
+<meta property='og:site_name' content='琳琳小屋'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:tag' content='动漫' /><meta property='article:tag' content='Emby' /><meta property='article:tag' content='Mpv' /><meta property='article:tag' content='Docker' /><meta property='article:tag' content='Nas' /><meta property='article:published_time' content='2025-10-08T16:27:20&#43;08:00'/><meta property='article:modified_time' content='2025-10-08T16:57:42&#43;08:00'/><meta property='og:image' content='https://orinnge.com/posts/anime-video/title.webp' />
+<meta name="twitter:title" content="我的动漫媒体库搭建指北">
+<meta name="twitter:description" content="本文讲述了动漫媒体库从准备到整理搭建最后到观看的全过程"><meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content='https://orinnge.com/posts/anime-video/title.webp' />
+    <link rel="shortcut icon" href="/favicon.ico" />
+
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-JH3Z5X3LLL"></script>
+      <script>
+        var doNotTrack = false;
+        if ( false ) {
+          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+          var doNotTrack = (dnt == "1" || dnt == "yes");
+        }
+        if (!doNotTrack) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-JH3Z5X3LLL');
+        }
+      </script>
+
+
+
+<style>
+     
+    :root {
+        --article-font-family: "Noto Sans SC", var(--base-font-family);
+    }
+</style>
+
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@100..900&family=Noto+Serif+SC:wght@200..900&display=swap";
+    
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+    
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css" />
+<script src="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
+
+
+
+
+<div id="back-top">
+    <a href="#top" title="回到顶部"></a>
+</div>
+<style>
+    #back-top {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+    }
+
+    @media (max-width: 768px) {
+        #back-top {
+            bottom: 20px;
+            right: 20px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        #back-top {
+            bottom: 10px;
+            right: 10px;
+        }
+    }
+
+    #back-top a {
+        width: 54px;
+        height: 54px;
+        display: block;
+        background: #ddd url(/chevron-up.svg) no-repeat center center;
+        background-color: rgba(255, 255, 255, 0);
+        border-radius: 7px;
+        transition: 1s;
+    }
+
+    #back-top a:hover {
+        background-color: #e95d00;
+    }
+</style>
+
+<script type="text/javascript">
+    $("#back-top").hide();
+    $(document).ready(function () {
+        $(window).scroll(function () {
+            if ($(this).scrollTop() > 100) {
+                $('#back-top').fadeIn();
+            } else {
+                $('#back-top').fadeOut();
+            }
+        });
+        $('#back-top a').click(function () {
+            $('body,html').animate({
+                scrollTop: 0
+            }, 800);
+            return false;
+        });
+    });
+</script>
+
+<head>
+  
+  <link rel="stylesheet" href="/css/cards.css">
+</head>
+
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        
+            
+            <figure class="site-avatar">
+                <a href="/">
+                
+                    
+                    
+                    
+                        
+                        <img src="/img/avatar_hu5928561108179281214.webp" width="300"
+                            height="300" class="site-logo" loading="lazy" alt="Avatar">
+                    
+                
+                </a>
+                
+                    <span class="emoji">🍊</span>
+                
+            </figure>
+            
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">琳琳小屋</a></h1>
+            <h2 class="site-description">橙琳就爱瞎折腾！</h2>
+        </div>
+    </header><ol class="menu-social">
+            
+                <li>
+                    <a 
+                        href='https://space.bilibili.com/1999650'
+                        target="_blank"
+                        title="好久没有投稿啦！"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-brand-bilibili"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 10a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4v-6z" /><path d="M8 3l2 3" /><path d="M16 3l-2 3" /><path d="M9 13v-2" /><path d="M15 11v2" /></svg>
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='mailto:rinn@orinnge.com'
+                        target="_blank"
+                        title="点击发射"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-mail"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z" /><path d="M3 7l9 6l9 -6" /></svg>
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://github.com/Lain0v0'
+                        target="_blank"
+                        title="里面什么都没有"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+        </ol><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <polyline points="5 12 3 12 12 3 21 12 19 12" />
+  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+</svg>
+
+
+
+                
+                <span>主页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/archives/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+                
+                <span>归档</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/search/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+                
+                <span>搜索</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/dancelist/' >
+                
+                
+                
+                    <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-clipboard-heart"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2" /><path d="M9 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z" /><path d="M11.993 16.75l2.747 -2.815a1.9 1.9 0 0 0 0 -2.632a1.775 1.775 0 0 0 -2.56 0l-.183 .188l-.183 -.189a1.775 1.775 0 0 0 -2.56 0a1.899 1.899 0 0 0 0 2.632l2.738 2.825z" /></svg>
+                
+                <span>舞单</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/links/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+                
+                <span>链接</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-sun"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" /></svg>
+                        <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-moon-stars"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" /><path d="M17 4a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2" /><path d="M19 11h2m-1 -1v2" /></svg>
+                        <span>夜间模式</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">目录</h2>
+        
+        <div class="widget--toc">
+            <nav id="TableOfContents">
+  <ol>
+    <li><a href="#准备">准备</a></li>
+    <li><a href="#下载">下载</a>
+      <ol>
+        <li><a href="#压制组">压制组</a></li>
+        <li><a href="#字幕">字幕</a></li>
+      </ol>
+    </li>
+    <li><a href="#整理">整理</a>
+      <ol>
+        <li><a href="#硬链接">硬链接</a>
+          <ol>
+            <li><a href="#torrenthardlinkhelper">TorrentHardLinkHelper</a></li>
+            <li><a href="#hlink">Hlink</a></li>
+            <li><a href="#脚本">脚本</a></li>
+          </ol>
+        </li>
+        <li><a href="#重命名">重命名</a></li>
+      </ol>
+    </li>
+    <li><a href="#媒体库">媒体库</a>
+      <ol>
+        <li><a href="#安装">安装</a></li>
+        <li><a href="#设置">设置</a>
+          <ol>
+            <li><a href="#用户">用户</a></li>
+            <li><a href="#媒体库-1">媒体库</a></li>
+          </ol>
+        </li>
+        <li><a href="#效果">效果</a></li>
+        <li><a href="#tips">Tips</a>
+          <ol>
+            <li><a href="#主页不好看怎么办">主页不好看怎么办？</a></li>
+            <li><a href="#如何使用动态封面图">如何使用动态封面图？</a></li>
+            <li><a href="#突然冒出的合集无法删除怎么办">突然冒出的合集无法删除怎么办？</a></li>
+            <li><a href="#演员栏都是英文名问号怎么办">演员栏都是英文名、问号怎么办？</a></li>
+          </ol>
+        </li>
+      </ol>
+    </li>
+    <li><a href="#播放">播放</a>
+      <ol>
+        <li><a href="#桌面端">桌面端</a>
+          <ol>
+            <li><a href="#配置">配置</a></li>
+            <li><a href="#emby-调用-mpv">Emby 调用 MPV</a></li>
+            <li><a href="#效果-1">效果</a></li>
+          </ol>
+        </li>
+        <li><a href="#android-端">Android 端</a></li>
+        <li><a href="#ios-端">iOS 端</a></li>
+      </ol>
+    </li>
+    <li><a href="#结语">结语</a></li>
+  </ol>
+</nav>
+        </div>
+    </section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="has-image main-article">
+    <header class="article-header">
+        <div class="article-image">
+            <a href="/posts/anime-video/">
+                <img src="/posts/anime-video/title_hu13753120743902173861.webp"
+                        srcset="/posts/anime-video/title_hu13753120743902173861.webp 800w, /posts/anime-video/title_hu16781363497030184323.webp 1600w"
+                        width="800" 
+                        height="450" 
+                        loading="lazy"
+                        alt="Featured image of post 我的动漫媒体库搭建指北" />
+                
+            </a>
+        </div>
+    
+
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            <a href="/categories/tec/" >
+                技术
+            </a>
+        
+            <a href="/categories/anime/" >
+                动漫
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/posts/anime-video/">我的动漫媒体库搭建指北</a>
+        </h2>
+    
+        
+        <h3 class="article-subtitle">
+            本文讲述了动漫媒体库从准备到整理搭建最后到观看的全过程
+        </h3>
+        
+    </div>
+    
+    
+    
+    
+    
+    <footer class="article-time">
+        
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published">2025-10-08</time>
+            </div>
+        
+        
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                <time class="article-time--reading">
+                    阅读时长: 18 分钟
+                </time>
+            </div>
+        
+    </footer>
+    
+
+    
+    
+    
+
+</header>
+
+    <section class="article-content">
+    
+    
+    <p>自从 2021 年买了 NAS，就一直想着可以收藏超级多的动漫，搭建成自己的动漫库，即便不能每一部都看完，但也能满足自己的收集癖好，算是实现童年的一个小小梦想。</p>
+<p>经过这么多年的摸索、完善，以及各路开源大佬制作的工具，直到 25 年初的时候算是拼凑出一个自己比较满意的方案了。并且，使用了大半年后也没什么特别想加的，趋于稳定，因此记录下来以免以后忘记。</p>
+<p><strong>我的动漫媒体库的基本遵循以下目标：</strong></p>
+<ul>
+<li><strong>不必收集所有动漫，但自己感兴趣的都有</strong></li>
+<li><strong>动漫资源无删减、无圣光，保证原汁原味（官方版本原本就有码的除外）</strong></li>
+<li><strong>非新番只收集 BD 资源（至今没有 BD 资源的除外）</strong></li>
+<li><strong>尽量使用高质量的压制资源</strong></li>
+<li><strong>尽量使用中日字幕，翻译质量优先，其次字幕特效</strong></li>
+<li><strong>桌面端、移动端、电视均能有较好的观看体验</strong></li>
+<li><strong>可以看弹幕（没弹幕太孤单了 TAT）</strong></li>
+<li><strong>半自动化，减少繁琐操作（不全自动是因为番剧特典资源比较混乱，很难做到统一）</strong></li>
+</ul>
+<p>以下按正常观看流程顺序来记录。</p>
+<h2 id="准备"><a href="#%e5%87%86%e5%a4%87" class="header-anchor"></a>准备
+</h2><p>在整个流程中我用到的一些工具，类似功能都可以任意替换。</p>
+<p><strong>储存：</strong> 群晖 DS220+，双 16T 机械硬盘<br>
+<strong>服务：</strong> 运行于<a class="link" href="https://hub.docker.com/"  target="_blank" rel="noopener"
+    >Docker</a>，使用 Docker-compose 方式安装。<br>
+<strong>下载：</strong> <a class="link" href="https://hub.docker.com/r/linuxserver/qbittorrent"  target="_blank" rel="noopener"
+    >qbittorrent</a>、<a class="link" href="https://115.com/"  target="_blank" rel="noopener"
+    >115 浏览器</a><br>
+<strong>媒体库：</strong> <a class="link" href="https://hub.docker.com/r/linuxserver/emby"  target="_blank" rel="noopener"
+    >EMBY</a>（Jellyfin 与其类似，可以通用）<br>
+<strong>播放器：</strong> <a class="link" href="https://github.com/dyphire/mpv-config"  target="_blank" rel="noopener"
+    >MPV config</a>、<br>
+<strong>插件：</strong> <a class="link" href="https://github.com/Tony15246/uosc_danmaku"  target="_blank" rel="noopener"
+    >uosc_danmaku</a>、<a class="link" href="https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo"  target="_blank" rel="noopener"
+    >Tampermonkey</a>、<a class="link" href="https://github.com/kjtsune/embyToLocalPlayer"  target="_blank" rel="noopener"
+    >embyToLocalPlayer</a></p>
+<h2 id="下载"><a href="#%e4%b8%8b%e8%bd%bd" class="header-anchor"></a>下载
+</h2><p>主要分为<strong>新番</strong>和<strong>旧番</strong>，其他还有番剧对应的<strong>剧场版</strong>，单独的<strong>动画电影</strong>等。</p>
+<p>以收集有 BD 的旧番为主，新番通常需要等待很长一段时间才会有 BD 资源流出，如果想要追番，只能退而求其次选择稍差一点的资源观看（其实只有与 BD 比较会有较大区别），之后再替换成 BD 版。</p>
+<p>对于我来说，新番一个季度一般只会追 1-2 部非常喜欢的，还不一定能追完。经常想起来要看都已经完结了。</p>
+<p><strong>下载的资源不做任何改动，统一存放在下载目录，满足 BT 做种的需求。</strong> 毕竟能得到这些资源也是其他爱好者做种分享，自己也要有分享精神。</p>
+<p>我的媒体库目录结构如下，<strong>下载目录要和 NAS 中媒体库文件在同一个分区</strong>：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="o">-</span> <span class="n">NAS</span>
+</span></span><span class="line"><span class="cl">    <span class="o">-</span> <span class="n">Media</span>  <span class="c1"># 媒体库分区</span>
+</span></span><span class="line"><span class="cl">	    <span class="o">-</span> <span class="n">anime</span>
+</span></span><span class="line"><span class="cl">		<span class="o">-</span> <span class="n">animemovie</span>
+</span></span><span class="line"><span class="cl">		<span class="o">-</span> <span class="n">movie</span>
+</span></span><span class="line"><span class="cl">		<span class="o">-</span> <span class="n">tv</span>
+</span></span><span class="line"><span class="cl">		<span class="o">-</span> <span class="n">hlinks</span>
+</span></span><span class="line"><span class="cl">	    <span class="o">-</span> <span class="n">downloads</span> <span class="c1"># 下载的未经过整理的原始文件</span>
+</span></span><span class="line"><span class="cl">			<span class="o">-</span> <span class="n">anime</span> <span class="c1"># 番剧</span>
+</span></span><span class="line"><span class="cl">			<span class="o">-</span> <span class="n">animemovie</span> <span class="c1"># 动画电影、剧场版</span>
+</span></span><span class="line"><span class="cl">			<span class="o">-</span> <span class="n">movie</span> <span class="c1"># 普通电影</span>
+</span></span><span class="line"><span class="cl">			<span class="o">-</span> <span class="n">tv</span> <span class="c1"># 电视剧</span>
+</span></span><span class="line"><span class="cl">			<span class="o">-</span> <span class="n">bangumi</span> <span class="c1"># 追番专用，出BD资源后直接删除对应的</span>
+</span></span><span class="line"><span class="cl">			<span class="o">-</span> <span class="n">book</span> <span class="c1"># 图书、电子书、有声书</span>
+</span></span><span class="line"><span class="cl">			<span class="o">-</span> <span class="n">other</span> <span class="c1"># 其他不好归类的</span>
+</span></span><span class="line"><span class="cl">			<span class="o">-</span> <span class="n">sort</span> <span class="c1"># 待整理的资源</span>
+</span></span><span class="line"><span class="cl">			<span class="o">-</span> <span class="n">incomplete</span> <span class="c1"># qBittorrent的下载缓存</span>
+</span></span></code></pre></div><h3 id="压制组"><a href="#%e5%8e%8b%e5%88%b6%e7%bb%84" class="header-anchor"></a>压制组
+</h3><p>BD 资源我会优先选择<a class="link" href="https://vcb-s.com/"  target="_blank" rel="noopener"
+    >VCB-Studio</a>的作品，每集大小在 700Mb-1.2Gb 左右，并且特典、CD、封面一应俱全，画质上乘，一次性满足了我的大部分需求。</p>
+<p>在 VCB 的<a class="link" href="https://vcb-s.com/archives/138"  target="_blank" rel="noopener"
+    >《作品项目列表》</a>中搜索想要的番剧，通过公网 BT 或者磁力链接下载。</p>
+<p>比较久远的番可能时间太长没人做种，下载会比较慢。我的解决方法是使用 115 离线下载，只要有人在 115 中上传过，就可以确保满速下载。</p>
+<p><em>115 必须要开会员才能使用，介意可以等 BT 慢慢下或者去找 PT 站的资源。</em></p>
+<p>其次我会选择<a class="link" href="https://nyaa.si/?f=0&amp;c=1_4&amp;q=Moozzi2"  target="_blank" rel="noopener"
+    >Moozzi2</a>压制的作品，除了没有 CD，其他资源也都齐全，大小和品质都满足我的需求。虽然很多人不喜欢他作品压制后饱和度过高的色彩，但我实际观看下来个人是能接受，感觉还不错，因此作为备用方案。</p>
+<p>新番资源，追求最快我会先选择<strong>Ani</strong>的作品，等<strong>Lolihouse</strong>资源出了自动替换，具体如何操作可以看大佬<a class="link" href="https://www.himiku.com/archives/ani-rss.html"  target="_blank" rel="noopener"
+    >《ANI-RSS：自动追番新姿势！》</a>这篇文章。我自己也会在文章末尾简略写一下，方便回忆。</p>
+<p>目前还在活跃的压制组国内外其实质量都不错，比如 AI-Raws 也是我经常的选择。因为个人喜好不同，纠结的话还是先根据自己的硬盘大小筛选，再都下载一集对比观看，选定一个后再下载就不用纠结了。</p>
+<h3 id="字幕"><a href="#%e5%ad%97%e5%b9%95" class="header-anchor"></a>字幕
+</h3><p>由于下载的压制组的作品，很多都是不带字幕的，这时候就需要自己去寻找了。</p>
+<p>新番的话比较简单，直接下载喜欢的字幕组的资源观看就行，或者去各个字幕组的资源发布页面下载单独的字幕文件，简介中一般都有写。</p>
+<p>BD 因为会修复 TV 新番中的一些错误，直接使用 TV 版的字幕，可能导致时间轴对不上，这时候就要去<a class="link" href="https://bbs.acgrip.com/"  target="_blank" rel="noopener"
+    >Anime 字幕论坛</a>中搜索同好们对好轴的版本，感谢分享的同好们！</p>
+<p>实在找不到，也可以使用<a class="link" href="https://aegisub.org/downloads/"  target="_blank" rel="noopener"
+    >Aegisub</a>自己对字幕进行对轴、更改字体等操作。</p>
+<p>因为我最喜欢百合日常类型的番剧，对<strong>千夏字幕组</strong>情有独钟，如果有的话我会最优先选择。新番其实没有太多字幕可以选择，各个字幕组很少会做同一部动漫，各自有各自的主要制作的类型偏好，在有限的选择里选自己喜欢的就行。</p>
+<p>比较老的番剧的话，<strong>诸神字幕组</strong>拥有中日双语，质量上乘，用作收藏字幕非常合适，是我的第一选择。</p>
+<h2 id="整理"><a href="#%e6%95%b4%e7%90%86" class="header-anchor"></a>整理
+</h2><p>因为对资源有做种需求（不能修改做种资源的文件名），并且为了适配 EMBY 的媒体库识别和刮削，有特定的命名规则。</p>
+<p>而且动漫资源不像普通影视资源，通常原始文件名称更加复杂，不利于媒体库的识别。因此，非常有必要对资源进行整理，规范名称。这也是我选择手动+半自动整理的原因。</p>
+<p><strong>为什么不用 Moviepliot 等工具管理？</strong></p>
+<p>诸如 Nastool、Moviepliot 等工具，全自动下对于普通影视效果非常好。但是，对动漫的识别经常容易错集漏集（例如动漫第 2 季第 1 集有时候是 01 话，又有时候会被命名为 14 话等等情况），还是得手动编辑匹配名称和偏移量，全自动整理完后文件反而更混乱，还要找出错误的删除，重新手动整理，非常闹心，那不如一开始就手动慢慢整理好。</p>
+<h3 id="硬链接"><a href="#%e7%a1%ac%e9%93%be%e6%8e%a5" class="header-anchor"></a>硬链接
+</h3><p>为了同时满足做种和重命名需求，这时候就需要<strong>硬链接</strong>了。</p>
+<p>简单来说，每个文件在硬盘中都是固定的一块数据，<strong>硬链接</strong>就是给这块数据再起了一个名字，两个不同的文件名，指向硬盘上<strong>完全相同的一块数据</strong>。</p>
+<p><strong>注意：</strong> 你无论修改哪个“名字”下的文件，另一个“名字”下的内容也会同步改变，因为它们本来就是同一个文件。删除其中一个“名字”，文件数据并不会消失，只有把所有“名字”都删了，文件才会被真正删除。<strong>且必须在同一个盘符中！！！</strong></p>
+<p>好处就是<strong>节省了硬盘空间</strong>，因为不需要复制，就能让文件出现在多个地方，同时同盘符内可以任意移动。</p>
+<p>先将资源存入预先分类好的下载文件夹中，再硬链接至中转文件夹内。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="o">-</span> <span class="n">NAS</span>
+</span></span><span class="line"><span class="cl">    <span class="o">-</span> <span class="n">Media</span>  <span class="c1"># 媒体库分区</span>
+</span></span><span class="line"><span class="cl">	    <span class="o">-</span> <span class="n">anime</span>
+</span></span><span class="line"><span class="cl">		<span class="o">-</span> <span class="n">hlinks</span> <span class="c1"># 中转文件夹，整理完后移入↑anime</span>
+</span></span><span class="line"><span class="cl">	    <span class="o">-</span> <span class="n">downloads</span> <span class="c1"># 下载的未经过整理的原始文件</span>
+</span></span><span class="line"><span class="cl">	        <span class="o">-</span> <span class="n">anime</span>
+</span></span><span class="line"><span class="cl">			<span class="o">-</span> <span class="n">sort</span> <span class="c1"># 待整理的资源，整理完后移入↑anime</span>
+</span></span></code></pre></div><p>以下我使用过的部分硬链接工具。</p>
+<h4 id="torrenthardlinkhelper"><a href="#torrenthardlinkhelper" class="header-anchor"></a>TorrentHardLinkHelper
+</h4><p>很多年以前，U2 大佬<strong>千反田える</strong>发布的工具，<a class="link" href="https://u2.dmhy.org/forums.php?action=viewtopic&amp;forumid=7&amp;topicid=6298"  target="_blank" rel="noopener"
+    >发布地址</a>，依然好用。具体使用方法可以可以参考<a class="link" href="https://tieba.baidu.com/p/5572480043"  target="_blank" rel="noopener"
+    >贴吧教程</a>。</p>
+<p>简单来说，可以对已有文件和种子文件内的内容比对，再硬链接到指定位置。<br>
+
+
+<div class="post-img-view">
+<a data-fancybox="gallery" href="PixPin_2025-09-25_17-11-05.webp">
+<img src="PixPin_2025-09-25_17-11-05.webp" alt="TorrentHardLinkHelper"  />
+</a>
+</div>
+</p>
+<h4 id="hlink"><a href="#hlink" class="header-anchor"></a>Hlink
+</h4><p>使用的是 Docker 的 Web 端硬链接工具，[官网地址](<a class="link" href="https://hlink.likun.me/"  target="_blank" rel="noopener"
+    >https://hlink.likun.me/</a>）。</p>
+<p>如何使用 Docker 搭建可以参考我之前这篇文章 <a class="link" href="https://orinnge.com/posts/docker-compose-use/"  target="_blank" rel="noopener"
+    >《Docker-Compose 的日常使用》</a>。</p>
+<p>创建如下配置文件，设置需要包括和排除的文件类型和文件夹：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="o">//</span> <span class="err">重要说明路径地址都请填写</span> <span class="err">绝对路径！！！！</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="n">default</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="o">/**</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*</span> <span class="err">源路径与目标路径的映射关系</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*</span> <span class="err">例子</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*</span>  <span class="n">pathsMapping</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*</span>     <span class="s1">&#39;/path/to/exampleSource&#39;</span><span class="p">:</span> <span class="s1">&#39;/path/to/exampleDest&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*</span>     <span class="s1">&#39;/path/to/exampleSource2&#39;</span><span class="p">:</span> <span class="s1">&#39;/path/to/exampleDest2&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*</span>  <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*/</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="n">pathsMapping</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="s1">&#39;/Media/downloads/sort&#39;</span><span class="p">:</span> <span class="s1">&#39;/Media/hlinks/&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="p">},</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="o">/**</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*</span> <span class="err">需要包含的后缀，如果与</span><span class="n">exclude同时配置</span><span class="err">，则取两者的交集</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*</span> <span class="n">include</span> <span class="err">留空表示包含所有文件</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*</span> <span class="err">后缀不够用?</span> <span class="err">高阶用法</span><span class="p">:</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">hlink</span><span class="o">.</span><span class="n">likun</span><span class="o">.</span><span class="n">me</span><span class="o">/</span><span class="n">other</span><span class="o">/</span><span class="n">v2</span><span class="o">.</span><span class="n">html</span><span class="c1">#%E6%96%B0%E5%A2%9E%E5%8A%9F%E8%83%BD</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*/</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="n">include</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="s1">&#39;mp4&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="s1">&#39;mkv&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="s1">&#39;mka&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="p">],</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="o">/**</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*</span> <span class="err">需要排除的后缀，如果与</span><span class="n">include同时配置</span><span class="err">，则取两者的交集</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*</span> <span class="err">后缀不够用?</span> <span class="err">高阶用法</span><span class="p">:</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">hlink</span><span class="o">.</span><span class="n">likun</span><span class="o">.</span><span class="n">me</span><span class="o">/</span><span class="n">other</span><span class="o">/</span><span class="n">v2</span><span class="o">.</span><span class="n">html</span><span class="c1">#%E6%96%B0%E5%A2%9E%E5%8A%9F%E8%83%BD</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*/</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="n">exclude</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="s1">&#39;**/CDs/**&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="s1">&#39;**/Scans/**&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="s1">&#39;ass&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="p">],</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="o">/**</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*</span> <span class="err">@</span><span class="n">scope</span> <span class="err">该配置项</span> <span class="n">hlink</span> <span class="err">专用</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*</span> <span class="err">是否保持原有目录结构，为</span><span class="n">false时则只保存一级目录结构</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*</span> <span class="err">可选值</span><span class="p">:</span> <span class="bp">true</span><span class="o">/</span><span class="bp">false</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*</span> <span class="err">例子：</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*</span>  <span class="o">-</span> <span class="err">源地址目录为：</span><span class="o">/</span><span class="n">a</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*</span>  <span class="o">-</span> <span class="err">目标地址目录为</span><span class="p">:</span> <span class="o">/</span><span class="n">d</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*</span>  <span class="o">-</span> <span class="err">链接的文件地址为</span> <span class="o">/</span><span class="n">a</span><span class="o">/</span><span class="n">b</span><span class="o">/</span><span class="n">c</span><span class="o">/</span><span class="n">z</span><span class="o">/</span><span class="n">y</span><span class="o">/</span><span class="n">mv</span><span class="o">.</span><span class="n">mkv</span><span class="err">；</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*</span>  <span class="err">如果设置为</span><span class="bp">true</span>  <span class="err">生成的硬链地址为</span><span class="p">:</span> <span class="o">/</span><span class="n">d</span><span class="o">/</span><span class="n">b</span><span class="o">/</span><span class="n">c</span><span class="o">/</span><span class="n">z</span><span class="o">/</span><span class="n">y</span><span class="o">/</span><span class="n">mv</span><span class="o">.</span><span class="n">mkv</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*</span>  <span class="err">如果设置为</span><span class="bp">false</span> <span class="err">生成的硬链地址为：</span><span class="o">/</span><span class="n">d</span><span class="o">/</span><span class="n">y</span><span class="o">/</span><span class="n">mv</span><span class="o">.</span><span class="n">mkv</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*/</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="n">keepDirStruct</span><span class="p">:</span> <span class="bp">true</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="o">/**</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*</span> <span class="err">@</span><span class="n">scope</span> <span class="err">该配置项</span> <span class="n">hlink</span> <span class="err">专用</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*</span> <span class="err">是否打开缓存，为</span><span class="n">true表示打开</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*</span> <span class="err">可选值</span><span class="p">:</span> <span class="bp">true</span><span class="o">/</span><span class="bp">false</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*</span> <span class="err">打开后，每次硬链后会把对应文件存入缓存，就算下次删除硬链，也不会进行硬链</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*/</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="n">openCache</span><span class="p">:</span> <span class="bp">false</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="o">/**</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*</span> <span class="err">@</span><span class="n">scope</span> <span class="err">该配置项</span> <span class="n">hlink</span> <span class="err">专用</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*</span> <span class="err">是否为独立文件创建同名文件夹，为</span><span class="n">true表示创建</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*</span> <span class="err">可选值</span><span class="p">:</span> <span class="bp">true</span><span class="o">/</span><span class="bp">false</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*/</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="n">mkdirIfSingle</span><span class="p">:</span> <span class="bp">true</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="o">/**</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*</span> <span class="err">@</span><span class="n">scope</span> <span class="err">该配置项为</span> <span class="n">hlink</span> <span class="n">prune</span> <span class="err">命令专用</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*</span> <span class="err">是否删除文件及所在目录，为</span><span class="n">false只会删除文件</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*</span> <span class="err">可选值</span><span class="p">:</span> <span class="bp">true</span><span class="o">/</span><span class="bp">false</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">   <span class="o">*/</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="n">deleteDir</span><span class="p">:</span> <span class="bp">false</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>再在任务列表中创建任务，有需要可以设置定时循环。</p>
+<h4 id="脚本"><a href="#%e8%84%9a%e6%9c%ac" class="header-anchor"></a>脚本
+</h4><p>由于总是要打开 web 端运行，感觉还是比较麻烦，所以用 AI 制作了一个脚本方便我自己日常使用。目前自用很舒适，Bug 不清楚，有需要可以去<a class="link" href="https://github.com/Lain0v0/bakatools?tab=readme-ov-file#anime_sort"  target="_blank" rel="noopener"
+    >我的 Github</a>参考修改。</p>
+<h3 id="重命名"><a href="#%e9%87%8d%e5%91%bd%e5%90%8d" class="header-anchor"></a>重命名
+</h3><p>对文件经过<strong>硬链接</strong>之后，只要不修改文件内的内容，就可以任意操作而不影响原始文件了。因此可以随意重命名，以适配 emby。（jellyfin 可以按相同规律。plex 仅可参考，具体还得看官方文档。）</p>
+<p>对于番剧，将命名改成以下格式：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">- 番剧名 (年代) [tmdbid=编号]  # 加上编号更利于准确识别，名称和TMDB一致也可以不需要。
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">	- 特典  # 番剧目录下，任意被命名为extras、specials、shorts、scenes、featurettes、behind the scenes、deleted scenes、interviews、trailers、Season 0的文件夹，都会被识别到媒体库的特典文件夹内，对于番剧来说并不友好，因此推荐把真正的特典内容放在Season 0中。
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">	- 季度  # 按Season 1，Season 02等命名文件夹
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">		- 任意名称+季度集数+加后缀.视频格式  # 识别排在文件名最前的季度与集数
+</span></span></code></pre></div><p>另外还有多种命名方式和文件摆放方式，具体可以看<a class="link" href="https://emby.media/support/articles/TV-Naming.html"  target="_blank" rel="noopener"
+    >emby-tv 命名规则</a>。</p>
+<p>对于动画电影，就相对来说比较简单：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">- 电影名 (年代) [tmdbid=编号]  # 加上编号更利于准确识别，名称和TMDB一致也可以不需要。
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">	 - 特典  # 统一使用extras文件夹就行
+</span></span><span class="line"><span class="cl">		  - 电影名 (年代) - 分辨率标识  # 加上分辨率可以应对同一部电影不同分辨率的情况。
+</span></span></code></pre></div><p>其他命名规则，具体可以看<a class="link" href="https://emby.media/support/articles/Movie-Naming.html"  target="_blank" rel="noopener"
+    >emby-movie 命名规则</a>。</p>
+<p>按照上面的原理，以略微复杂的 <strong><a class="link" href="https://www.themoviedb.org/tv/52891-yuruyuri"  target="_blank" rel="noopener"
+    >摇曳百合</a></strong>（究级难整理的得属物语系列了）为案例示范。</p>
+<p>以下是硬链接一次筛选过后的原文件名称（选取代表性的部分）：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">- [VCB-Studio] Yuru Yuri [Ma10p_1080p]
+</span></span><span class="line"><span class="cl">	- SPs
+</span></span><span class="line"><span class="cl">		- [VCB-Studio] Yuru Yuri [SP][Ma10p_1080p][x265_flac].mkv
+</span></span><span class="line"><span class="cl">		- [VCB-Studio] Yuru Yuri [CM01][Ma10p_1080p][x265_flac].mkv
+</span></span><span class="line"><span class="cl">	- [VCB-Studio] Yuru Yuri [01][Ma10p_1080p][x265_flac].mkv
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">- [VCB-Studio] Yuru Yuri 2 [Ma10p_1080p]
+</span></span><span class="line"><span class="cl">  	- SPs
+</span></span><span class="line"><span class="cl">		- [VCB-Studio] Yuru Yuri 2 [Art Design01 Akari][Ma10p_1080p][x265_flac].mkv
+</span></span><span class="line"><span class="cl">		- [VCB-Studio] Yuru Yuri 2 [NCOP01][Ma10p_1080p][x265_flac].mkv
+</span></span><span class="line"><span class="cl">	- [VCB-Studio] Yuru Yuri 2 [01][Ma10p_1080p][x265_2flac].mkv
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">- [VCB-Studio] Yuru Yuri 3 [Ma10p_1080p]
+</span></span><span class="line"><span class="cl">	- SPs
+</span></span><span class="line"><span class="cl">		- [VCB-Studio] Yuru Yuri 3 [PV01][Ma10p_1080p][x265_flac].mkv
+</span></span><span class="line"><span class="cl">	- [VCB-Studio] Yuru Yuri 3 [01][Ma10p_1080p][x265_2flac].mkv
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">- [VCB-Studio] Yuru Yuri Nachuyachumi! [Ma10p_1080p]
+</span></span><span class="line"><span class="cl">  	- SPs
+</span></span><span class="line"><span class="cl">	  	- [VCB-Studio] Yuru Yuri Nachuyachumi!+ [Preview01][Ma10p_1080p][x265_flac].mkv
+</span></span><span class="line"><span class="cl">	  	- [VCB-Studio] Yuru Yuri Nachuyachumi! [NCED][Ma10p_1080p][x265_flac].mkv
+</span></span><span class="line"><span class="cl">	- [VCB-Studio] Yuru Yuri Nachuyachumi! [Ma10p_1080p][x265_flac].mkv
+</span></span><span class="line"><span class="cl">	- [VCB-Studio] Yuru Yuri Nachuyachumi! [Ma10p_1080p][x265_flac].mka
+</span></span><span class="line"><span class="cl">	- [VCB-Studio] Yuru Yuri Nachuyachumi!+ [02][Ma10p_1080p][x265_flac].mkv
+</span></span></code></pre></div><p>按照我的习惯，重命名并且分类后为：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">- 摇曳百合 (2011)
+</span></span><span class="line"><span class="cl">	- CM
+</span></span><span class="line"><span class="cl">		- season.nfo
+</span></span><span class="line"><span class="cl">		- 摇曳百合 CM01 - 1080p.mkv
+</span></span><span class="line"><span class="cl">	- OPED
+</span></span><span class="line"><span class="cl">		- season.nfo
+</span></span><span class="line"><span class="cl">	    - 摇曳百合♪♪ NCOP01 - 1080p.mkv
+</span></span><span class="line"><span class="cl">	- PV
+</span></span><span class="line"><span class="cl">	    - season.nfo
+</span></span><span class="line"><span class="cl">	    - 摇曳百合 3☆Hi！ PV01 - 1080p-trailer.mkv
+</span></span><span class="line"><span class="cl">	- Yokoku
+</span></span><span class="line"><span class="cl">	    - season.nfo
+</span></span><span class="line"><span class="cl">	    - 摇曳百合 夏日时光！+ Preview01 - 1080p.mkv
+</span></span><span class="line"><span class="cl">	- Season 0 [Airota@VCB-Studio]
+</span></span><span class="line"><span class="cl">	    - 摇曳百合 - S01E01 - 1080p.mkv
+</span></span><span class="line"><span class="cl">	    - 摇曳百合 夏日时光！+ + - S00E03 - 1080p.mkv
+</span></span><span class="line"><span class="cl">	    - 摇曳百合♪♪  - S00E09 -  Art Design01 Akari - 1080p.mkv
+</span></span><span class="line"><span class="cl">	- Season 1 (2011) [Airota@VCB-Studio]
+</span></span><span class="line"><span class="cl">	    - 摇曳百合 - S00E01 - 1080p.mkv
+</span></span><span class="line"><span class="cl">	- Season 2 (2012) [Airota@VCB-Studio]
+</span></span><span class="line"><span class="cl">	    - 摇曳百合 - S02E01 - 1080p.mkv
+</span></span><span class="line"><span class="cl">	- Season 3 (2015) [Airota@VCB-Studio]
+</span></span><span class="line"><span class="cl">	    - 摇曳百合 - S03E01 - 1080p.mkv
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">- 摇曳百合 夏日时光！ (2014)  [VCB-Studio]
+</span></span><span class="line"><span class="cl">	- extras
+</span></span><span class="line"><span class="cl">	    - 摇曳百合 夏日时光！ NCED - 1080p.mkv
+</span></span><span class="line"><span class="cl">	-  摇曳百合 夏日时光！ (2014) - 1080p.mkv
+</span></span><span class="line"><span class="cl">	-  摇曳百合 夏日时光！ (2014) - 1080p.mka
+</span></span></code></pre></div><p>再把它们分别移动至媒体库：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">- NAS
+</span></span><span class="line"><span class="cl">    - Media  # 媒体库分区
+</span></span><span class="line"><span class="cl">	    - anime
+</span></span><span class="line"><span class="cl">	        - 摇曳百合 (2011)
+</span></span><span class="line"><span class="cl">		- animemovie
+</span></span><span class="line"><span class="cl">			- 摇曳百合 夏日时光！ (2014)  [VCB-Studio]
+</span></span></code></pre></div><p><strong>注意：</strong> <code>CM</code>、<code>OPED</code>、<code>PV</code>、<code>Yokoku</code>这些带<code>season.nfo</code>的文件夹，其实可以是根据自己需求，任意建立的文件夹。<code>season.nfo</code>是自己建立的文件，通过修改其中的元数据信息，让其在媒体库中以分类文件夹形式显示。</p>
+<p>例如，<code>CM</code>中的 season.nfo 文件为：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">&lt;?xml version=&#34;1.0&#34; encoding=&#34;utf-8&#34; standalone=&#34;yes&#34;?&gt;
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">&lt;season&gt;
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  &lt;plot&gt;&lt;![CDATA[电视放送广告]]&gt;&lt;/plot&gt;
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  &lt;outline&gt;&lt;![CDATA[电视放送广告]]&gt;&lt;/outline&gt;
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  &lt;lockdata&gt;true&lt;/lockdata&gt;
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  &lt;dateadded&gt;2025-09-22 16:40:44&lt;/dateadded&gt;
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  &lt;title&gt;广告&lt;/title&gt;
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  &lt;sorttitle&gt;广告&lt;/sorttitle&gt;
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  &lt;seasonnumber&gt;103&lt;/seasonnumber&gt;
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">&lt;/season&gt;
+</span></span></code></pre></div><p>大量的重命名和分类操作也可以用脚本来减轻重复劳动的压力，有需要的话同样可以参考<a class="link" href="https://github.com/Lain0v0/bakatools?tab=readme-ov-file#anime_sort"  target="_blank" rel="noopener"
+    >我的 Github</a>。</p>
+<h2 id="媒体库"><a href="#%e5%aa%92%e4%bd%93%e5%ba%93" class="header-anchor"></a>媒体库
+</h2><p>我使用的是<strong>emby</strong>（因为很久以前就购买了永久会员），jellyfin 的设置与 emby 几乎相同，plex 没有用过。</p>
+<h3 id="安装"><a href="#%e5%ae%89%e8%a3%85" class="header-anchor"></a>安装
+</h3><p>同样是使用 Docker-compose，安装方法参考 <a class="link" href="https://orinnge.com/posts/docker-compose-use/"  target="_blank" rel="noopener"
+    >《Docker-Compose 的日常使用》</a>。</p>
+<p>我的 yaml 文件配置如下：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nn">---</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">services</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">emby</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l">lscr.io/linuxserver/emby:beta</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="l">emby</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">environment</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="c"># 用户和组ID设置</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="l">PUID=填自己的</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="l">PGID=填自己的</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="c"># 时区设置</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="l">TZ=Asia/Shanghai</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">volumes</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="c"># 配置目录</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="l">/volume1/docker/emby-beta/library:/config:rw</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="c"># 媒体库目录</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="l">/volume1/music:/music</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="l">/volume2/Media/anime:/anime</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="l">/volume2/Media/downloads/Bangumi:/bangumi:rw</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="l">/volume2/Media/animemovie:/animemovie:rw</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">ports</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="c"># 主要端口（修改为8888）</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="m">8888</span><span class="p">:</span><span class="m">8096</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="c"># HTTPS端口（可选）</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="m">8920</span><span class="p">:</span><span class="m">8920</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">devices</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="c"># Intel硬解设备映射（关键）</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="l">/dev/dri:/dev/dri</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l">unless-stopped</span><span class="w">
+</span></span></span></code></pre></div><p><strong>插件：</strong></p>
+<ol>
+<li>TheMovieDb：官方自带的刮削插件，使用这个足够满足绝大多数需求。</li>
+<li><a class="link" href="https://github.com/kookxiang/jellyfin-plugin-bangumi"  target="_blank" rel="noopener"
+    >Bangumi Lite</a>：Bangumi 自动点格子，放在<code>/config/plugins</code>中就行。</li>
+</ol>
+<h3 id="设置"><a href="#%e8%ae%be%e7%bd%ae" class="header-anchor"></a>设置
+</h3><p>大部分默认设置即可，我一般只更改以下几项。</p>
+<h4 id="用户"><a href="#%e7%94%a8%e6%88%b7" class="header-anchor"></a>用户
+</h4><ol>
+<li>将默认用户更改为管理员用户，设置密码，给最高权限。</li>
+<li>新增一个专门看动漫的用户，无密码，有限权限，设置仅可观看动漫相关的媒体库，不允许删除文件等操作。日常观看都用这个用户，防止误操作。</li>
+</ol>
+<h4 id="媒体库-1"><a href="#%e5%aa%92%e4%bd%93%e5%ba%93-1" class="header-anchor"></a>媒体库
+</h4><p>建立追番、动漫、剧场版、音乐四个媒体库。<br>
+
+
+<div class="post-img-view">
+<a data-fancybox="gallery" href="PixPin_2025-10-06_16-45-09.webp">
+<img src="PixPin_2025-10-06_16-45-09.webp" alt=""  />
+</a>
+</div>
+</p>
+<p>以<strong>动漫</strong>媒体库为例进行设置，其他设置大同小异。</p>
+<p>
+
+<div class="post-img-view">
+<a data-fancybox="gallery" href="PixPin_2025-10-06_17-17-05.webp">
+<img src="PixPin_2025-10-06_17-17-05.webp" alt=""  />
+</a>
+</div>
+<br>
+<strong>文件夹：</strong> 直接填在 docker-compose 中映射好的分类目录<code>/anime</code>，或者其他你自定义的。<br>
+<strong>共享网络文件夹：</strong> 填 Nas 上文件夹的实际地址，如<code>nfs://ip地址/volume2/Media/anime</code>，需要开启 smb 或者 nfs 功能，我习惯用 nfs 读取。填写这一项可以获取到文件的实际地址，方便用 mpv 等播放器观看时直接打开本地文件，而不是使用流媒体播放。</p>
+<p>
+
+<div class="post-img-view">
+<a data-fancybox="gallery" href="PixPin_2025-10-06_17-19-06.webp">
+<img src="PixPin_2025-10-06_17-19-06.webp" alt=""  />
+</a>
+</div>
+<br>
+<strong>实时监视：</strong> 手动整理的媒体库，一般不开启，仅在<strong>追番</strong>媒体库开启。添加新动漫的时候，直接手动扫描一下媒体库就行。开启的话容易在整理还没完成的时候就自动刮削了元数据，生成很多命名不对的文件，导致文件混乱。</p>
+<p>
+
+<div class="post-img-view">
+<a data-fancybox="gallery" href="PixPin_2025-10-06_17-21-17.webp">
+<img src="PixPin_2025-10-06_17-21-17.webp" alt=""  />
+</a>
+</div>
+<br>
+<strong>nfo：</strong> 开启后会读取文件同目录下的元数据文件信息，之前整理阶段自己制作的<code>season.nfo</code>就是靠这个生效。</p>
+<p>
+
+<div class="post-img-view">
+<a data-fancybox="gallery" href="PixPin_2025-10-06_17-25-19.webp">
+<img src="PixPin_2025-10-06_17-25-19.webp" alt=""  />
+</a>
+</div>
+<br>
+<strong>元数据下载器：</strong> 勾选后会按顺序获取元数据信息，所谓的<strong>刮削</strong>就是指这个。由于之前的整理阶段已经针对 TheMovieDb 做好了非常细致的命名，通常只需要选择 TheMovieDb 就行。我勾选 Bangumi 是为了同时获取 Bangumi 番剧的编号，用来自动点格子。<br>
+<strong>合集：</strong> 这个功能个人认为非常没用，又关不掉，还会如第一张截图所示生成一个普通情况下无法删除的媒体文件夹，逼死强迫症。因此设置成最大。关于如何删除后面再说。</p>
+<p>
+
+<div class="post-img-view">
+<a data-fancybox="gallery" href="PixPin_2025-10-06_18-35-47.webp">
+<img src="PixPin_2025-10-06_18-35-47.webp" alt=""  />
+</a>
+</div>
+<br>
+<strong>元数据储存方式：</strong> Nfo 勾选，勾选后才会用 nfo 文件的形式储存元数据。<br>
+<strong>图像获取器：</strong> 我喜欢优先选择 FanArt，FanArt 的海报图片质量通常更加高清，并且更纯粹，没有多余的广告演员等信息在海报上。其次再选择 TheMovieDb。<br>
+<strong>保存媒体图片到媒体文件夹中：</strong> 勾选。这样今后移动整理删除都更加方便整洁。</p>
+<p>
+
+<div class="post-img-view">
+<a data-fancybox="gallery" href="PixPin_2025-10-06_18-44-48.webp">
+<img src="PixPin_2025-10-06_18-44-48.webp" alt=""  />
+</a>
+</div>
+<br>
+<strong>字幕：</strong> 相关功能都不开启，对动漫类影视几乎没有任何作用。只对不在意这些，也不想折腾的人有用。自己收藏的影视还是自己找心仪的字幕比较好。<br>
+<strong>播放：</strong> 默认就行。仅影响 Bangumi 何时判断自动点格子。</p>
+<h3 id="效果"><a href="#%e6%95%88%e6%9e%9c" class="header-anchor"></a>效果
+</h3><p>
+
+<div class="post-img-view">
+<a data-fancybox="gallery" href="PixPin_2025-10-08_13-00-33.webp">
+<img src="PixPin_2025-10-08_13-00-33.webp" alt=""  />
+</a>
+</div>
+</p>
+<h3 id="tips"><a href="#tips" class="header-anchor"></a>Tips
+</h3><p>我遇到的一些问题，以及解决方案。</p>
+<h4 id="主页不好看怎么办"><a href="#%e4%b8%bb%e9%a1%b5%e4%b8%8d%e5%a5%bd%e7%9c%8b%e6%80%8e%e4%b9%88%e5%8a%9e" class="header-anchor"></a>主页不好看怎么办？
+</h4><p>使用<a class="link" href="https://github.com/Nolovenodie/emby-crx"  target="_blank" rel="noopener"
+    >emby-crx</a>项目，目前适用于 4.8 的正式版 emby，4.9 的测试版自己修改了好几天也无法适配，只能暂时放弃，在找懂代码的朋友修改中。</p>
+<p>以下是我自己用的笨方法：</p>
+<ol>
+<li>在<code>/docker/emby-beta/</code>下创建<code>emby-crx</code>目录。</li>
+<li>SSH 管理员模式进入 Nas，进入目录。</li>
+</ol>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">cd /volume1/docker/emby-beta/emby-crx
+</span></span></code></pre></div><ol start="3">
+<li>拉取主要使用的这几个文件到目录下，<code>main.js</code>使用的是<a class="link" href="https://github.com/Nolovenodie/emby-crx/issues/17"  target="_blank" rel="noopener"
+    >issues#17</a>：</li>
+</ol>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">wget https://raw.githubusercontent.com/Nolovenodie/emby-crx/master/static/css/style.css
+</span></span><span class="line"><span class="cl">wget https://raw.githubusercontent.com/Nolovenodie/emby-crx/master/static/js/common-utils.js
+</span></span><span class="line"><span class="cl">wget https://raw.githubusercontent.com/Nolovenodie/emby-crx/master/static/js/jquery-3.6.0.min.js
+</span></span><span class="line"><span class="cl">wget https://raw.githubusercontent.com/Nolovenodie/emby-crx/master/static/js/md5.min.js
+</span></span><span class="line"><span class="cl">wget https://raw.githubusercontent.com/mobclix/emby-crx/master/content/main.js
+</span></span></code></pre></div><ol start="4">
+<li>文件夹内新建对应的<code>config.js</code>：</li>
+</ol>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="k">class</span> <span class="n">Config</span><span class="p">{</span>
+</span></span><span class="line"><span class="cl">	<span class="n">constructor</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">		<span class="o">//</span><span class="err">媒体库</span><span class="n">id</span><span class="err">，用逗号分隔。进入媒体库后</span><span class="n">url里的parentId</span>
+</span></span><span class="line"><span class="cl">		<span class="o">//</span><span class="n">this</span><span class="o">.</span><span class="n">parentId</span> <span class="o">=</span> <span class="s2">&#34;5,21463&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">                <span class="n">this</span><span class="o">.</span><span class="n">parentId</span> <span class="o">=</span> <span class="s2">&#34;&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">		<span class="o">//</span><span class="err">滚屏间隔</span> <span class="n">ms</span>
+</span></span><span class="line"><span class="cl">		<span class="n">this</span><span class="o">.</span><span class="n">interval</span> <span class="o">=</span> <span class="mi">8000</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">		<span class="o">//</span><span class="err">是否开启随机</span>
+</span></span><span class="line"><span class="cl">		<span class="n">this</span><span class="o">.</span><span class="n">random</span> <span class="o">=</span> <span class="bp">true</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">		<span class="n">this</span><span class="o">.</span><span class="n">itemQuery</span><span class="o">=</span><span class="p">{</span>
+</span></span><span class="line"><span class="cl">			<span class="o">//</span><span class="err">返回横幅的最大数量，注意每</span><span class="mi">10</span><span class="err">个为一轮，一轮不足</span><span class="mi">10</span><span class="err">个的会被舍弃。例如</span><span class="mi">27</span><span class="err">则只显示两轮</span><span class="mi">20</span><span class="err">个</span>
+</span></span><span class="line"><span class="cl">			<span class="n">Limit</span> <span class="p">:</span> <span class="mi">20</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">integer</span><span class="p">)</span> <span class="n">Optional</span><span class="o">.</span> <span class="n">The</span> <span class="n">maximum</span> <span class="n">number</span> <span class="n">of</span> <span class="n">records</span> <span class="n">to</span> <span class="k">return</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">			<span class="o">//</span><span class="err">一般只需要关注上面几个配置，下面不了解的不需要修改</span>
+</span></span><span class="line"><span class="cl">			<span class="o">/*-------------------------------------------------------------------------------------------------------------------------------*/</span>
+</span></span><span class="line"><span class="cl">			<span class="n">Recursive</span> <span class="p">:</span> <span class="bp">true</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">boolean</span><span class="p">)</span> <span class="n">When</span> <span class="n">searching</span> <span class="n">within</span> <span class="n">folders</span><span class="p">,</span> <span class="n">this</span> <span class="n">determines</span> <span class="n">whether</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">the</span> <span class="n">search</span> <span class="n">will</span> <span class="n">be</span> <span class="n">recursive</span><span class="o">.</span> <span class="bp">true</span><span class="o">/</span><span class="bp">false</span>
+</span></span><span class="line"><span class="cl">			<span class="n">SortOrder</span> <span class="p">:</span> <span class="s2">&#34;Descending&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Sort</span> <span class="n">Order</span> <span class="o">-</span> <span class="n">Ascending</span><span class="p">,</span><span class="n">Descending</span>
+</span></span><span class="line"><span class="cl">			<span class="n">Fields</span> <span class="p">:</span> <span class="s2">&#34;ProductionYear&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span><span class="o">.</span> <span class="n">Specify</span> <span class="n">additional</span> <span class="n">fields</span> <span class="n">of</span> <span class="n">information</span> <span class="n">to</span> <span class="k">return</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">output</span><span class="o">.</span> <span class="n">This</span> <span class="n">allows</span> <span class="n">multiple</span><span class="p">,</span> <span class="n">comma</span> <span class="n">delimeted</span><span class="o">.</span> <span class="n">Options</span><span class="p">:</span> <span class="n">Budget</span><span class="p">,</span> <span class="n">Chapters</span><span class="p">,</span> <span class="n">DateCreated</span><span class="p">,</span> <span class="n">Genres</span><span class="p">,</span> <span class="n">HomePageUrl</span><span class="p">,</span> <span class="n">IndexOptions</span><span class="p">,</span> <span class="n">MediaStreams</span><span class="p">,</span> <span class="n">Overview</span><span class="p">,</span> <span class="n">ParentId</span><span class="p">,</span> <span class="ne">Path</span><span class="p">,</span> <span class="n">People</span><span class="p">,</span> <span class="n">ProviderIds</span><span class="p">,</span> <span class="n">PrimaryImageAspectRatio</span><span class="p">,</span> <span class="n">Revenue</span><span class="p">,</span> <span class="n">SortName</span><span class="p">,</span> <span class="n">Studios</span><span class="p">,</span> <span class="n">Taglines</span>
+</span></span><span class="line"><span class="cl">			<span class="n">EnableUserData</span> <span class="p">:</span> <span class="bp">false</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">boolean</span><span class="p">)</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">include</span> <span class="n">user</span> <span class="n">data</span>
+</span></span><span class="line"><span class="cl">			<span class="n">ImageTypeLimit</span> <span class="p">:</span> <span class="mi">1</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">integer</span><span class="p">)</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">the</span> <span class="nb">max</span> <span class="n">number</span> <span class="n">of</span> <span class="n">images</span> <span class="n">to</span> <span class="k">return</span><span class="p">,</span> <span class="n">per</span> <span class="n">image</span> <span class="n">type</span>
+</span></span><span class="line"><span class="cl">			<span class="n">Fields</span> <span class="p">:</span> <span class="s2">&#34;ProductionYear&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span><span class="o">.</span> <span class="n">Specify</span> <span class="n">additional</span> <span class="n">fields</span> <span class="n">of</span> <span class="n">information</span> <span class="n">to</span> <span class="k">return</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">output</span><span class="o">.</span> <span class="n">This</span> <span class="n">allows</span> <span class="n">multiple</span><span class="p">,</span> <span class="n">comma</span> <span class="n">delimeted</span><span class="o">.</span> <span class="n">Options</span><span class="p">:</span> <span class="n">Budget</span><span class="p">,</span> <span class="n">Chapters</span><span class="p">,</span> <span class="n">DateCreated</span><span class="p">,</span> <span class="n">Genres</span><span class="p">,</span> <span class="n">HomePageUrl</span><span class="p">,</span> <span class="n">IndexOptions</span><span class="p">,</span> <span class="n">MediaStreams</span><span class="p">,</span> <span class="n">Overview</span><span class="p">,</span> <span class="n">ParentId</span><span class="p">,</span> <span class="ne">Path</span><span class="p">,</span> <span class="n">People</span><span class="p">,</span> <span class="n">ProviderIds</span><span class="p">,</span> <span class="n">PrimaryImageAspectRatio</span><span class="p">,</span> <span class="n">Revenue</span><span class="p">,</span> <span class="n">SortName</span><span class="p">,</span> <span class="n">Studios</span><span class="p">,</span> <span class="n">Taglines</span>
+</span></span><span class="line"><span class="cl">			<span class="n">IncludeItemTypes</span> <span class="p">:</span> <span class="s2">&#34;Movie,Series&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span><span class="o">.</span> <span class="n">If</span> <span class="n">specified</span><span class="p">,</span> <span class="n">results</span> <span class="n">will</span> <span class="n">be</span> <span class="n">filtered</span> <span class="n">based</span> <span class="n">on</span> <span class="n">item</span> <span class="n">type</span><span class="o">.</span> <span class="n">This</span> <span class="n">allows</span> <span class="n">multiple</span><span class="p">,</span> <span class="n">comma</span> <span class="n">delimeted</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">ImageTypes</span> <span class="p">:</span> <span class="s2">&#34;Backdrop&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span><span class="o">.</span> <span class="n">If</span> <span class="n">specified</span><span class="p">,</span> <span class="n">results</span> <span class="n">will</span> <span class="n">be</span> <span class="n">filtered</span> <span class="n">based</span> <span class="n">on</span> <span class="n">those</span> <span class="n">containing</span> <span class="n">image</span> <span class="n">types</span><span class="o">.</span> <span class="n">This</span> <span class="n">allows</span> <span class="n">multiple</span><span class="p">,</span> <span class="n">comma</span> <span class="n">delimited</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">EnableImageTypes</span> <span class="p">:</span> <span class="s2">&#34;Logo,Backdrop&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span><span class="o">.</span> <span class="n">The</span> <span class="n">image</span> <span class="n">types</span> <span class="n">to</span> <span class="n">include</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">output</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">SortBy</span> <span class="p">:</span> <span class="s2">&#34;ProductionYear, PremiereDate, SortName&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span><span class="o">.</span> <span class="n">Specify</span> <span class="n">one</span> <span class="ow">or</span> <span class="n">more</span> <span class="n">sort</span> <span class="n">orders</span><span class="p">,</span> <span class="n">comma</span> <span class="n">delimeted</span><span class="o">.</span> <span class="n">Options</span><span class="p">:</span> <span class="n">Album</span><span class="p">,</span> <span class="n">AlbumArtist</span><span class="p">,</span> <span class="n">Artist</span><span class="p">,</span> <span class="n">Budget</span><span class="p">,</span> <span class="n">CommunityRating</span><span class="p">,</span> <span class="n">CriticRating</span><span class="p">,</span> <span class="n">DateCreated</span><span class="p">,</span> <span class="n">DatePlayed</span><span class="p">,</span> <span class="n">PlayCount</span><span class="p">,</span> <span class="n">PremiereDate</span><span class="p">,</span> <span class="n">ProductionYear</span><span class="p">,</span> <span class="n">SortName</span><span class="p">,</span> <span class="n">Random</span><span class="p">,</span> <span class="n">Revenue</span><span class="p">,</span> <span class="n">Runtime</span>
+</span></span><span class="line"><span class="cl">			<span class="n">ArtistType</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Artist</span> <span class="ow">or</span> <span class="n">AlbumArtist</span>
+</span></span><span class="line"><span class="cl">			<span class="n">MaxOfficialRating</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">maximum</span> <span class="n">official</span> <span class="n">rating</span> <span class="p">(</span><span class="n">PG</span><span class="p">,</span> <span class="n">PG</span><span class="o">-</span><span class="mi">13</span><span class="p">,</span> <span class="n">TV</span><span class="o">-</span><span class="n">MA</span><span class="p">,</span> <span class="n">etc</span><span class="p">)</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">HasThemeSong</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">boolean</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">items</span> <span class="n">with</span> <span class="n">theme</span> <span class="n">songs</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">HasThemeVideo</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">boolean</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">items</span> <span class="n">with</span> <span class="n">theme</span> <span class="n">videos</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">HasSubtitles</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">boolean</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">items</span> <span class="n">with</span> <span class="n">subtitles</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">HasSpecialFeature</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">boolean</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">items</span> <span class="n">with</span> <span class="n">special</span> <span class="n">features</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">HasTrailer</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">boolean</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">items</span> <span class="n">with</span> <span class="n">trailers</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">AdjacentTo</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span><span class="o">.</span> <span class="n">Return</span> <span class="n">items</span> <span class="n">that</span> <span class="n">are</span> <span class="n">siblings</span> <span class="n">of</span> <span class="n">a</span> <span class="n">supplied</span> <span class="n">item</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">MinIndexNumber</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">integer</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">minimum</span> <span class="n">index</span> <span class="n">number</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">MaxPlayers</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">integer</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">minimum</span> <span class="n">number</span> <span class="n">of</span> <span class="n">game</span> <span class="n">players</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">ParentIndexNumber</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">integer</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">parent</span> <span class="n">index</span> <span class="n">number</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">HasParentalRating</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">integer</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">items</span> <span class="n">that</span> <span class="n">have</span> <span class="ow">or</span> <span class="k">do</span> <span class="ow">not</span> <span class="n">have</span> <span class="n">a</span> <span class="n">parental</span> <span class="n">rating</span>
+</span></span><span class="line"><span class="cl">			<span class="n">IsHD</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">boolean</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">items</span> <span class="n">that</span> <span class="n">are</span> <span class="n">HD</span> <span class="ow">or</span> <span class="ow">not</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">LocationTypes</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span><span class="o">.</span> <span class="n">If</span> <span class="n">specified</span><span class="p">,</span> <span class="n">results</span> <span class="n">will</span> <span class="n">be</span> <span class="n">filtered</span> <span class="n">based</span> <span class="n">on</span> <span class="n">LocationType</span><span class="o">.</span> <span class="n">This</span> <span class="n">allows</span> <span class="n">multiple</span><span class="p">,</span> <span class="n">comma</span> <span class="n">delimeted</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">ExcludeLocationTypes</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span><span class="o">.</span> <span class="n">If</span> <span class="n">specified</span><span class="p">,</span> <span class="n">results</span> <span class="n">will</span> <span class="n">be</span> <span class="n">filtered</span> <span class="n">based</span> <span class="n">on</span> <span class="n">LocationType</span><span class="o">.</span> <span class="n">This</span> <span class="n">allows</span> <span class="n">multiple</span><span class="p">,</span> <span class="n">comma</span> <span class="n">delimeted</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">IsMissing</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">boolean</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">items</span> <span class="n">that</span> <span class="n">are</span> <span class="n">missing</span> <span class="n">episodes</span> <span class="ow">or</span> <span class="ow">not</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">IsUnaired</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">boolean</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">items</span> <span class="n">that</span> <span class="n">are</span> <span class="n">unaired</span> <span class="n">episodes</span> <span class="ow">or</span> <span class="ow">not</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">MinCommunityRating</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">number</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">minimum</span> <span class="n">community</span> <span class="n">rating</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">MinCriticRating</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">number</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">minimum</span> <span class="n">critic</span> <span class="n">rating</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">AiredDuringSeason</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">integer</span><span class="p">)</span> <span class="n">Gets</span> <span class="n">all</span> <span class="n">episodes</span> <span class="n">that</span> <span class="n">aired</span> <span class="n">during</span> <span class="n">a</span> <span class="n">season</span><span class="p">,</span> <span class="n">including</span> <span class="n">specials</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">MinPremiereDate</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span><span class="o">.</span> <span class="n">The</span> <span class="n">minimum</span> <span class="n">premiere</span> <span class="n">date</span><span class="o">.</span> <span class="n">Format</span> <span class="o">=</span> <span class="n">ISO</span>
+</span></span><span class="line"><span class="cl">			<span class="n">MinDateLastSaved</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span><span class="o">.</span> <span class="n">The</span> <span class="n">minimum</span> <span class="n">premiere</span> <span class="n">date</span><span class="o">.</span> <span class="n">Format</span> <span class="o">=</span> <span class="n">ISO</span>
+</span></span><span class="line"><span class="cl">			<span class="n">MinDateLastSavedForUser</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span><span class="o">.</span> <span class="n">The</span> <span class="n">minimum</span> <span class="n">premiere</span> <span class="n">date</span><span class="o">.</span> <span class="n">Format</span> <span class="o">=</span> <span class="n">ISO</span>
+</span></span><span class="line"><span class="cl">			<span class="n">MaxPremiereDate</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span><span class="o">.</span> <span class="n">The</span> <span class="n">maximum</span> <span class="n">premiere</span> <span class="n">date</span><span class="o">.</span> <span class="n">Format</span> <span class="o">=</span> <span class="n">ISO</span>
+</span></span><span class="line"><span class="cl">			<span class="n">HasOverview</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">boolean</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">items</span> <span class="n">that</span> <span class="n">have</span> <span class="n">an</span> <span class="n">overview</span> <span class="ow">or</span> <span class="ow">not</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">HasImdbId</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">boolean</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">items</span> <span class="n">that</span> <span class="n">have</span> <span class="n">an</span> <span class="n">imdb</span> <span class="n">id</span> <span class="ow">or</span> <span class="ow">not</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">HasTmdbId</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">boolean</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">items</span> <span class="n">that</span> <span class="n">have</span> <span class="n">a</span> <span class="n">tmdb</span> <span class="n">id</span> <span class="ow">or</span> <span class="ow">not</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">HasTvdbId</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">boolean</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">items</span> <span class="n">that</span> <span class="n">have</span> <span class="n">a</span> <span class="n">tvdb</span> <span class="n">id</span> <span class="ow">or</span> <span class="ow">not</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">ExcludeItemIds</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span><span class="o">.</span> <span class="n">If</span> <span class="n">specified</span><span class="p">,</span> <span class="n">results</span> <span class="n">will</span> <span class="n">be</span> <span class="n">filtered</span> <span class="n">by</span> <span class="n">exxcluding</span> <span class="n">item</span> <span class="n">ids</span><span class="o">.</span> <span class="n">This</span> <span class="n">allows</span> <span class="n">multiple</span><span class="p">,</span> <span class="n">comma</span> <span class="n">delimeted</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">StartIndex</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">integer</span><span class="p">)</span> <span class="n">Optional</span><span class="o">.</span> <span class="n">The</span> <span class="n">record</span> <span class="n">index</span> <span class="n">to</span> <span class="n">start</span> <span class="n">at</span><span class="o">.</span> <span class="n">All</span> <span class="n">items</span> <span class="n">with</span> <span class="n">a</span> <span class="n">lower</span> <span class="n">index</span> <span class="n">will</span> <span class="n">be</span> <span class="n">dropped</span> <span class="n">from</span> <span class="n">the</span> <span class="n">results</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">ExcludeItemTypes</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span><span class="o">.</span> <span class="n">If</span> <span class="n">specified</span><span class="p">,</span> <span class="n">results</span> <span class="n">will</span> <span class="n">be</span> <span class="n">filtered</span> <span class="n">based</span> <span class="n">on</span> <span class="n">item</span> <span class="n">type</span><span class="o">.</span> <span class="n">This</span> <span class="n">allows</span> <span class="n">multiple</span><span class="p">,</span> <span class="n">comma</span> <span class="n">delimeted</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">AnyProviderIdEquals</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span><span class="o">.</span> <span class="n">If</span> <span class="n">specified</span><span class="p">,</span> <span class="n">result</span> <span class="n">will</span> <span class="n">be</span> <span class="n">filtered</span> <span class="n">to</span> <span class="n">contain</span> <span class="n">only</span> <span class="n">items</span> <span class="n">which</span> <span class="n">match</span> <span class="n">at</span> <span class="n">least</span> <span class="n">one</span> <span class="n">of</span> <span class="n">the</span> <span class="n">specified</span> <span class="n">IDs</span><span class="o">.</span> <span class="n">Each</span> <span class="n">provider</span> <span class="n">ID</span> <span class="n">must</span> <span class="n">be</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">form</span> <span class="s1">&#39;prov.id&#39;</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">g</span><span class="o">.</span> <span class="s1">&#39;imdb.tt123456&#39;</span><span class="o">.</span> <span class="n">This</span> <span class="n">allows</span> <span class="n">multiple</span><span class="p">,</span> <span class="n">comma</span> <span class="n">delimeted</span> <span class="n">value</span> <span class="n">pairs</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">Filters</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span><span class="o">.</span> <span class="n">Specify</span> <span class="n">additional</span> <span class="n">filters</span> <span class="n">to</span> <span class="n">apply</span><span class="o">.</span> <span class="n">This</span> <span class="n">allows</span> <span class="n">multiple</span><span class="p">,</span> <span class="n">comma</span> <span class="n">delimeted</span><span class="o">.</span> <span class="n">Options</span><span class="p">:</span> <span class="n">IsFolder</span><span class="p">,</span> <span class="n">IsNotFolder</span><span class="p">,</span> <span class="n">IsUnplayed</span><span class="p">,</span> <span class="n">IsPlayed</span><span class="p">,</span> <span class="n">IsFavorite</span><span class="p">,</span> <span class="n">IsResumable</span><span class="p">,</span> <span class="n">Likes</span><span class="p">,</span> <span class="n">Dislikes</span>
+</span></span><span class="line"><span class="cl">			<span class="n">IsFavorite</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">boolean</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">items</span> <span class="n">that</span> <span class="n">are</span> <span class="n">marked</span> <span class="n">as</span> <span class="n">favorite</span><span class="p">,</span> <span class="ow">or</span> <span class="ow">not</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">IsMovie</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">boolean</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="k">for</span> <span class="n">movies</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">IsSeries</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">boolean</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="k">for</span> <span class="n">movies</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">IsNews</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">boolean</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="k">for</span> <span class="n">news</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">IsKids</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">boolean</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="k">for</span> <span class="n">kids</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">IsSports</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">boolean</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="k">for</span> <span class="n">sports</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">MediaTypes</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">MediaType</span><span class="o">.</span> <span class="n">Allows</span> <span class="n">multiple</span><span class="p">,</span> <span class="n">comma</span> <span class="n">delimited</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">IsPlayed</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">items</span> <span class="n">that</span> <span class="n">are</span> <span class="n">played</span><span class="p">,</span> <span class="ow">or</span> <span class="ow">not</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">Genres</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span><span class="o">.</span> <span class="n">If</span> <span class="n">specified</span><span class="p">,</span> <span class="n">results</span> <span class="n">will</span> <span class="n">be</span> <span class="n">filtered</span> <span class="n">based</span> <span class="n">on</span> <span class="n">genre</span><span class="o">.</span> <span class="n">This</span> <span class="n">allows</span> <span class="n">multiple</span><span class="p">,</span> <span class="n">pipe</span> <span class="n">delimeted</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">OfficialRatings</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span><span class="o">.</span> <span class="n">If</span> <span class="n">specified</span><span class="p">,</span> <span class="n">results</span> <span class="n">will</span> <span class="n">be</span> <span class="n">filtered</span> <span class="n">based</span> <span class="n">on</span> <span class="n">OfficialRating</span><span class="o">.</span> <span class="n">This</span> <span class="n">allows</span> <span class="n">multiple</span><span class="p">,</span> <span class="n">pipe</span> <span class="n">delimeted</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">Tags</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span><span class="o">.</span> <span class="n">If</span> <span class="n">specified</span><span class="p">,</span> <span class="n">results</span> <span class="n">will</span> <span class="n">be</span> <span class="n">filtered</span> <span class="n">based</span> <span class="n">on</span> <span class="n">tag</span><span class="o">.</span> <span class="n">This</span> <span class="n">allows</span> <span class="n">multiple</span><span class="p">,</span> <span class="n">pipe</span> <span class="n">delimeted</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">Years</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span><span class="o">.</span> <span class="n">If</span> <span class="n">specified</span><span class="p">,</span> <span class="n">results</span> <span class="n">will</span> <span class="n">be</span> <span class="n">filtered</span> <span class="n">based</span> <span class="n">on</span> <span class="n">production</span> <span class="n">year</span><span class="o">.</span> <span class="n">This</span> <span class="n">allows</span> <span class="n">multiple</span><span class="p">,</span> <span class="n">comma</span> <span class="n">delimeted</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">EnableImages</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">boolean</span><span class="p">)</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">include</span> <span class="n">image</span> <span class="n">information</span> <span class="ow">in</span> <span class="n">output</span>
+</span></span><span class="line"><span class="cl">			<span class="n">Person</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span><span class="o">.</span> <span class="n">If</span> <span class="n">specified</span><span class="p">,</span> <span class="n">results</span> <span class="n">will</span> <span class="n">be</span> <span class="n">filtered</span> <span class="n">to</span> <span class="n">include</span> <span class="n">only</span> <span class="n">those</span> <span class="n">containing</span> <span class="n">the</span> <span class="n">specified</span> <span class="n">person</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">PersonIds</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span><span class="o">.</span> <span class="n">If</span> <span class="n">specified</span><span class="p">,</span> <span class="n">results</span> <span class="n">will</span> <span class="n">be</span> <span class="n">filtered</span> <span class="n">to</span> <span class="n">include</span> <span class="n">only</span> <span class="n">those</span> <span class="n">containing</span> <span class="n">the</span> <span class="n">specified</span> <span class="n">person</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">PersonTypes</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span><span class="o">.</span> <span class="n">If</span> <span class="n">specified</span><span class="p">,</span> <span class="n">along</span> <span class="n">with</span> <span class="n">Person</span><span class="p">,</span> <span class="n">results</span> <span class="n">will</span> <span class="n">be</span> <span class="n">filtered</span> <span class="n">to</span> <span class="n">include</span> <span class="n">only</span> <span class="n">those</span> <span class="n">containing</span> <span class="n">the</span> <span class="n">specified</span> <span class="n">person</span> <span class="ow">and</span> <span class="n">PersonType</span><span class="o">.</span> <span class="n">Allows</span> <span class="n">multiple</span><span class="p">,</span> <span class="n">comma</span><span class="o">-</span><span class="n">delimited</span>
+</span></span><span class="line"><span class="cl">			<span class="n">Studios</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span><span class="o">.</span> <span class="n">If</span> <span class="n">specified</span><span class="p">,</span> <span class="n">results</span> <span class="n">will</span> <span class="n">be</span> <span class="n">filtered</span> <span class="n">based</span> <span class="n">on</span> <span class="n">studio</span><span class="o">.</span> <span class="n">This</span> <span class="n">allows</span> <span class="n">multiple</span><span class="p">,</span> <span class="n">pipe</span> <span class="n">delimeted</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">StudioIds</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span><span class="o">.</span> <span class="n">If</span> <span class="n">specified</span><span class="p">,</span> <span class="n">results</span> <span class="n">will</span> <span class="n">be</span> <span class="n">filtered</span> <span class="n">based</span> <span class="n">on</span> <span class="n">studio</span><span class="o">.</span> <span class="n">This</span> <span class="n">allows</span> <span class="n">multiple</span><span class="p">,</span> <span class="n">pipe</span> <span class="n">delimeted</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">Artists</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span><span class="o">.</span> <span class="n">If</span> <span class="n">specified</span><span class="p">,</span> <span class="n">results</span> <span class="n">will</span> <span class="n">be</span> <span class="n">filtered</span> <span class="n">based</span> <span class="n">on</span> <span class="n">artist</span><span class="o">.</span> <span class="n">This</span> <span class="n">allows</span> <span class="n">multiple</span><span class="p">,</span> <span class="n">pipe</span> <span class="n">delimeted</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">ArtistIds</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span><span class="o">.</span> <span class="n">If</span> <span class="n">specified</span><span class="p">,</span> <span class="n">results</span> <span class="n">will</span> <span class="n">be</span> <span class="n">filtered</span> <span class="n">based</span> <span class="n">on</span> <span class="n">artist</span><span class="o">.</span> <span class="n">This</span> <span class="n">allows</span> <span class="n">multiple</span><span class="p">,</span> <span class="n">pipe</span> <span class="n">delimeted</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">Albums</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span><span class="o">.</span> <span class="n">If</span> <span class="n">specified</span><span class="p">,</span> <span class="n">results</span> <span class="n">will</span> <span class="n">be</span> <span class="n">filtered</span> <span class="n">based</span> <span class="n">on</span> <span class="n">album</span><span class="o">.</span> <span class="n">This</span> <span class="n">allows</span> <span class="n">multiple</span><span class="p">,</span> <span class="n">pipe</span> <span class="n">delimeted</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">Ids</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span><span class="o">.</span> <span class="n">If</span> <span class="n">specific</span> <span class="n">items</span> <span class="n">are</span> <span class="n">needed</span><span class="p">,</span> <span class="n">specify</span> <span class="n">a</span> <span class="n">list</span> <span class="n">of</span> <span class="n">item</span> <span class="n">id</span><span class="s1">&#39;s to retrieve. This allows multiple, comma delimited.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">VideoTypes</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">VideoType</span> <span class="p">(</span><span class="n">videofile</span><span class="p">,</span> <span class="n">dvd</span><span class="p">,</span> <span class="n">bluray</span><span class="p">,</span> <span class="n">iso</span><span class="p">)</span><span class="o">.</span> <span class="n">Allows</span> <span class="n">multiple</span><span class="p">,</span> <span class="n">comma</span> <span class="n">delimeted</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">Containers</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="ne">Container</span><span class="o">.</span> <span class="n">Allows</span> <span class="n">multiple</span><span class="p">,</span> <span class="n">comma</span> <span class="n">delimeted</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">AudioCodecs</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">AudioCodec</span><span class="o">.</span> <span class="n">Allows</span> <span class="n">multiple</span><span class="p">,</span> <span class="n">comma</span> <span class="n">delimeted</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">VideoCodecs</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">VideoCodec</span><span class="o">.</span> <span class="n">Allows</span> <span class="n">multiple</span><span class="p">,</span> <span class="n">comma</span> <span class="n">delimeted</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">SubtitleCodecs</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">SubtitleCodec</span><span class="o">.</span> <span class="n">Allows</span> <span class="n">multiple</span><span class="p">,</span> <span class="n">comma</span> <span class="n">delimeted</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="ne">Path</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="ne">Path</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">UserId</span>  <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">User</span> <span class="n">Id</span>
+</span></span><span class="line"><span class="cl">			<span class="n">MinOfficialRating</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">minimum</span> <span class="n">official</span> <span class="n">rating</span> <span class="p">(</span><span class="n">PG</span><span class="p">,</span> <span class="n">PG</span><span class="o">-</span><span class="mi">13</span><span class="p">,</span> <span class="n">TV</span><span class="o">-</span><span class="n">MA</span><span class="p">,</span> <span class="n">etc</span><span class="p">)</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">IsLocked</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">items</span> <span class="n">that</span> <span class="n">are</span> <span class="n">locked</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">IsPlaceHolder</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">boolean</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">items</span> <span class="n">that</span> <span class="n">are</span> <span class="n">placeholders</span>
+</span></span><span class="line"><span class="cl">			<span class="n">HasOfficialRating</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">boolean</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">items</span> <span class="n">that</span> <span class="n">have</span> <span class="n">official</span> <span class="n">ratings</span>
+</span></span><span class="line"><span class="cl">			<span class="n">GroupItemsIntoCollections</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">boolean</span><span class="p">)</span> <span class="n">Whether</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">to</span> <span class="n">hide</span> <span class="n">items</span> <span class="n">behind</span> <span class="n">their</span> <span class="n">boxsets</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">Is3D</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">boolean</span><span class="p">)</span> <span class="n">Whether</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">to</span> <span class="n">hide</span> <span class="n">items</span> <span class="n">behind</span> <span class="n">their</span> <span class="n">boxsets</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">SeriesStatus</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">Series</span> <span class="n">Status</span><span class="o">.</span> <span class="n">Allows</span> <span class="n">multiple</span><span class="p">,</span> <span class="n">comma</span> <span class="n">delimeted</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">NameStartsWithOrGreater</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">items</span> <span class="n">whose</span> <span class="n">name</span> <span class="n">is</span> <span class="n">sorted</span> <span class="n">equally</span> <span class="ow">or</span> <span class="n">greater</span> <span class="n">than</span> <span class="n">a</span> <span class="n">given</span> <span class="n">input</span> <span class="n">string</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">NameStartsWith</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">,</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">items</span> <span class="n">whose</span> <span class="n">name</span> <span class="n">is</span> <span class="n">sorted</span> <span class="n">equally</span> <span class="n">than</span> <span class="n">a</span> <span class="n">given</span> <span class="n">input</span> <span class="n">string</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">			<span class="n">NameLessThan</span> <span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="o">//</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="n">Optional</span> <span class="n">filter</span> <span class="n">by</span> <span class="n">items</span> <span class="n">whose</span> <span class="n">name</span> <span class="n">is</span> <span class="n">equally</span> <span class="ow">or</span> <span class="n">lesser</span> <span class="n">than</span> <span class="n">a</span> <span class="n">given</span> <span class="n">input</span> <span class="n">string</span><span class="o">.</span>
+</span></span><span class="line"><span class="cl">		<span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">		<span class="ne">Object</span><span class="o">.</span><span class="n">getOwnPropertyNames</span><span class="p">(</span><span class="n">this</span><span class="o">.</span><span class="n">itemQuery</span><span class="p">)</span><span class="o">.</span><span class="n">forEach</span><span class="p">(</span><span class="n">key</span> <span class="o">=&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">			<span class="k">if</span><span class="p">(</span><span class="n">this</span><span class="o">.</span><span class="n">itemQuery</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="o">==</span><span class="s2">&#34;&#34;</span><span class="p">){</span>
+</span></span><span class="line"><span class="cl">				<span class="n">delete</span> <span class="n">this</span><span class="o">.</span><span class="n">itemQuery</span><span class="p">[</span><span class="n">key</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">			<span class="p">}</span>
+</span></span><span class="line"><span class="cl">		<span class="p">})</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">		<span class="n">this</span><span class="o">.</span><span class="n">parentIds</span> <span class="o">=</span> <span class="n">this</span><span class="o">.</span><span class="n">parentId</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;,&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">	<span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><ol start="5">
+<li>回到上级目录，将容器内<code>index.html</code>文件拷贝出来并且备份：</li>
+</ol>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">cd ../
+</span></span><span class="line"><span class="cl"># 注意写自己设置的容器名
+</span></span><span class="line"><span class="cl">docker-compose cp emby:/app/emby/system/dashboard-ui/ index.html # emby4.9测试版目录
+</span></span><span class="line"><span class="cl">docker-compose cp emby:/system/dashboard-ui/ index.html # emby4.9测试版目录
+</span></span></code></pre></div><ol start="6">
+<li>在<code>index.html</code>文件的<code>&lt;/head&gt;</code>前插入代码，用于调用<code>js</code>和<code>css</code>，保存：</li>
+</ol>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">	&lt;link rel=&#39;stylesheet&#39; id=&#39;theme-css&#39; href=&#39;emby-crx/style.css&#39; type=&#39;text/css&#39; media=&#39;all&#39;/&gt;
+</span></span><span class="line"><span class="cl">	&lt;script src=&#34;emby-crx/common-utils.js&#34;&gt;&lt;/script&gt;
+</span></span><span class="line"><span class="cl">	&lt;script src=&#34;emby-crx/jquery-3.6.0.min.js&#34;&gt;&lt;/script&gt;
+</span></span><span class="line"><span class="cl">	&lt;script src=&#34;emby-crx/md5.min.js&#34;&gt;&lt;/script&gt;
+</span></span><span class="line"><span class="cl">	&lt;script src=&#34;emby-crx/config.js&#34;&gt;&lt;/script&gt;
+</span></span><span class="line"><span class="cl">	&lt;script src=&#34;emby-crx/main.js&#34;&gt;&lt;/script&gt;
+</span></span></code></pre></div><ol start="7">
+<li>将文件夹和文件拷贝回容器内：</li>
+</ol>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">docker-compose cp index.html emby:/app/emby/system/dashboard-ui/
+</span></span><span class="line"><span class="cl">docker-compose cp emby-crx emby:/app/emby/system/dashboard-ui/
+</span></span></code></pre></div><ol start="8">
+<li>刷新 emby 首页观察效果。</li>
+</ol>
+<h4 id="如何使用动态封面图"><a href="#%e5%a6%82%e4%bd%95%e4%bd%bf%e7%94%a8%e5%8a%a8%e6%80%81%e5%b0%81%e9%9d%a2%e5%9b%be" class="header-anchor"></a>如何使用动态封面图？
+</h4><p>将 Gif 图片保存为 Png 格式上传使用。</p>
+<h4 id="突然冒出的合集无法删除怎么办"><a href="#%e7%aa%81%e7%84%b6%e5%86%92%e5%87%ba%e7%9a%84%e5%90%88%e9%9b%86%e6%97%a0%e6%b3%95%e5%88%a0%e9%99%a4%e6%80%8e%e4%b9%88%e5%8a%9e" class="header-anchor"></a>突然冒出的合集无法删除怎么办？
+</h4><ol>
+<li>在首页中，将合集内的剧集选中设置，移出合集。或者在设置-主屏幕中，选择不显示合集。这两种方法可以隐藏主页的合集显示，但媒体库中依然存在。</li>
+<li>在<code>config/root/default</code>中找到<code>合集</code>或者<code>collection</code>，删除。重启 emby，有概率可以删除媒体库的合集。</li>
+<li>安装<a class="link" href="https://github.com/sjtuross/StrmAssistant"  target="_blank" rel="noopener"
+    >StrmAssistant</a>插件，设置中可以选择隐藏合集，同时媒体库中合集点开详细设置会出现移除按钮。</li>
+</ol>
+<h4 id="演员栏都是英文名问号怎么办"><a href="#%e6%bc%94%e5%91%98%e6%a0%8f%e9%83%bd%e6%98%af%e8%8b%b1%e6%96%87%e5%90%8d%e9%97%ae%e5%8f%b7%e6%80%8e%e4%b9%88%e5%8a%9e" class="header-anchor"></a>演员栏都是英文名、问号怎么办？
+</h4><p>使用这两个工具都可解决。<a class="link" href="https://github.com/sleikang/media_server_tools"  target="_blank" rel="noopener"
+    >media_server_tools</a>、<a class="link" href="https://github.com/sjtuross/StrmAssistant"  target="_blank" rel="noopener"
+    >StrmAssistant</a>。</p>
+<h2 id="播放"><a href="#%e6%92%ad%e6%94%be" class="header-anchor"></a>播放
+</h2><p>绝大部分情况下都是使用 PC 桌面端播放，目前只有在 PC 上才能流畅使用弹幕功能，而这个功能对我来说太重要了，大家一起看真的不会那么孤单。</p>
+<h3 id="桌面端"><a href="#%e6%a1%8c%e9%9d%a2%e7%ab%af" class="header-anchor"></a>桌面端
+</h3><p><strong>折腾版：</strong> 使用的是 MPV 播放器，基于大佬的<a class="link" href="https://github.com/dyphire/mpv-config"  target="_blank" rel="noopener"
+    >整合包</a>自己再修改一些设置日常使用。Potplayer、VLC、MPC-BE 等等播放器我都使用过，最终因为可高度自定义，还是喜欢 MPV。</p>
+<p><strong>不想折腾：</strong> 也可以使用<a class="link" href="https://www.dandanplay.com/"  target="_blank" rel="noopener"
+    >弹弹 play</a>，捐赠会员可以直接调用 mpv 播放且显示弹幕。</p>
+<p><strong>超级懒：</strong> 也可以直接使用魔改版的 emby 桌面端，请自己搜索下载。</p>
+<h4 id="配置"><a href="#%e9%85%8d%e7%bd%ae" class="header-anchor"></a>配置
+</h4><p><strong>快捷键配置</strong>，修改<code>input.conf</code>文件，位于<code>/mpv/portable_config/</code>中。整合包已经设置的非常齐全，几乎不需要做任何的修改。最多添加一个一键开关滤镜指定着色器的功能，例如：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">CTRL+0           change-list glsl-shaders add &#34;~~/shaders/Anime4K/glsl/Restore/Anime4K_Restore_GAN_UL.glsl;~~/shaders/Anime4K/glsl/Upscale/Anime4K_Upscale_GAN_x4_UL.glsl;~~/shaders/Anime4K/glsl/Restore/Anime4K_Clamp_Highlights.glsl&#34;        #menu: 着色器 &gt;自用4k优化
+</span></span><span class="line"><span class="cl"># 在原有着色器的基础上再添加这些着色器。
+</span></span></code></pre></div><p><strong>功能配置</strong>，修改<code>mpv.conf</code>文件，位于<code>/mpv/portable_config/</code>中。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">slang</span><span class="o">=</span><span class="n">assfonts</span><span class="p">,</span><span class="n">chs</span><span class="p">,</span><span class="n">sc</span><span class="p">,</span><span class="n">zh</span><span class="o">-</span><span class="n">Hans</span><span class="p">,</span><span class="n">zh</span><span class="o">-</span><span class="n">CN</span><span class="p">,</span><span class="n">cht</span><span class="p">,</span><span class="n">tc</span><span class="p">,</span><span class="n">zh</span><span class="o">-</span><span class="n">Hant</span><span class="p">,</span><span class="n">zh</span><span class="o">-</span><span class="n">HK</span><span class="p">,</span><span class="n">zh</span><span class="o">-</span><span class="n">TW</span><span class="p">,</span><span class="n">chi</span><span class="p">,</span><span class="n">zho</span><span class="p">,</span><span class="n">zh</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># 将assfonts的子集化字幕设置为第一优先级</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">screenshot</span><span class="o">-</span><span class="n">format</span><span class="o">=</span><span class="n">webp</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># 截图使用webp格式</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">screenshot</span><span class="o">-</span><span class="n">webp</span><span class="o">-</span><span class="n">quality</span><span class="o">=</span><span class="mi">95</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># 截图压缩质量</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">screenshot</span><span class="o">-</span><span class="n">template</span><span class="o">=</span><span class="s2">&#34;C:/Users/用户名/Pictures/mpv/%{media-title}-%P-%n&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># 截图路径</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="n">Anime</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"> <span class="n">profile</span><span class="o">-</span><span class="n">desc</span><span class="o">=</span><span class="err">自用动画配置</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"> <span class="n">profile</span><span class="o">-</span><span class="n">cond</span><span class="o">=</span><span class="n">path</span><span class="p">:</span><span class="n">find</span><span class="p">(</span><span class="s2">&#34;Anime&#34;</span><span class="p">)</span><span class="o">~=</span><span class="n">nil</span> <span class="ow">or</span> <span class="n">path</span><span class="p">:</span><span class="n">find</span><span class="p">(</span><span class="s2">&#34;anime&#34;</span><span class="p">)</span><span class="o">~=</span><span class="n">nil</span> <span class="ow">or</span> <span class="n">path</span><span class="p">:</span><span class="n">find</span><span class="p">(</span><span class="s2">&#34;ANIME&#34;</span><span class="p">)</span><span class="o">~=</span><span class="n">nil</span> <span class="ow">or</span> <span class="n">path</span><span class="p">:</span><span class="n">find</span><span class="p">(</span><span class="s2">&#34;Bangumi&#34;</span><span class="p">)</span><span class="o">~=</span><span class="n">nil</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"> <span class="n">profile</span><span class="o">-</span><span class="n">restore</span><span class="o">=</span><span class="n">copy</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"> <span class="n">vf</span><span class="o">-</span><span class="n">toggle</span><span class="o">=</span><span class="n">fps</span><span class="o">=</span><span class="n">fps</span><span class="o">=</span><span class="mi">60</span><span class="o">/</span><span class="mf">1.001</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"> <span class="n">script</span><span class="o">-</span><span class="n">opts</span><span class="o">-</span><span class="n">append</span><span class="o">=</span><span class="s2">&#34;uosc_danmaku-auto_load=yes&#34;</span>
+</span></span><span class="line"><span class="cl"> 
+</span></span><span class="line"><span class="cl"> <span class="c1"># 在条件配置栏添加,在指定关键词路径下播放的文件,锁定所有帧率为60fps,并且自动打开弹幕开关。</span>
+</span></span></code></pre></div><p>弹幕相关设置可以看<a class="link" href="https://github.com/Tony15246/uosc_danmaku"  target="_blank" rel="noopener"
+    >uosc_danmaku</a>。</p>
+<h4 id="emby-调用-mpv"><a href="#emby-%e8%b0%83%e7%94%a8-mpv" class="header-anchor"></a>Emby 调用 MPV
+</h4><ol>
+<li>使用<a class="link" href="https://github.com/kjtsune/embyToLocalPlayer"  target="_blank" rel="noopener"
+    >embyToLocalPlayer</a>安装脚本，开启服务器和本地硬盘模式。</li>
+<li>下载<code>embyToLocalPlayer.zip</code>，解压到纯英文路径下，打开<code>embyToLocalPlayer.ini</code>。</li>
+<li>设置 mpv.exe 的路径，并选择 mpv 播放器。</li>
+<li>开启回传进度。</li>
+<li>填写 emby 端的目录前缀，例如我的是<code>nfs://ip地址/volume2/Media/</code>，这就是之前媒体库要设置网络共享文件夹的原因。</li>
+<li>填写本地目录前缀，我是直接将<code>Media</code>文件夹映射成了<code>M:</code>盘，填写<code>a= M:</code></li>
+<li>其他根据自己需求设置。</li>
+</ol>
+<h4 id="效果-1"><a href="#%e6%95%88%e6%9e%9c-1" class="header-anchor"></a>效果
+</h4><p>
+
+<div class="post-img-view">
+<a data-fancybox="gallery" href="PixPin_2025-10-08_15-45-12.webp">
+<img src="PixPin_2025-10-08_15-45-12.webp" alt=""  />
+</a>
+</div>
+</p>
+<h3 id="android-端"><a href="#android-%e7%ab%af" class="header-anchor"></a>Android 端
+</h3><p>目前都无法使用弹幕功能，只能通过将 xml 格式的本地弹幕转换成字幕实现。</p>
+<p><a class="link" href="https://emby.media/emby-for-android.html"  target="_blank" rel="noopener"
+    >Emby for Android</a>：手机使用，可以自行搜索魔改版，更好用。<br>
+<a class="link" href="https://emby.media/emby-for-android-tv.html"  target="_blank" rel="noopener"
+    >Emby for Android TV</a>：电视使用，可以自行搜索魔改版，更好用。</p>
+<h3 id="ios-端"><a href="#ios-%e7%ab%af" class="header-anchor"></a>iOS 端
+</h3><p>目前都无法使用弹幕功能，只能通过将 xml 格式的本地弹幕转换成字幕实现。</p>
+<p><a class="link" href="https://firecore.com/infuse"  target="_blank" rel="noopener"
+    >Infuse</a>：苹果设备使用，ios 最好用的播放器。缺点是太贵，买断只能使用一个大版本，无法享受后续的更新。</p>
+<p><a class="link" href="https://emby.media/emby-for-ios.html"  target="_blank" rel="noopener"
+    >Emby for iOS</a>：日常使用足够。</p>
+<h2 id="结语"><a href="#%e7%bb%93%e8%af%ad" class="header-anchor"></a>结语
+</h2><p>至此，在满足我收集癖和绝大部分需求的情况下，还能更舒服、轻松的观看动漫。</p>
+<p>折腾过后也是满满的成就感！</p>
+
+</section>
+
+
+    <footer class="article-footer">
+    
+    <section class="article-tags">
+        
+            <a href="/tags/%E5%8A%A8%E6%BC%AB/">动漫</a>
+        
+            <a href="/tags/emby/">Emby</a>
+        
+            <a href="/tags/mpv/">Mpv</a>
+        
+            <a href="/tags/docker/">Docker</a>
+        
+            <a href="/tags/nas/">Nas</a>
+        
+    </section>
+
+
+    
+    <section class="article-copyright">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M14.5 9a3.5 4 0 1 0 0 6" />
+</svg>
+
+
+
+        <span>Licensed under CC BY-NC-SA 4.0</span>
+    </section>
+    <section class="article-lastmod">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+        <span>
+            最后更新于 2025-10-08 16:57 CST
+        </span>
+    </section></footer>
+
+
+    
+</article>
+
+    
+
+    
+
+<aside class="related-content--wrapper">
+    <h2 class="section-title">相关文章</h2>
+    <div class="related-content">
+        <div class="flex article-list--tile">
+            
+                
+<article class="">
+    <a href="/posts/docker-compose-use/">
+        
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Docker-Compose的日常使用</h2>
+        </div>
+    </a>
+</article>
+
+            
+                
+<article class="">
+    <a href="/posts/public-ip/">
+        
+        
+
+        <div class="article-details">
+            <h2 class="article-title">用了几年的公网ip被偷偷停用了</h2>
+        </div>
+    </a>
+</article>
+
+            
+                
+<article class="has-image">
+    <a href="/posts/dynamic-blog-setup/">
+        
+        
+            <div class="article-image">
+                <img src="/posts/dynamic-blog-setup/title.9a99dcf352e42c2bb879ca98bdfdbc07_hu18240297459224006552.webp" 
+                        width="250" 
+                        height="150" 
+                        loading="lazy"
+                        alt="Featured image of post 个人博客搭建（Wordpress、Halo）"
+                        data-key="dynamic-blog-setup" 
+                        data-hash="md5-mpnc81LkLCu4ecqYvf28Bw==">
+                
+            </div>
+        
+
+        <div class="article-details">
+            <h2 class="article-title">个人博客搭建（Wordpress、Halo）</h2>
+        </div>
+    </a>
+</article>
+
+            
+        </div>
+    </div>
+</aside>
+
+     
+    
+        
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+            2024 - 
+        
+        2025 橙琳Rinn
+    </section>
+    
+    <section class="powerby">
+        
+         
+        <nav> 
+                <span><a href="/sitemap.xml">网站地图</a></span> -  
+                <span><a href="/timeline">时间线</a></span>  - 
+                <span><a href="/about">关于我</a></span>
+        </nav>主题 <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="3.29.0">Stack</a></b> 由 <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a> 设计
+         <title>Blog Run Time</title>
+
+         <div id="runtime">Love U：<span id="time"></span></div> 
+
+        <script>
+            
+            var blogStartTime = new Date("2024-11-01T18:00:00"); 
+
+            function updateRunTime() {
+                var now = new Date();
+                var runtime = now - blogStartTime;
+
+                var days = Math.floor(runtime / (1000 * 60 * 60 * 24));
+                var hours = Math.floor((runtime % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                var minutes = Math.floor((runtime % (1000 * 60 * 60)) / (1000 * 60));
+                var seconds = Math.floor((runtime % (1000 * 60)) / 1000);
+
+                var timeString = days + "d " + hours + "h " + minutes + "m "; 
+                document.getElementById("time").innerHTML = timeString;
+            }
+
+            
+            updateRunTime();
+
+            
+            setInterval(updateRunTime, 60000); 
+        </script>
+
+    </section>
+</footer>
+
+    
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+    
+    <div class="pswp__bg"></div>
+
+    
+    <div class="pswp__scroll-wrap">
+
+        
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+                
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                
+                
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div><script 
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.js"integrity="sha256-ePwmChbbvXbsO02lbM3HoHbSHTHFAeChekF1xKJdleo="crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe-ui-default.min.js"integrity="sha256-UKkzOn/w1mBxRmLLGrSeyB4e1xbrp4xylgAWb3M42pU="crossorigin="anonymous"
+                defer
+                >
+            </script><link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/default-skin/default-skin.min.css"crossorigin="anonymous"
+            ><link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.css"crossorigin="anonymous"
+            >
+
+            </main>
+        </div>
+        <script 
+                src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
+                
+                >
+            </script><script type="text/javascript" src="/ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+    </body>
+</html>

@@ -10,7 +10,7 @@
 <meta property='og:description' content="本文介绍了如何docker-compose的日常命令与构建">
 <meta property='og:url' content='https://orinnge.com/posts/docker-compose-use/'>
 <meta property='og:site_name' content='琳琳小屋'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:tag' content='Docker' /><meta property='article:tag' content='Nas' /><meta property='article:published_time' content='2025-09-28T16:58:09&#43;08:00'/><meta property='article:modified_time' content='2025-09-28T17:25:59&#43;08:00'/>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:tag' content='Docker' /><meta property='article:tag' content='Nas' /><meta property='article:published_time' content='2025-09-28T16:58:09&#43;08:00'/><meta property='article:modified_time' content='2025-10-08T16:23:45&#43;08:00'/>
 <meta name="twitter:title" content="Docker-Compose的日常使用">
 <meta name="twitter:description" content="本文介绍了如何docker-compose的日常命令与构建">
     <link rel="shortcut icon" href="/favicon.ico" />
@@ -364,7 +364,7 @@
             <nav id="TableOfContents">
   <ol>
     <li><a href="#前言">前言</a></li>
-    <li><a href="#yaml配置文件">yaml配置文件</a>
+    <li><a href="#yaml-配置文件">yaml 配置文件</a>
       <ol>
         <li><a href="#单容器项目">单容器项目</a></li>
         <li><a href="#多容器项目">多容器项目</a></li>
@@ -461,15 +461,15 @@
     
     
     <h2 id="前言"><a href="#%e5%89%8d%e8%a8%80" class="header-anchor"></a>前言
-</h2><p>Docker-compose相比Docker，简单来说，就是把所有需要配置的信息都填写进一个yaml文件里，直接通过yaml文件一键配置与构建容器。</p>
+</h2><p>Docker-compose 相比 Docker，简单来说，就是把所有需要配置的信息都填写进一个 yaml 文件里，直接通过 yaml 文件一键配置与构建容器。</p>
 <p>而且一个项目可以同时设置多个容器，省去了重复配置以及重复容器太多造成混乱的烦恼。</p>
 <p>例如，好几个项目需要用到数据库容器，配置多了以后容易分辨不出曾经哪个数据库对应哪个项目。</p>
-<p>目前群晖的<strong>Container Manager</strong>能支持使用Docker-compose，将近一年使用下来体验良好。因此，我打算将已有的Docker容器，逐步转为Docker-compose构建。</p>
+<p>目前群晖的<strong>Container Manager</strong>能支持使用 Docker-compose，将近一年使用下来体验良好。因此，我打算将已有的 Docker 容器，逐步转为 Docker-compose 构建。</p>
 <p>以下记录日常需要用到的操作。</p>
-<h2 id="yaml配置文件"><a href="#yaml%e9%85%8d%e7%bd%ae%e6%96%87%e4%bb%b6" class="header-anchor"></a>yaml配置文件
+<h2 id="yaml-配置文件"><a href="#yaml-%e9%85%8d%e7%bd%ae%e6%96%87%e4%bb%b6" class="header-anchor"></a>yaml 配置文件
 </h2><p>详细参数可以参考<a class="link" href="https://www.runoob.com/docker/docker-compose.html"  target="_blank" rel="noopener"
     >菜鸟教程</a>。</p>
-<p>与Docker建立<code>config</code>目录相似，yaml文件通常存放在想要建立的项目的根目录下：</p>
+<p>与 Docker 建立<code>config</code>目录相似，yaml 文件通常存放在想要建立的项目的根目录下：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">- Nas
 </span></span><span class="line"><span class="cl">  - volume1
 </span></span><span class="line"><span class="cl">    - docker
@@ -477,9 +477,9 @@
 </span></span><span class="line"><span class="cl">	      - config
 </span></span><span class="line"><span class="cl">		  - compose.yaml
 </span></span></code></pre></div><p><em>不是必须，仅为了层次条理清晰，方便日后整理备份迁移。</em></p>
-<p>如果是群晖，直接在项目中选择yaml文件构建就行。</p>
+<p>如果是群晖，直接在项目中选择 yaml 文件构建就行。</p>
 <h3 id="单容器项目"><a href="#%e5%8d%95%e5%ae%b9%e5%99%a8%e9%a1%b9%e7%9b%ae" class="header-anchor"></a>单容器项目
-</h3><p>以emby为例，官方给的配置如下：</p>
+</h3><p>以 emby 为例，官方给的配置如下：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nn">---</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;2.3&#34;</span><span class="w"> </span><span class="c">#这一项原本没有，为了方便讲解加上</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">services</span><span class="p">:</span><span class="w">
@@ -505,11 +505,11 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="l">/dev/video11:/dev/video11</span><span class="w"> </span><span class="c">#optional</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="l">/dev/video12:/dev/video12</span><span class="w"> </span><span class="c">#optional</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l">unless-stopped</span><span class="w">
-</span></span></span></code></pre></div><p><code>version</code>：指定Docker-Compose文件格式版本，有些项目可能需要使用旧版本格式。<br>
+</span></span></span></code></pre></div><p><code>version</code>：指定 Docker-Compose 文件格式版本，有些项目可能需要使用旧版本格式。<br>
 <code>services</code>：顾名思义，简单来说就是告诉 Docker “我要运行这几个东西，它们各自怎么配置”。<br>
 <code>emby</code>：整个服务的名称，如果不指定容器名,会默认用<code>项目名_服务名_序号</code>当容器名称。<br>
 <code>image</code>：容器镜像的名称，填写需要拉取的容器镜像。<br>
-<code>container_name</code>：容器名称，必须唯一，docker命令中用到的容器名就是这里设定的名称，可以自由更改。<br>
+<code>container_name</code>：容器名称，必须唯一，docker 命令中用到的容器名就是这里设定的名称，可以自由更改。<br>
 <code>environment</code>：配置容器运行需要的环境参数，通常在镜像页面说明文档中会写明各种环境参数的意义，再根据需要选择是否填写。<br>
 <code>volumes</code>：目录映射，<code>:</code>左边是本地硬盘的路径，<code>:</code>右边是容器内路径。按示例的配置，硬盘中的<code>/path/to/emby/library</code>文件夹就等于容器内<code>/config</code>文件夹。<br>
 <code>ports</code>：访问端口，<code>:</code>左边是要映射的端口，<code>:</code>右边是容器的端口。<br>
@@ -519,7 +519,7 @@
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nn">---</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">services</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">emby</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l">lscr.io/linuxserver/emby:beta </span><span class="w"> </span><span class="c"># 将镜像更换为beta版本</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l">lscr.io/linuxserver/emby:beta</span><span class="w"> </span><span class="c"># 将镜像更换为beta版本</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="l">emby</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">environment</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="c"># 用户和组ID设置，关系到容器的权限，需要自己获取，下面是我乱填的</span><span class="w">
@@ -547,63 +547,63 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l">unless-stopped</span><span class="w">
 </span></span></span></code></pre></div><p><strong>注意：</strong> <code>/music</code>、<code>/anime</code>、<code>/bangumi</code>、<code>/animemovie</code>路径会被容器当作在不同的分区。如果有硬链接的需求，则需要将映射改为<code>/volume2/Media/downloads/Bangumi:/downloads/bangumi</code>，这样<code>bangumi</code>内的文件可以硬链接至<code>downloads</code>文件夹内。</p>
 <h3 id="多容器项目"><a href="#%e5%a4%9a%e5%ae%b9%e5%99%a8%e9%a1%b9%e7%9b%ae" class="header-anchor"></a>多容器项目
-</h3><p>以RSS-Hub为例，直接将多个容器打包在一个服务内，可以相互有联系：</p>
+</h3><p>以 RSS-Hub 为例，直接将多个容器打包在一个服务内，可以相互有联系：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">services</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">rsshub</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="c"># two ways to enable puppeteer:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="c"># * comment out marked lines, then use this image instead: diygod/rsshub:chromium-bundled</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="c"># * (consumes more disk space and memory) leave everything unchanged</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l">diygod/rsshub</span><span class="w"> </span><span class="c"># or ghcr.io/diygod/rsshub</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l">always</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">ports</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">            </span>- <span class="s2">&#34;1200:1200&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">environment</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">NODE_ENV</span><span class="p">:</span><span class="w"> </span><span class="l">production</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">CACHE_TYPE</span><span class="p">:</span><span class="w"> </span><span class="l">redis</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">REDIS_URL</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;redis://redis:6379/&#34;</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">PUPPETEER_WS_ENDPOINT</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;ws://browserless:3000&#34;</span><span class="w"> </span><span class="c"># marked</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">BILIBILI_COOKIE_你的ID</span><span class="p">:</span><span class="w"> 
-</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="c"># 例如想给容器加上bilibili的cookie用于识别，可在环境中加上</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">healthcheck</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">test</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&#34;CMD&#34;</span><span class="p">,</span><span class="w"> </span><span class="s2">&#34;curl&#34;</span><span class="p">,</span><span class="w"> </span><span class="s2">&#34;-f&#34;</span><span class="p">,</span><span class="w"> </span><span class="s2">&#34;http://localhost:1200/healthz&#34;</span><span class="p">]</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l">30s</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l">10s</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">retries</span><span class="p">:</span><span class="w"> </span><span class="m">3</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">depends_on</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">            </span>- <span class="l">redis</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">            </span>- <span class="l">browserless</span><span class="w"> </span><span class="c"># marked</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">rsshub</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="c"># two ways to enable puppeteer:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="c"># * comment out marked lines, then use this image instead: diygod/rsshub:chromium-bundled</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="c"># * (consumes more disk space and memory) leave everything unchanged</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l">diygod/rsshub</span><span class="w"> </span><span class="c"># or ghcr.io/diygod/rsshub</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l">always</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">ports</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="s2">&#34;1200:1200&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">environment</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">NODE_ENV</span><span class="p">:</span><span class="w"> </span><span class="l">production</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">CACHE_TYPE</span><span class="p">:</span><span class="w"> </span><span class="l">redis</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">REDIS_URL</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;redis://redis:6379/&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">PUPPETEER_WS_ENDPOINT</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;ws://browserless:3000&#34;</span><span class="w"> </span><span class="c"># marked</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">BILIBILI_COOKIE_你的ID</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="c"># 例如想给容器加上bilibili的cookie用于识别，可在环境中加上</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">healthcheck</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">test</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&#34;CMD&#34;</span><span class="p">,</span><span class="w"> </span><span class="s2">&#34;curl&#34;</span><span class="p">,</span><span class="w"> </span><span class="s2">&#34;-f&#34;</span><span class="p">,</span><span class="w"> </span><span class="s2">&#34;http://localhost:1200/healthz&#34;</span><span class="p">]</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l">30s</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l">10s</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">retries</span><span class="p">:</span><span class="w"> </span><span class="m">3</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">depends_on</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="l">redis</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="l">browserless</span><span class="w"> </span><span class="c"># marked</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">browserless</span><span class="p">:</span><span class="w"> </span><span class="c"># marked</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l">browserless/chrome</span><span class="w"> </span><span class="c"># marked</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l">always</span><span class="w"> </span><span class="c"># marked</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">ulimits</span><span class="p">:</span><span class="w"> </span><span class="c"># marked</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">core</span><span class="p">:</span><span class="w"> </span><span class="c"># marked</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="nt">hard</span><span class="p">:</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="c"># marked</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">                </span><span class="nt">soft</span><span class="p">:</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="c"># marked</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">healthcheck</span><span class="p">:</span><span class="w"> </span><span class="c"># marked</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">test</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&#34;CMD&#34;</span><span class="p">,</span><span class="w"> </span><span class="s2">&#34;curl&#34;</span><span class="p">,</span><span class="w"> </span><span class="s2">&#34;-f&#34;</span><span class="p">,</span><span class="w"> </span><span class="s2">&#34;http://localhost:3000/pressure&#34;</span><span class="p">]</span><span class="w"> </span><span class="c"># marked</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l">30s</span><span class="w"> </span><span class="c"># marked</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l">10s</span><span class="w"> </span><span class="c"># marked</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">retries</span><span class="p">:</span><span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="c"># marked</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">browserless</span><span class="p">:</span><span class="w"> </span><span class="c"># marked</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l">browserless/chrome</span><span class="w"> </span><span class="c"># marked</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l">always</span><span class="w"> </span><span class="c"># marked</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">ulimits</span><span class="p">:</span><span class="w"> </span><span class="c"># marked</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">core</span><span class="p">:</span><span class="w"> </span><span class="c"># marked</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">hard</span><span class="p">:</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="c"># marked</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">soft</span><span class="p">:</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="c"># marked</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">healthcheck</span><span class="p">:</span><span class="w"> </span><span class="c"># marked</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">test</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&#34;CMD&#34;</span><span class="p">,</span><span class="w"> </span><span class="s2">&#34;curl&#34;</span><span class="p">,</span><span class="w"> </span><span class="s2">&#34;-f&#34;</span><span class="p">,</span><span class="w"> </span><span class="s2">&#34;http://localhost:3000/pressure&#34;</span><span class="p">]</span><span class="w"> </span><span class="c"># marked</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l">30s</span><span class="w"> </span><span class="c"># marked</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l">10s</span><span class="w"> </span><span class="c"># marked</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">retries</span><span class="p">:</span><span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="c"># marked</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">redis</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l">redis:alpine</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l">always</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">volumes</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">            </span>- <span class="l">redis-data:/data</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">healthcheck</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">test</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&#34;CMD&#34;</span><span class="p">,</span><span class="w"> </span><span class="s2">&#34;redis-cli&#34;</span><span class="p">,</span><span class="w"> </span><span class="s2">&#34;ping&#34;</span><span class="p">]</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l">30s</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l">10s</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">retries</span><span class="p">:</span><span class="w"> </span><span class="m">5</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">start_period</span><span class="p">:</span><span class="w"> </span><span class="l">5s</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">redis</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l">redis:alpine</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l">always</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">volumes</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="l">redis-data:/data</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">healthcheck</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">test</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&#34;CMD&#34;</span><span class="p">,</span><span class="w"> </span><span class="s2">&#34;redis-cli&#34;</span><span class="p">,</span><span class="w"> </span><span class="s2">&#34;ping&#34;</span><span class="p">]</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l">30s</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l">10s</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">retries</span><span class="p">:</span><span class="w"> </span><span class="m">5</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">start_period</span><span class="p">:</span><span class="w"> </span><span class="l">5s</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">volumes</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">redis-data</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">redis-data</span><span class="p">:</span><span class="w">
 </span></span></span></code></pre></div><h2 id="相关命令"><a href="#%e7%9b%b8%e5%85%b3%e5%91%bd%e4%bb%a4" class="header-anchor"></a>相关命令
-</h2><p>需要开启SSH功能。</p>
+</h2><p>需要开启 SSH 功能。</p>
 <h3 id="登录"><a href="#%e7%99%bb%e5%bd%95" class="header-anchor"></a>登录
-</h3><p>登录SSH账号：</p>
+</h3><p>登录 SSH 账号：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">ssh 用户名@[ip] -p 端口
 </span></span></code></pre></div><p>进入管理员模式：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sudo -i
@@ -616,16 +616,20 @@
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">docker-compose ps
 </span></span></code></pre></div><p>查看日志：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">docker-compose logs
+</span></span></code></pre></div><p>进入容器：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">docker-compose exec 容器名 /bin/sh
 </span></span></code></pre></div><p>容器内运行命令：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">docker-compose exec
 </span></span></code></pre></div><p>删除容器：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">docker-compose rm
 </span></span></code></pre></div><p>重启项目：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">docker-compose restart
+</span></span></code></pre></div><p>复制文件：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">docker-compose cp 文件名.html emby容器名:/app/emby/system/dashboard-ui/
 </span></span></code></pre></div><h3 id="更新项目"><a href="#%e6%9b%b4%e6%96%b0%e9%a1%b9%e7%9b%ae" class="header-anchor"></a>更新项目
 </h3><p>查看当前正在运行的项目：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">docker-compose ls
-</span></span></code></pre></div><p>cd到需要更新项目的文件夹：</p>
+</span></span></code></pre></div><p>cd 到需要更新项目的文件夹：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">cd /volume1/docker/项目文件夹
 </span></span></code></pre></div><p>停止项目：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">docker-compose stop 项目名
@@ -670,7 +674,7 @@
 
 
         <span>
-            最后更新于 2025-09-28 17:25 CST
+            最后更新于 2025-10-08 16:23 CST
         </span>
     </section></footer>
 

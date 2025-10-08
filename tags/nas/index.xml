@@ -7,17 +7,38 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>橙琳Rinn</copyright>
-        <lastBuildDate>Sun, 28 Sep 2025 17:25:59 +0800</lastBuildDate><atom:link href="https://orinnge.com/tags/nas/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Wed, 08 Oct 2025 16:57:42 +0800</lastBuildDate><atom:link href="https://orinnge.com/tags/nas/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>我的动漫媒体库搭建指北</title>
+        <link>https://orinnge.com/posts/anime-video/</link>
+        <pubDate>Wed, 08 Oct 2025 16:27:20 +0800</pubDate>
+        
+        <guid>https://orinnge.com/posts/anime-video/</guid>
+        <description>&lt;img src="https://orinnge.com/posts/anime-video/title.webp" alt="Featured image of post 我的动漫媒体库搭建指北" /&gt;&lt;p&gt;自从 2021 年买了 NAS，就一直想着可以收藏超级多的动漫，搭建成自己的动漫库，即便不能每一部都看完，但也能满足自己的收集癖好，算是实现童年的一个小小梦想。&lt;/p&gt;
+&lt;p&gt;经过这么多年的摸索、完善，以及各路开源大佬制作的工具，直到 25 年初的时候算是拼凑出一个自己比较满意的方案了。并且，使用了大半年后也没什么特别想加的，趋于稳定，因此记录下来以免以后忘记。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;我的动漫媒体库的基本遵循以下目标：&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;不必收集所有动漫，但自己感兴趣的都有&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;动漫资源无删减、无圣光，保证原汁原味（官方版本原本就有码的除外）&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;非新番只收集 BD 资源（至今没有 BD 资源的除外）&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;尽量使用高质量的压制资源&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;尽量使用中日字幕，翻译质量优先，其次字幕特效&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;桌面端、移动端、电视均能有较好的观看体验&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;可以看弹幕（没弹幕太孤单了 TAT）&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;半自动化，减少繁琐操作（不全自动是因为番剧特典资源比较混乱，很难做到统一）&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;以下按正常观看流程顺序来记录。&lt;/p&gt;</description>
+        </item>
+        <item>
         <title>Docker-Compose的日常使用</title>
         <link>https://orinnge.com/posts/docker-compose-use/</link>
         <pubDate>Sun, 28 Sep 2025 16:58:09 +0800</pubDate>
         
         <guid>https://orinnge.com/posts/docker-compose-use/</guid>
         <description>&lt;h2 id=&#34;前言&#34;&gt;&lt;a href=&#34;#%e5%89%8d%e8%a8%80&#34; class=&#34;header-anchor&#34;&gt;&lt;/a&gt;前言
-&lt;/h2&gt;&lt;p&gt;Docker-compose相比Docker，简单来说，就是把所有需要配置的信息都填写进一个yaml文件里，直接通过yaml文件一键配置与构建容器。&lt;/p&gt;
+&lt;/h2&gt;&lt;p&gt;Docker-compose 相比 Docker，简单来说，就是把所有需要配置的信息都填写进一个 yaml 文件里，直接通过 yaml 文件一键配置与构建容器。&lt;/p&gt;
 &lt;p&gt;而且一个项目可以同时设置多个容器，省去了重复配置以及重复容器太多造成混乱的烦恼。&lt;/p&gt;
 &lt;p&gt;例如，好几个项目需要用到数据库容器，配置多了以后容易分辨不出曾经哪个数据库对应哪个项目。&lt;/p&gt;
-&lt;p&gt;目前群晖的&lt;strong&gt;Container Manager&lt;/strong&gt;能支持使用Docker-compose，将近一年使用下来体验良好。因此，我打算将已有的Docker容器，逐步转为Docker-compose构建。&lt;/p&gt;</description>
+&lt;p&gt;目前群晖的&lt;strong&gt;Container Manager&lt;/strong&gt;能支持使用 Docker-compose，将近一年使用下来体验良好。因此，我打算将已有的 Docker 容器，逐步转为 Docker-compose 构建。&lt;/p&gt;</description>
         </item>
         <item>
         <title>用了几年的公网ip被偷偷停用了</title>
