@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://orinnge.com/about/'>
 
-<link rel="stylesheet" href="/scss/style.min.86480abcca874a4d9561e7a963f90f67a794410e9905ca07037d2ccdbfe0d417.css"><meta property='og:title' content="关于我">
+<link rel="stylesheet" href="/scss/style.min.18cf53bb377e1f6b18b740804305982419b1b0d16dcf7ac448337f6bd2f3e058.css"><meta property='og:title' content="关于我">
 <meta property='og:description' content="欢迎来到琳琳小屋！ 这里主要分享一些自己的折腾记录，不记下来忘记的超级快！现在想想，甚至hugo搭建博客的流程我都已经忘记的差不多了！\n偶尔会分享一些自己做东西的教程、绘画、以及日常生活之类的，很杂，想到什么就写什么。\n薛定谔の身份 中文：橙琳（试图伪装成萌妹的ID）\n自从某个游戏开始用被叫习惯了一直沿用至今，以至于叫这个名字比叫本名反应还快 国际：Rinn（假装自己很酷的简写）\n由于VRChat各个国家的人都有，使用英文名比较方便，原先的都被占用了，用习惯后固定下来 历史：Lain0v0（灵感来自《玲音》+颜文字防御）\n玲音同款名字，取在英文名之前，以前发作品的以及自己画的Logo都是用的这个id，不好再更改了 &ldquo;在互联网海域漂浮的水母，虽然透明但偶尔会发出虹色荧光&rdquo;\n">
 <meta property='og:url' content='https://orinnge.com/about/'>
 <meta property='og:site_name' content='琳琳小屋'>
@@ -30,100 +30,175 @@
           gtag('config', 'G-JH3Z5X3LLL');
         }
       </script>
-
-
-
 <style>
-     
-    :root {
-        --article-font-family: "Noto Sans SC", var(--base-font-family);
-    }
+   
+  :root {
+    --article-font-family: "Noto Sans SC", var(--base-font-family);
+  }
 </style>
 
 <script>
-    (function () {
-        const customFont = document.createElement('link');
-        customFont.href = "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@100..900&family=Noto+Serif+SC:wght@200..900&display=swap";
-    
-        customFont.type = "text/css";
-        customFont.rel = "stylesheet";
-    
-        document.head.appendChild(customFont);
-    }());
+  (function () {
+    const customFont = document.createElement("link");
+    customFont.href =
+      "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@100..900&family=Noto+Serif+SC:wght@200..900&display=swap";
+
+    customFont.type = "text/css";
+    customFont.rel = "stylesheet";
+
+    document.head.appendChild(customFont);
+  })();
 </script>
 
 
 
-
 <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js"></script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css" />
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css"
+/>
 <script src="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
 
 
 
-
 <div id="back-top">
-    <a href="#top" title="回到顶部"></a>
+  <a href="#top" title="回到顶部"></a>
 </div>
 <style>
+  #back-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+  }
+
+  @media (max-width: 768px) {
     #back-top {
-        position: fixed;
-        bottom: 30px;
-        right: 30px;
+      bottom: 20px;
+      right: 20px;
     }
+  }
 
-    @media (max-width: 768px) {
-        #back-top {
-            bottom: 20px;
-            right: 20px;
-        }
+  @media (max-width: 480px) {
+    #back-top {
+      bottom: 10px;
+      right: 10px;
     }
+  }
 
-    @media (max-width: 480px) {
-        #back-top {
-            bottom: 10px;
-            right: 10px;
-        }
-    }
+  #back-top a {
+    width: 54px;
+    height: 54px;
+    display: block;
+    background: #ddd url(/chevron-up.svg) no-repeat center center;
+    background-color: rgba(255, 255, 255, 0);
+    border-radius: 7px;
+    transition: 1s;
+  }
 
-    #back-top a {
-        width: 54px;
-        height: 54px;
-        display: block;
-        background: #ddd url(/chevron-up.svg) no-repeat center center;
-        background-color: rgba(255, 255, 255, 0);
-        border-radius: 7px;
-        transition: 1s;
-    }
-
-    #back-top a:hover {
-        background-color: #e95d00;
-    }
+  #back-top a:hover {
+    background-color: #e95d00;
+  }
 </style>
 
 <script type="text/javascript">
-    $("#back-top").hide();
-    $(document).ready(function () {
-        $(window).scroll(function () {
-            if ($(this).scrollTop() > 100) {
-                $('#back-top').fadeIn();
-            } else {
-                $('#back-top').fadeOut();
-            }
-        });
-        $('#back-top a').click(function () {
-            $('body,html').animate({
-                scrollTop: 0
-            }, 800);
-            return false;
-        });
+  $("#back-top").hide();
+  $(document).ready(function () {
+    $(window).scroll(function () {
+      if ($(this).scrollTop() > 100) {
+        $("#back-top").fadeIn();
+      } else {
+        $("#back-top").fadeOut();
+      }
     });
+    $("#back-top a").click(function () {
+      $("body,html").animate(
+        {
+          scrollTop: 0,
+        },
+        800
+      );
+      return false;
+    });
+  });
 </script>
 
 <head>
   
   <link rel="stylesheet" href="/css/cards.css">
 </head>
+
+
+<!DOCTYPE html>
+<html>
+  <head>
+    
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/meting@2.0.1/dist/Meting.min.js"></script>
+  </head>
+
+  <body>
+    <div class="demo">
+      <div id="aplayer"></div>
+    </div>
+    <script>
+      var ap = new APlayer({
+        element: document.getElementById("aplayer"),
+        fixed: true,
+        autoplay: true,
+        mini: true,
+        theme: "#f8f4fc",
+        loop: "all",
+        order: "random",
+        preload: "auto",
+        volume: 0.15,
+        mutex: true,
+        listFolded: true,
+        listMaxHeight: "500px",
+        lrcType: 3,
+        music: [
+          {
+            name: "spiral",
+            artist: "LONGMAN",
+            url: "/music/LONGMAN - spiral.mp3",
+            cover: "/music/LONGMAN - spiral.jpg",
+            lrc: "/music/LONGMAN - spiral.lrc",
+          },
+          {
+            name: "LOVE 2000",
+            artist: "八奈見杏菜",
+            url: "/music/八奈見杏菜(CV- 遠野ひかる) - LOVE 2000.mp3",
+            cover: "/music/八奈見杏菜(CV- 遠野ひかる) - LOVE 2000.jpg",
+            lrc: "/music/八奈見杏菜(CV- 遠野ひかる) - LOVE 2000.lrc",
+          },
+          {
+            name: "skirt",
+            artist: "aiko",
+            url: "/music/aiko - skirt.mp3",
+            cover: "/music/aiko - skirt.jpg",
+            lrc: "/music/aiko - skirt.lrc",
+          },
+          {
+            name: "Anytime Anywhere",
+            artist: "milet",
+            url: "/music/milet - Anytime Anywhere.mp3",
+            cover: "/music/milet - Anytime Anywhere.jpg",
+            lrc: "/music/milet - Anytime Anywhere.lrc",
+          },
+        ],
+      });
+      
+    </script>
+  </body>
+</html>
+
+
+
+
 
     </head>
     <body class="
@@ -168,7 +243,7 @@
                     
                     
                         
-                        <img src="/img/avatar_hu5928561108179281214.webp" width="300"
+                        <img src="/img/avatar_hu4619479350346342303.webp" width="300"
                             height="300" class="site-logo" loading="lazy" alt="Avatar">
                     
                 
@@ -182,7 +257,7 @@
         
         <div class="site-meta">
             <h1 class="site-name"><a href="/">琳琳小屋</a></h1>
-            <h2 class="site-description">橙琳就爱瞎折腾！</h2>
+            <h2 class="site-description">INFP-T</h2>
         </div>
     </header><ol class="menu-social">
             
@@ -218,7 +293,7 @@
                     <a 
                         href='https://github.com/Lain0v0'
                         target="_blank"
-                        title="里面什么都没有"
+                        title="貌似里面什么都没有"
                         rel="me"
                     >
                         
@@ -542,52 +617,63 @@
     
 
     <footer class="site-footer">
-    <section class="copyright">
-        &copy; 
-        
-            2024 - 
-        
-        2025 橙琳Rinn
-    </section>
+  <section class="copyright">
+    &copy;  2024 -  2025 橙琳Rinn
+  </section>
+
+  <section class="powerby">
     
-    <section class="powerby">
-        
-         
-        <nav> 
-                <span><a href="/sitemap.xml">网站地图</a></span> -  
-                <span><a href="/timeline">时间线</a></span>  - 
-                <span><a href="/about">关于我</a></span>
-        </nav>主题 <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="3.29.0">Stack</a></b> 由 <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a> 设计
-         <title>Blog Run Time</title>
+    
+    <nav>
+      <span><a href="/sitemap.xml">网站地图</a></span> -
+      <span><a href="/timeline">时间线</a></span> -
+      <span><a href="/about">关于我</a></span>
+    </nav>主题 <b
+      ><a
+        href="https://github.com/CaiJimmy/hugo-theme-stack"
+        target="_blank"
+        rel="noopener"
+        data-version="3.29.0"
+        >Stack</a
+      ></b
+    > 由 <a
+      href="https://jimmycai.com"
+      target="_blank"
+      rel="noopener"
+      >Jimmy</a
+    > 设计
+    <title>Blog Run Time</title>
 
-         <div id="runtime">Love U：<span id="time"></span></div> 
+    <div id="runtime">Love U：<span id="time"></span></div>
 
-        <script>
-            
-            var blogStartTime = new Date("2024-11-01T18:00:00"); 
+    <script>
+      
+      var blogStartTime = new Date("2024-11-01T18:00:00"); 
 
-            function updateRunTime() {
-                var now = new Date();
-                var runtime = now - blogStartTime;
+      function updateRunTime() {
+        var now = new Date();
+        var runtime = now - blogStartTime;
 
-                var days = Math.floor(runtime / (1000 * 60 * 60 * 24));
-                var hours = Math.floor((runtime % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                var minutes = Math.floor((runtime % (1000 * 60 * 60)) / (1000 * 60));
-                var seconds = Math.floor((runtime % (1000 * 60)) / 1000);
+        var days = Math.floor(runtime / (1000 * 60 * 60 * 24));
+        var hours = Math.floor(
+          (runtime % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+        );
+        var minutes = Math.floor((runtime % (1000 * 60 * 60)) / (1000 * 60));
+        var seconds = Math.floor((runtime % (1000 * 60)) / 1000);
 
-                var timeString = days + "d " + hours + "h " + minutes + "m "; 
-                document.getElementById("time").innerHTML = timeString;
-            }
+        var timeString = days + "d " + hours + "h " + minutes + "m "; 
+        document.getElementById("time").innerHTML = timeString;
+      }
 
-            
-            updateRunTime();
+      
+      updateRunTime();
 
-            
-            setInterval(updateRunTime, 60000); 
-        </script>
-
-    </section>
+      
+      setInterval(updateRunTime, 60000); 
+    </script>
+  </section>
 </footer>
+
 
     
 <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
