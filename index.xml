@@ -27,6 +27,14 @@
 &lt;/div&gt;</description>
         </item>
         <item>
+        <title>Rinn&#39;s DanceList - PyPy</title>
+        <link>https://orinnge.com/dancelist/pypy/</link>
+        <pubDate>Fri, 05 Dec 2025 01:23:42 +0800</pubDate>
+        
+        <guid>https://orinnge.com/dancelist/pypy/</guid>
+        <description></description>
+        </item>
+        <item>
         <title>我的动漫媒体库搭建指北</title>
         <link>https://orinnge.com/posts/anime-video/</link>
         <pubDate>Wed, 08 Oct 2025 16:27:20 +0800</pubDate>
@@ -58,14 +66,6 @@
 &lt;p&gt;而且一个项目可以同时设置多个容器，省去了重复配置以及重复容器太多造成混乱的烦恼。&lt;/p&gt;
 &lt;p&gt;例如，好几个项目需要用到数据库容器，配置多了以后容易分辨不出曾经哪个数据库对应哪个项目。&lt;/p&gt;
 &lt;p&gt;目前群晖的&lt;strong&gt;Container Manager&lt;/strong&gt;能支持使用 Docker-compose，将近一年使用下来体验良好。因此，我打算将已有的 Docker 容器，逐步转为 Docker-compose 构建。&lt;/p&gt;</description>
-        </item>
-        <item>
-        <title>Rinn&#39;s DanceList - PyPy</title>
-        <link>https://orinnge.com/dancelist/pypy/</link>
-        <pubDate>Sun, 24 Aug 2025 20:06:42 +0800</pubDate>
-        
-        <guid>https://orinnge.com/dancelist/pypy/</guid>
-        <description></description>
         </item>
         <item>
         <title>为VRChat改一个符合自己身体比例的模型</title>
