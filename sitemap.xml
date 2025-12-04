@@ -2,6 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://orinnge.com/page/</loc>
+    <lastmod>2025-12-05T01:57:54+08:00</lastmod>
+  </url><url>
+    <loc>https://orinnge.com/dancelist/</loc>
+    <lastmod>2025-12-05T01:37:46+08:00</lastmod>
+  </url><url>
     <loc>https://orinnge.com/tags/docker/</loc>
     <lastmod>2025-10-08T16:57:42+08:00</lastmod>
   </url><url>
@@ -29,14 +35,8 @@
     <loc>https://orinnge.com/posts/docker-compose-use/</loc>
     <lastmod>2025-10-08T16:23:45+08:00</lastmod>
   </url><url>
-    <loc>https://orinnge.com/page/</loc>
-    <lastmod>2025-08-24T20:13:02+08:00</lastmod>
-  </url><url>
     <loc>https://orinnge.com/dancelist/pypy/</loc>
     <lastmod>2025-08-24T20:11:14+08:00</lastmod>
-  </url><url>
-    <loc>https://orinnge.com/dancelist/</loc>
-    <lastmod>2025-08-24T20:11:13+08:00</lastmod>
   </url><url>
     <loc>https://orinnge.com/tags/blender/</loc>
     <lastmod>2025-03-25T16:39:51+08:00</lastmod>
@@ -96,7 +96,7 @@
     <lastmod>2024-11-09T03:00:59+08:00</lastmod>
   </url><url>
     <loc>https://orinnge.com/about/</loc>
-    <lastmod>2025-02-10T19:33:22+08:00</lastmod>
+    <lastmod>2025-12-05T01:57:54+08:00</lastmod>
   </url><url>
     <loc>https://orinnge.com/categories/tec/</loc>
     <lastmod>2024-11-11T19:47:21+08:00</lastmod>
@@ -105,7 +105,7 @@
     <lastmod>2024-11-13T17:13:24+08:00</lastmod>
   </url><url>
     <loc>https://orinnge.com/timeline/</loc>
-    <lastmod>2025-08-24T20:13:02+08:00</lastmod>
+    <lastmod>2025-10-19T15:48:36+08:00</lastmod>
   </url><url>
     <loc>https://orinnge.com/search/</loc>
     <lastmod>2024-11-07T19:33:03+08:00</lastmod>
