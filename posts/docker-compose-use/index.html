@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://orinnge.com/posts/docker-compose-use/'>
 
-<link rel="stylesheet" href="/scss/style.min.18cf53bb377e1f6b18b740804305982419b1b0d16dcf7ac448337f6bd2f3e058.css"><meta property='og:title' content="Docker-Compose的日常使用">
+<link rel="stylesheet" href="/scss/style.min.907513960f9450e5d1b747b8ffb96a00b35fecbcdc0ac4f8a9433b405100682c.css"><meta property='og:title' content="Docker-Compose的日常使用">
 <meta property='og:description' content="本文介绍了如何docker-compose的日常命令与构建">
 <meta property='og:url' content='https://orinnge.com/posts/docker-compose-use/'>
 <meta property='og:site_name' content='琳琳小屋'>
@@ -18,7 +18,7 @@
       <script async src="https://www.googletagmanager.com/gtag/js?id=G-JH3Z5X3LLL"></script>
       <script>
         var doNotTrack = false;
-        if ( false ) {
+        if ( true ) {
           var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
           var doNotTrack = (dnt == "1" || dnt == "yes");
         }
@@ -270,7 +270,7 @@
                     
                     
                         
-                        <img src="/img/avatar_hu6925989089622245789.webp" width="300"
+                        <img src="/img/avatar_hu_2a5a2c379dc8f04b.webp" width="300"
                             height="300" class="site-logo" loading="lazy" alt="Avatar">
                     
                 
@@ -584,8 +584,8 @@
 <h3 id="单容器项目"><a href="#%e5%8d%95%e5%ae%b9%e5%99%a8%e9%a1%b9%e7%9b%ae" class="header-anchor"></a>单容器项目
 </h3><p>以 emby 为例，官方给的配置如下：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nn">---</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;2.3&#34;</span><span class="w"> </span><span class="c">#这一项原本没有，为了方便讲解加上</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">services</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;2.3&#34;</span><span class="w"> </span><span class="c">#这一项原本没有，为了方便讲解加上</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">services</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">emby</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l">lscr.io/linuxserver/emby:latest</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="l">emby</span><span class="w">
@@ -620,7 +620,7 @@
 <code>restart</code>：重启策略。</p>
 <p>明白了各项配置参数的意义后，以下是我根据自己需求更改的配置：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nn">---</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">services</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">services</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">emby</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l">lscr.io/linuxserver/emby:beta</span><span class="w"> </span><span class="c"># 将镜像更换为beta版本</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="l">emby</span><span class="w">
@@ -701,7 +701,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">retries</span><span class="p">:</span><span class="w"> </span><span class="m">5</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">start_period</span><span class="p">:</span><span class="w"> </span><span class="l">5s</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">volumes</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">volumes</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">redis-data</span><span class="p">:</span><span class="w">
 </span></span></span></code></pre></div><h2 id="相关命令"><a href="#%e7%9b%b8%e5%85%b3%e5%91%bd%e4%bb%a4" class="header-anchor"></a>相关命令
 </h2><p>需要开启 SSH 功能。</p>
@@ -813,7 +813,7 @@
         
         
             <div class="article-image">
-                <img src="/posts/dynamic-blog-setup/title.9a99dcf352e42c2bb879ca98bdfdbc07_hu18240297459224006552.webp" 
+                <img src="/posts/dynamic-blog-setup/title.9a99dcf352e42c2bb879ca98bdfdbc07_hu_72918ea91824832b.webp" 
                         width="250" 
                         height="150" 
                         loading="lazy"
@@ -842,7 +842,7 @@
 
     <footer class="site-footer">
   <section class="copyright">
-    &copy;  2024 -  2025 橙琳Rinn
+    &copy;  2024 -  2026 橙琳Rinn
   </section>
 
   <section class="powerby">
