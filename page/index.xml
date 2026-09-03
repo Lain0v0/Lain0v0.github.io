@@ -7,10 +7,10 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>橙琳Rinn</copyright>
-        <lastBuildDate>Thu, 02 Apr 2026 15:52:39 +0800</lastBuildDate><atom:link href="https://orinnge.com/page/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Thu, 03 Sep 2026 14:20:20 +0800</lastBuildDate><atom:link href="https://orinnge.com/page/index.xml" rel="self" type="application/rss+xml" /><item>
         <title>Rinn&#39;s DanceList - PyPy</title>
         <link>https://orinnge.com/dancelist/pypy/</link>
-        <pubDate>Thu, 02 Apr 2026 15:46:42 +0800</pubDate>
+        <pubDate>Thu, 03 Sep 2026 14:20:42 +0800</pubDate>
         
         <guid>https://orinnge.com/dancelist/pypy/</guid>
         <description></description>
@@ -18,7 +18,7 @@
         <item>
         <title>Rinn&#39;s DanceList - Love❤</title>
         <link>https://orinnge.com/dancelist/</link>
-        <pubDate>Thu, 02 Apr 2026 15:39:42 +0800</pubDate>
+        <pubDate>Thu, 03 Sep 2026 14:16:42 +0800</pubDate>
         
         <guid>https://orinnge.com/dancelist/</guid>
         <description>&lt;div class=&#34;card-container&#34;&gt;
@@ -73,13 +73,13 @@
         <guid>https://orinnge.com/timeline/</guid>
         <description>&lt;img src="https://orinnge.com/timeline/wallpaper03.webp" alt="Featured image of post 时间线" /&gt;&lt;h2 id=&#34;配置&#34;&gt;&lt;a href=&#34;#%e9%85%8d%e7%bd%ae&#34; class=&#34;header-anchor&#34;&gt;&lt;/a&gt;配置
 &lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;服务器：&lt;a class=&#34;link&#34; href=&#34;https://cloud.tencent.com/product/lighthouse&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
-    &gt;腾讯云轻量&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;服务器：GitHub静态网页&lt;/li&gt;
 &lt;li&gt;博客：使用 &lt;a class=&#34;link&#34; href=&#34;https://gohugo.io/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;Hugo&lt;/a&gt; 构建，邮件基于企业微信邮箱&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h2 id=&#34;更新日志&#34;&gt;&lt;a href=&#34;#%e6%9b%b4%e6%96%b0%e6%97%a5%e5%bf%97&#34; class=&#34;header-anchor&#34;&gt;&lt;/a&gt;更新日志
 &lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;20260902&lt;/strong&gt;　单独的云服务器好像没必要，网站迁移到了github&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;20251017&lt;/strong&gt;　优化了界面显示，增加音乐播放器、阅读进度条&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;20250824&lt;/strong&gt;　由于几乎没有评论，也没时间看，导致企业邮箱自动回复关闭，决定暂时关闭评论功能&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;20250324&lt;/strong&gt;　增加了 PyPyDance 的歌单列表，方便个人收藏记录&lt;/li&gt;
