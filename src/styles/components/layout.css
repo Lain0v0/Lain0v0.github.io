@@ -1333,6 +1333,55 @@ body[data-reading="immersive"] .reader-toggle .icon-book-open {
   height: 20px;
 }
 
+/* 全宽浏览页（舞单 / PyPy）：收起侧栏，内容铺满窗口。 */
+body.wide-page .shell {
+  grid-template-columns: 1fr;
+  max-width: none;
+}
+
+body.wide-page .sidebar,
+body.wide-page .divider {
+  display: none;
+}
+
+body.wide-page .content {
+  padding: 22px 32px 48px;
+}
+
+body.wide-page .content__inner {
+  max-width: none;
+}
+
+.wide-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.wide-bar__back {
+  color: inherit;
+  border-bottom: 1px solid transparent;
+}
+
+.wide-bar__back:hover {
+  border-bottom-color: currentColor;
+}
+
+.wide-bar__hint {
+  color: var(--faint);
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  body.wide-page .content {
+    padding: 14px 12px 32px;
+  }
+}
+
 /* 浮动动作按钮（回到顶部 / 阅读模式浮层） */
 .float-action {
   --float-bottom: calc(16px + env(safe-area-inset-bottom));

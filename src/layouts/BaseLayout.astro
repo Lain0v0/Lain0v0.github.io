@@ -23,7 +23,8 @@ const {
   allowReadingMode = true,
   deferGlobalStyles = false,
   activeNavId,
-  adminSidebarScope = 'default'
+  adminSidebarScope = 'default',
+  wide = false
 } = Astro.props as {
   title?: string;
   description?: string;
@@ -34,6 +35,7 @@ const {
   deferGlobalStyles?: boolean;
   activeNavId?: SidebarNavId;
   adminSidebarScope?: 'default' | 'page';
+  wide?: boolean;
 };
 
 const { settings } = getThemeSettings();
@@ -118,6 +120,7 @@ const musicTracks = [
   lrc: withBase(track.lrc)
 }));
 const bodyClassNames = typeof bodyClass === 'string' ? bodyClass.split(/\s+/).filter(Boolean) : [];
+const resolvedBodyClass = [...bodyClassNames, wide ? 'wide-page' : null].filter(Boolean).join(' ') || undefined;
 const isAdminPage = bodyClassNames.includes('admin-page');
 const isDev = import.meta.env.DEV;
 const isDevAdminPage = isAdminPage && isDev;
@@ -257,24 +260,32 @@ const adminUiPrefsScriptHref = isDevAdminPage
     <slot name="head" />
   </head>
   <body
-    class={bodyClass}
+    class={resolvedBodyClass}
     data-code-line-numbers={showCodeLineNumbers ? undefined : 'off'}
     data-dev-ui={isDev ? 'true' : undefined}
     data-admin-dev={adminDevState}
   >
     <a class="skip-link" href="#content">跳到内容</a>
     <div class="shell" data-sidebar-divider={sidebarDividerVariant}>
-      <Sidebar
-        siteTitle={brandTitle}
-        activeNavId={activeNavId}
-        isAdminContext={isAdminPage}
-        isDev={isDev}
-        allowReadingMode={allowReadingMode}
-        adminSidebarScope={isPageScopedAdminSidebar ? 'page' : 'default'}
-      />
-      <div class="divider" aria-hidden="true"></div>
+      {!wide ? (
+        <Sidebar
+          siteTitle={brandTitle}
+          activeNavId={activeNavId}
+          isAdminContext={isAdminPage}
+          isDev={isDev}
+          allowReadingMode={allowReadingMode}
+          adminSidebarScope={isPageScopedAdminSidebar ? 'page' : 'default'}
+        />
+      ) : null}
+      {!wide ? <div class="divider" aria-hidden="true"></div> : null}
       <main id="content" class="content" tabindex="-1">
         <div class="content__inner">
+          {wide ? (
+            <div class="wide-bar">
+              <a class="wide-bar__back" href={withBase('/')}>← 琳琳小屋</a>
+              <span class="wide-bar__hint">全宽浏览</span>
+            </div>
+          ) : null}
           <slot />
           <footer class="site-footer">
             <div class="site-footer__line">

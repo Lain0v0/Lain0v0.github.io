@@ -9,7 +9,7 @@ const title = '舞单';
 const description = '琳琳小屋收藏的舞蹈，按编号随时翻。';
 ---
 
-<BaseLayout title={title} description={description} bodyClass="dancelist-page">
+<BaseLayout title={title} description={description} bodyClass="dancelist-page" wide>
   <div class="page-header page-header--about">
     <div class="page-heading">
       <h1 class="page-title">{title}</h1>
@@ -39,8 +39,10 @@ const description = '琳琳小屋收藏的舞蹈，按编号随时翻。';
           />
         </span>
         <span class="dance-card__body">
-          <span class="dance-card__name">{dance.name}</span>
-          <span class="dance-card__dancer">{dance.dancer}</span>
+          <span class="dance-card__row">
+            <span class="dance-card__name">{dance.name}</span>
+            <span class="dance-card__dancer">{dance.dancer}</span>
+          </span>
           <span class="dance-card__nums">
             <span class="dance-num"><b>PYPY</b>{dance.pypy || '—'}</span>
             <span class="dance-num"><b>WANNA</b>{dance.wanna || '—'}</span>
