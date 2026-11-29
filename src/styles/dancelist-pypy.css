@@ -1,0 +1,309 @@
+/* PyPy 舞库：搜索 / 收藏 / 备注。 */
+
+.pypy-page .page-header {
+  align-items: flex-end;
+}
+
+.pypy-app {
+  margin-top: 22px;
+}
+
+.pypy-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.pypy-search {
+  flex: 1 1 240px;
+  min-width: 200px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.pypy-search:focus,
+.pypy-select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.pypy-select {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.pypy-toggle {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.pypy-toggle:hover {
+  color: var(--text);
+}
+
+.pypy-toggle.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.pypy-count {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.pypy-status {
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.pypy-toolbar__right {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-left: auto;
+}
+
+.pypy-linkbtn {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pypy-linkbtn:hover {
+  border-color: var(--muted);
+  color: var(--text);
+}
+
+.pypy-noscript {
+  padding: 10px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.pypy-table-wrap {
+  margin-top: 12px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.pypy-table {
+  width: 100%;
+  min-width: 920px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.pypy-table th {
+  position: sticky;
+  top: 0;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.pypy-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.pypy-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.pypy-table tbody tr:hover td {
+  background: var(--panel);
+}
+
+.pypy-col-love {
+  width: 42px;
+  text-align: center;
+}
+
+.pypy-love {
+  padding: 2px;
+  border: 0;
+  background: none;
+  color: #c9c5c1;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.pypy-love:hover {
+  transform: scale(1.12);
+}
+
+.pypy-love.is-loved {
+  color: #e11d48;
+}
+
+.pypy-id {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.pypy-song {
+  min-width: 240px;
+}
+
+.pypy-song__media {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pypy-thumb {
+  display: block;
+  flex: 0 0 64px;
+  width: 64px;
+  height: 36px;
+  border-radius: 4px;
+  object-fit: cover;
+  background: var(--panel);
+}
+
+.pypy-thumb--empty {
+  border: 1px dashed var(--border);
+}
+
+.pypy-song__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pypy-song__name {
+  display: block;
+  font-weight: 500;
+}
+
+.pypy-song__genre {
+  display: block;
+  color: var(--faint);
+  font-size: 11px;
+}
+
+.pypy-badge {
+  display: inline-block;
+  padding: 1px 7px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.pypy-duration {
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+
+.pypy-link {
+  color: var(--accent);
+}
+
+.pypy-remark {
+  min-width: 150px;
+  max-width: 260px;
+  outline: none;
+}
+
+.pypy-remark:focus {
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.pypy-remark:empty::before {
+  content: attr(data-placeholder);
+  color: var(--faint);
+}
+
+.pypy-empty {
+  padding: 28px 0 !important;
+  color: var(--muted);
+  text-align: center;
+}
+
+.pypy-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 0 4px;
+}
+
+.pypy-pagebtn {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.pypy-pagebtn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.pypy-pageinfo {
+  min-width: 96px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .pypy-search {
+    flex-basis: 100%;
+  }
+
+  .pypy-toolbar__right {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

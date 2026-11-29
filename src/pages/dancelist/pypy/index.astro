@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { createWithBase } from '../../../utils/format';
+import '../../../styles/dancelist-pypy.css';
+
+const withBase = createWithBase(import.meta.env.BASE_URL ?? '/');
+const title = 'PyPy 舞库';
+const description = 'PyPyDance 曲库：按编号、歌名、舞者搜索，收藏和备注保存在本机浏览器。';
+---
+
+<BaseLayout title={title} description={description} bodyClass="dancelist-page pypy-page">
+  <div class="page-header page-header--about">
+    <div class="page-heading">
+      <h1 class="page-title">{title}</h1>
+      <span class="page-subtitle">搜索、收藏、写备注，数据保存在本机浏览器</span>
+    </div>
+  </div>
+
+  <div class="pypy-app" data-pypy-app data-songs-url={withBase('/dancelist/pypy/songs.json')}>
+    <div class="pypy-toolbar">
+      <input
+        class="pypy-search"
+        type="search"
+        placeholder="搜编号 / 歌名 / 舞者 / 艺术家…"
+        aria-label="搜索曲目"
+        data-pypy-search
+      />
+      <select class="pypy-select" aria-label="分类" data-pypy-category>
+        <option value="">全部分类</option>
+      </select>
+      <button class="pypy-toggle" type="button" aria-pressed="false" data-pypy-loved-toggle>
+        ♥ 只看收藏
+      </button>
+      <span class="pypy-count" data-pypy-count>加载中…</span>
+      <span class="pypy-status" data-pypy-status role="status" aria-live="polite"></span>
+      <span class="pypy-toolbar__right">
+        <button class="pypy-linkbtn" type="button" data-pypy-export>导出收藏/备注</button>
+        <label class="pypy-linkbtn">
+          导入
+          <input type="file" accept="application/json,.json" hidden data-pypy-file />
+        </label>
+        <a class="pypy-linkbtn" href={withBase('/dancelist/')}>舞单 →</a>
+      </span>
+    </div>
+
+    <noscript>
+      <p class="pypy-noscript">PyPy 舞库需要启用 JavaScript 才能搜索、收藏和写备注。</p>
+    </noscript>
+
+    <div class="pypy-table-wrap">
+      <table class="pypy-table">
+        <thead>
+          <tr>
+            <th class="pypy-col-love">♥</th>
+            <th>编号</th>
+            <th>歌曲</th>
+            <th>分类</th>
+            <th>舞者</th>
+            <th>艺术家</th>
+            <th>时长</th>
+            <th>链接</th>
+            <th class="pypy-col-remark">备注</th>
+          </tr>
+        </thead>
+        <tbody data-pypy-body>
+          <tr><td colspan="9" class="pypy-empty">加载中…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pypy-pagination">
+      <button class="pypy-pagebtn" type="button" data-pypy-prev>上一页</button>
+      <span class="pypy-pageinfo" data-pypy-page></span>
+      <button class="pypy-pagebtn" type="button" data-pypy-next>下一页</button>
+    </div>
+  </div>
+
+  <script>
+    import '../../../scripts/dancelist-pypy.ts';
+  </script>
+</BaseLayout>
