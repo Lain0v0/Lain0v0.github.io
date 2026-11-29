@@ -18,7 +18,12 @@ const description = '琳琳小屋收藏的舞蹈，按编号随时翻。';
   </div>
 
   <div class="dancelist-toolbar">
-    <span>共 {dances.length} 支舞 · 编号对应 PYPY / WANNA 舞池</span>
+    <span class="dancelist-toolbar__count">共 {dances.length} 支舞</span>
+    <div class="dancelist-mode" role="group" aria-label="编号来源">
+      <span class="dancelist-mode__label">编号</span>
+      <button class="dancelist-mode__btn is-active" type="button" data-number-mode="pypy" aria-pressed="true">PYPY</button>
+      <button class="dancelist-mode__btn" type="button" data-number-mode="wanna" aria-pressed="false">WANNA</button>
+    </div>
     <a class="dancelist-toolbar__link" href={withBase('/dancelist/pypy/')}>PyPy 舞库 →</a>
   </div>
 
@@ -37,18 +42,19 @@ const description = '琳琳小屋收藏的舞蹈，按编号随时翻。';
             loading="lazy"
             decoding="async"
           />
+          {dance.dancer ? <span class="dance-card__dancer">{dance.dancer}</span> : null}
         </span>
         <span class="dance-card__body">
-          <span class="dance-card__row">
-            <span class="dance-card__name">{dance.name}</span>
-            <span class="dance-card__dancer">{dance.dancer}</span>
-          </span>
-          <span class="dance-card__nums">
-            <span class="dance-num"><b>PYPY</b>{dance.pypy || '—'}</span>
-            <span class="dance-num"><b>WANNA</b>{dance.wanna || '—'}</span>
+          <span class="dance-card__name">{dance.name}</span>
+          <span class="dance-card__number" data-pypy={dance.pypy} data-wanna={dance.wanna}>
+            {dance.pypy || '—'}
           </span>
         </span>
       </a>
     ))}
   </div>
+
+  <script>
+    import '../../scripts/dancelist-numbers.ts';
+  </script>
 </BaseLayout>

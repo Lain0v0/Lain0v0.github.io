@@ -6,15 +6,55 @@
 
 .dancelist-toolbar {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px 16px;
   margin: 22px 0 0;
   font-size: 13px;
   color: var(--muted);
 }
 
+.dancelist-toolbar__count {
+  white-space: nowrap;
+}
+
+.dancelist-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel);
+}
+
+.dancelist-mode__label {
+  padding: 0 6px;
+  color: var(--faint);
+  font-size: 11px;
+}
+
+.dancelist-mode__btn {
+  padding: 3px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+
+.dancelist-mode__btn.is-active {
+  background: var(--text);
+  color: var(--bg);
+}
+
 .dancelist-toolbar__link {
+  margin-left: auto;
   color: inherit;
   border-bottom: 1px solid transparent;
   white-space: nowrap;
@@ -66,20 +106,30 @@
   object-fit: cover;
 }
 
-.dance-card__body {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-  padding: 8px 10px 9px;
+.dance-card__dancer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  max-width: 72%;
+  padding: 3px 8px;
+  overflow: hidden;
+  border-bottom-left-radius: 8px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.32) 30%, rgba(0, 0, 0, 0.62) 100%);
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.5;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
-.dance-card__row {
+.dance-card__body {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
   min-width: 0;
+  padding: 7px 10px 8px;
 }
 
 .dance-card__name {
@@ -93,44 +143,14 @@
   text-overflow: ellipsis;
 }
 
-.dance-card__dancer {
+.dance-card__number {
   flex: 0 0 auto;
-  max-width: 42%;
-  overflow: hidden;
-  color: var(--muted);
-  font-size: 11px;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.dance-card__nums {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 2px;
-}
-
-.dance-num {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 5px;
-  padding: 1px 7px;
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  background: var(--panel);
   color: var(--text);
   font-family: var(--font-mono);
   font-size: 14px;
   font-weight: 600;
-  white-space: nowrap;
-}
-
-.dance-num b {
-  color: var(--faint);
-  font-family: var(--font-readable);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
 }
 
 @media (max-width: 640px) {
@@ -140,14 +160,19 @@
   }
 
   .dance-card__body {
-    padding: 7px 8px 8px;
+    padding: 6px 8px 7px;
   }
 
   .dance-card__name {
     font-size: 12px;
   }
 
-  .dance-num {
+  .dance-card__number {
     font-size: 13px;
+  }
+
+  .dance-card__dancer {
+    padding: 2px 6px;
+    font-size: 10px;
   }
 }
