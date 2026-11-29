@@ -44,6 +44,10 @@
   border: none;
   border-radius: 0;
   background: var(--code-content-bg);
+  /* 与原站一致：超长代码块限高 30em，内部纵向滚动而不是撑满页面 */
+  max-height: 30em;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 /* 行号（仅正文 .prose，默认开启，可通过 body[data-code-line-numbers="off"] 关闭） */

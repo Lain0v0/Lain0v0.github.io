@@ -6,9 +6,6 @@ const mobileMq = window.matchMedia('(max-width: 900px)');
 const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const isLongPage = () =>
-  /^(?:\/(?:archive|posts|essay|memo)(?:\/|$))/.test(window.location.pathname);
-
 const isReaderOn = () => body?.dataset.reading === 'immersive';
 
 const setVisible = (el: HTMLElement | null, visible: boolean) => {
@@ -45,10 +42,8 @@ const setReaderExitInline = (inlineVisible: boolean) => {
 };
 
 const initFloatingActions = () => {
-  if (!isLongPage()) return;
-
   let scrollTopBtn: HTMLButtonElement | null = null;
-  let threshold = Math.max(600, window.innerHeight * 2);
+  let threshold = Math.max(480, Math.round(window.innerHeight));
   let ticking = false;
 
   const ensureScrollTop = () => {
@@ -60,7 +55,7 @@ const initFloatingActions = () => {
   };
 
   const updateThreshold = () => {
-    threshold = Math.max(600, window.innerHeight * 2);
+    threshold = Math.max(480, Math.round(window.innerHeight));
   };
 
   const update = () => {
@@ -69,15 +64,11 @@ const initFloatingActions = () => {
     const isReading = isReaderOn();
     const floatExit = isReading && mobileMq.matches && scrolledPast;
 
-    if (mobileMq.matches) {
-      ensureScrollTop();
-      if (scrollTopBtn) {
-        scrollTopBtn.dataset.stack = floatExit ? 'true' : 'false';
-      }
-      setVisible(scrollTopBtn, scrolledPast);
-    } else {
-      setVisible(scrollTopBtn, false);
+    ensureScrollTop();
+    if (scrollTopBtn) {
+      scrollTopBtn.dataset.stack = floatExit ? 'true' : 'false';
     }
+    setVisible(scrollTopBtn, scrolledPast);
 
     if (readerExit) {
       if (floatExit) {

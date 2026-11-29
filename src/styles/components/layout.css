@@ -184,31 +184,15 @@
 }
 
 .site-footer__line {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 4px 12px;
+  justify-content: center;
+  gap: 4px 6px;
 }
 
-.site-footer__link--left {
-  justify-self: start;
-}
-
-.site-footer__runtime {
-  justify-self: end;
-}
-
-@media (max-width: 640px) {
-  .site-footer__line {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    gap: 4px;
-  }
-
-  .site-footer__link--left,
-  .site-footer__runtime {
-    justify-self: center;
-  }
+.site-footer__sep {
+  opacity: 0.6;
 }
 
 .site-footer__link {
