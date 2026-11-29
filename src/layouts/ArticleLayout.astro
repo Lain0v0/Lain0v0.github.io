@@ -64,9 +64,10 @@ const description = rawDescription || truncateText(derivedText.excerpt, 90);
 const activeNavId: SidebarNavId = entry?.data?.archive === false ? 'essay' : 'archive';
 const hasMath = containsMarkdownMath(entry.body ?? '');
 const katexStylesheetAttrs = { [MARKDOWN_MATH_STYLESHEET_DATA_ATTR]: 'true' };
+const publishedAt = entry.data.date;
 const updatedAt = entry.data.updatedAt ?? null;
-const displayDate = updatedAt ?? entry.data.date;
-const displayDateLabel = updatedAt ? '更新于：' : (articleMetaSettings.dateLabel ?? '');
+const hasMeaningfulUpdate = updatedAt != null && updatedAt.valueOf() > publishedAt.valueOf();
+const publishedLabel = articleMetaSettings.dateLabel ?? '发布于：';
 const articleReadingStats = articleMetaSettings.showWordCount || articleMetaSettings.showReadingTime
   ? (() => {
       const wordCount = derivedText.plainText.replace(/\s+/g, '').length;
@@ -142,7 +143,12 @@ const hasShare = shareLinks.length > 0 || showPoster || showCopyLink;
         <div class="meta-line meta-line--items">
           {articleMetaSettings.showDate ? (
             <span class="meta-line__item">
-              <time datetime={displayDate.toISOString()}>{`${displayDateLabel}${formatISODateUtc(displayDate)}`}</time>
+              <time datetime={publishedAt.toISOString()}>{`${publishedLabel}${formatISODateUtc(publishedAt)}`}</time>
+            </span>
+          ) : null}
+          {articleMetaSettings.showDate && hasMeaningfulUpdate ? (
+            <span class="meta-line__item">
+              <time datetime={updatedAt.toISOString()}>{`更新于：${formatISODateUtc(updatedAt)}`}</time>
             </span>
           ) : null}
           {headerTags.length ? (
@@ -293,7 +299,7 @@ const hasShare = shareLinks.length > 0 || showPoster || showCopyLink;
     <ArticlePosterDialog
       siteName={poster.siteName}
       title={entry.data.title}
-      date={articleMetaSettings.showDate ? formatISODateUtc(displayDate) : ''}
+      date={articleMetaSettings.showDate ? formatISODateUtc(publishedAt) : ''}
       summary={description}
       authorName={poster.authorName}
       authorAvatar={poster.authorAvatar}

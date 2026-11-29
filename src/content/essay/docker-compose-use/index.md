@@ -2,6 +2,7 @@
 title: "Docker-Compose的日常使用"
 description: "本文介绍了如何docker-compose的日常命令与构建"
 date: "2025-09-28T16:58:09+08:00"
+updatedAt: "2025-10-08T16:23:45+08:00"
 tags: ["Docker", "Nas"]
 slug: "docker-compose-use"
 ---

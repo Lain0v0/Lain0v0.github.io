@@ -23,10 +23,10 @@ export async function getStaticPaths() {
       props: {
         entry,
         prev: prev
-          ? { href: withBase(`/archive/${getEssaySlug(prev)}/`), title: prev.data.title }
+          ? { href: withBase(`/posts/${getEssaySlug(prev)}/`), title: prev.data.title }
           : null,
         next: next
-          ? { href: withBase(`/archive/${getEssaySlug(next)}/`), title: next.data.title }
+          ? { href: withBase(`/posts/${getEssaySlug(next)}/`), title: next.data.title }
           : null
       }
     };

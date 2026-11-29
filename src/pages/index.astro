@@ -697,7 +697,7 @@ body[data-reading="immersive"] .reader-toggle .icon-book-open {
   <div class="list">
     {latest.map((entry) => {
       const slug = getEssaySlug(entry);
-      const href = withBase(`/archive/${slug}/`);
+      const href = withBase(`/posts/${slug}/`);
       const visibleTags = getVisibleArticleMetaTags(entry.data.tags, 'home');
       return (
         <EntryListItem

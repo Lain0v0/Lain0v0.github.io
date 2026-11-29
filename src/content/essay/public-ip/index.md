@@ -2,6 +2,7 @@
 title: "用了几年的公网ip被偷偷停用了"
 description: "吐槽了公网ip被偷偷收回并且艰难找不回的经历，并且介绍了通过openSSL让内网ip使用https的方法"
 date: "2024-11-15T03:20:32+08:00"
+updatedAt: "2025-03-25T16:40:07+08:00"
 tags: ["Nas"]
 slug: "public-ip"
 ---

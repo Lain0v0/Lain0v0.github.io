@@ -21,8 +21,8 @@ const {
 };
 
 const shouldShowMetaLine = articleMetaSettings.showDate || (articleMetaSettings.showTags && visibleTags.length > 0);
-const displayDate = updatedAt ?? date;
-const displayDateLabel = updatedAt ? '更新于：' : (articleMetaSettings.dateLabel ?? '');
+const publishedLabel = articleMetaSettings.dateLabel ?? '发布于：';
+const hasMeaningfulUpdate = updatedAt != null && updatedAt.valueOf() > date.valueOf();
 ---
 
 <a class="list-item list-item--link" href={href}>
@@ -34,7 +34,12 @@ const displayDateLabel = updatedAt ? '更新于：' : (articleMetaSettings.dateL
     <div class="meta-line meta-line--items">
       {articleMetaSettings.showDate ? (
         <span class="meta-line__item">
-          <time datetime={displayDate.toISOString()}>{`${displayDateLabel}${formatISODateUtc(displayDate)}`}</time>
+          <time datetime={date.toISOString()}>{`${publishedLabel}${formatISODateUtc(date)}`}</time>
+        </span>
+      ) : null}
+      {articleMetaSettings.showDate && hasMeaningfulUpdate ? (
+        <span class="meta-line__item">
+          <time datetime={updatedAt.toISOString()}>{`更新于：${formatISODateUtc(updatedAt)}`}</time>
         </span>
       ) : null}
       {articleMetaSettings.showTags && visibleTags.length ? (

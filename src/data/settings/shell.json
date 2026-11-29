@@ -10,32 +10,39 @@
       "order": 1
     },
     {
+      "id": "bits",
+      "label": "絮语",
+      "ornament": "·",
+      "visible": true,
+      "order": 2
+    },
+    {
+      "id": "memo",
+      "label": "小记",
+      "ornament": "·",
+      "visible": true,
+      "order": 3
+    },
+    {
       "id": "archive",
       "label": "归档",
       "ornament": "·",
       "visible": true,
-      "order": 2
+      "order": 4
     },
     {
       "id": "about",
       "label": "关于",
       "ornament": "·",
       "visible": true,
-      "order": 3
-    },
-    {
-      "id": "bits",
-      "label": "絮语",
-      "ornament": "·",
-      "visible": false,
-      "order": 4
-    },
-    {
-      "id": "memo",
-      "label": "小记",
-      "ornament": "·",
-      "visible": false,
       "order": 5
+    },
+    {
+      "id": "timeline",
+      "label": "足迹",
+      "ornament": "·",
+      "visible": true,
+      "order": 6
     }
   ]
 }

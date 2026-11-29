@@ -176,32 +176,32 @@
 }
 
 .site-footer {
-  margin-top: 80px;
-  padding: 40px 0 10px;
+  margin-top: auto;
+  padding: 28px 0 10px;
   text-align: center;
   font-size: 12px;
   color: var(--faint);
-  margin-top: auto;
 }
 
-.site-footer__nav {
+.site-footer__line {
   display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
   justify-content: center;
-  gap: 14px;
-  margin-bottom: 8px;
+  gap: 4px 6px;
 }
 
-.site-footer__nav a {
+.site-footer__sep {
+  opacity: 0.6;
+}
+
+.site-footer__link {
   color: inherit;
   border-bottom: 1px solid transparent;
 }
 
-.site-footer__nav a:hover {
+.site-footer__link:hover {
   border-bottom-color: currentColor;
-}
-
-.site-footer__runtime {
-  margin-top: 4px;
 }
 
 /* ===============================

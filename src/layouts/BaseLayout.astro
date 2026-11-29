@@ -238,12 +238,12 @@ const adminUiPrefsScriptHref = isDevAdminPage
         <div class="content__inner">
           <slot />
           <footer class="site-footer">
-            <nav class="site-footer__nav" aria-label="页脚导航">
-              <a href={withBase('/timeline/')}>时间线</a>
-            </nav>
-            <div>© {yearRange} {footerCopyright}</div>
-            <div class="site-footer__runtime">
-              Love U：<span data-site-runtime data-start={siteStartedAt}>{siteRuntimeInitial}</span>
+            <div class="site-footer__line">
+              <span>© {yearRange} {footerCopyright}</span>
+              <span class="site-footer__sep" aria-hidden="true">·</span>
+              <a class="site-footer__link" href={withBase('/sitemap-index.xml')}>网站地图</a>
+              <span class="site-footer__sep" aria-hidden="true">·</span>
+              <span>Love U：<span data-site-runtime data-start={siteStartedAt}>{siteRuntimeInitial}</span></span>
             </div>
           </footer>
         </div>

@@ -2,6 +2,7 @@
 title: "为VRChat改一个符合自己身体比例的模型"
 description: "使用Blender和Unity，根据自己身体的真实比例修改模型Avatar与自身匹配，解决日常游戏中因Avatar不匹配而出现的不适感。以及如何布置环境，使tracker能更稳定的进行全身追踪。"
 date: "2024-12-31T18:06:42+08:00"
+updatedAt: "2025-03-25T16:39:51+08:00"
 tags: ["VRChat", "Blender", "Unity", "全身追踪", "VR", "改模"]
 slug: "avatar-fit"
 cover: "/covers/avatar-fit.webp"

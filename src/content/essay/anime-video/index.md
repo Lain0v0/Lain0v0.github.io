@@ -2,6 +2,7 @@
 title: "我的动漫媒体库搭建指北"
 description: "本文讲述了动漫媒体库从准备到整理搭建最后到观看的全过程"
 date: "2025-10-08T16:27:20+08:00"
+updatedAt: "2025-10-08T16:57:42+08:00"
 tags: ["动漫", "Emby", "Mpv", "Docker", "Nas"]
 slug: "anime-video"
 cover: "/covers/anime-video.webp"

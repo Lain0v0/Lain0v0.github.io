@@ -96,7 +96,7 @@ const currentTagState = currentTag
       <div class="archive-list">
         {group.list.map((entry) => {
           const slug = getEssaySlug(entry);
-          const href = withBase(`/archive/${slug}/`);
+          const href = withBase(`/posts/${slug}/`);
           const tag = currentTag?.label ?? entry.data.tags?.[0];
           return (
             <div class="archive-row" data-entry-item data-slug={slug}>

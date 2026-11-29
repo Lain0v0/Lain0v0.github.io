@@ -69,7 +69,7 @@ const fallbackListId = 'essay-tag-list';
   <div class="list">
     {items.map((entry) => (
       <EssayCard
-        href={withBase(`/archive/${getEssaySlug(entry)}/`)}
+        href={withBase(`/posts/${getEssaySlug(entry)}/`)}
         slug={getEssaySlug(entry)}
         title={entry.data.title}
         excerpt={getEssayDerivedText(entry).excerpt}
