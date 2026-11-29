@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroImage from '../../components/HeroImage.astro';
+import '../../styles/about.css';
+import TimelineContent from '../../content/timeline.md';
+
+const title = '时间线';
+const description = '琳琳小屋的站点配置与更新记录';
+---
+
+<BaseLayout title={title} description={description} bodyClass="about-page">
+  <div class="page-header page-header--about">
+    <div class="page-heading">
+      <h1 class="page-title">{title}</h1>
+    </div>
+  </div>
+
+  <div class="page-hero">
+    <HeroImage src="src/assets/timeline-hero.webp" alt="时间线配图" />
+  </div>
+
+  <div class="about-body prose">
+    <TimelineContent />
+  </div>
+</BaseLayout>

@@ -13,8 +13,8 @@
   },
   "favicon": {
     "svg": null,
-    "png": null,
-    "appleTouchIcon": null
+    "png": "/favicon-32x32.png",
+    "appleTouchIcon": "/apple-touch-icon.png"
   },
   "socialLinks": {
     "github": "https://github.com/Lain0v0",

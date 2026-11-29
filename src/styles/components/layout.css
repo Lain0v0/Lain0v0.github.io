@@ -184,6 +184,22 @@
   margin-top: auto;
 }
 
+.site-footer__nav {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.site-footer__nav a {
+  color: inherit;
+  border-bottom: 1px solid transparent;
+}
+
+.site-footer__nav a:hover {
+  border-bottom-color: currentColor;
+}
+
 .site-footer__runtime {
   margin-top: 4px;
 }
