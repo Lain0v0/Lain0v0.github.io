@@ -129,6 +129,17 @@
   background: var(--panel);
 }
 
+/* 视频嵌入：iframe 统一撑满正文宽度并保持 16:9。 */
+.prose iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 1rem 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--panel);
+}
+
 /* 块级 + 绝对定位箭头：标题里有粗体、代码等行内元素时不会被 flex 拆开。 */
 .prose details > summary {
   position: relative;

@@ -2,7 +2,7 @@
 import Sidebar from '../components/Sidebar.astro';
 import UiIcon from '../components/UiIcon.astro';
 import globalStylesHref from '../styles/global.css?url';
-import { hasSiteUrl } from '../../site.config.mjs';
+import { hasSiteUrl, siteStartedAt } from '../../site.config.mjs';
 import { createWithBase } from '../utils/format';
 import {
   ADMIN_DEFAULT_SIDEBAR_NAV_MODE_STORAGE_KEY,
@@ -10,6 +10,7 @@ import {
   ADMIN_SIDEBAR_NAV_MODE_STORAGE_KEY
 } from '../lib/admin-console/ui-prefs-keys';
 import { getThemeSettings, getSiteFaviconLinks, type SidebarNavId } from '../lib/theme-settings';
+import { formatSiteRuntime } from '../utils/site-runtime';
 import { getSelectedAstroApiFonts, getTypographyStyleOverride } from '../lib/fonts/registry';
 import { Font } from 'astro:assets';
 
@@ -71,6 +72,8 @@ const ogImage = image
   ? ((hasSiteUrl && Astro.site) ? new URL(image, Astro.site).toString() : image)
   : null;
 const currentYear = new Date().getFullYear();
+// 构建期先渲染好运行时长，客户端脚本再按分钟刷新（JS 未执行时也能看到大致时长）。
+const siteRuntimeInitial = formatSiteRuntime(Date.parse(siteStartedAt), Date.now());
 const yearRange = footerShowCurrentYear && currentYear > footerStartYear
   ? `${footerStartYear}-${currentYear}`
   : `${footerStartYear}`;
@@ -222,7 +225,12 @@ const adminUiPrefsScriptHref = isDevAdminPage
       <main id="content" class="content" tabindex="-1">
         <div class="content__inner">
           <slot />
-          <footer class="site-footer">© {yearRange} {footerCopyright}</footer>
+          <footer class="site-footer">
+            <div>© {yearRange} {footerCopyright}</div>
+            <div class="site-footer__runtime">
+              Love U：<span data-site-runtime data-start={siteStartedAt}>{siteRuntimeInitial}</span>
+            </div>
+          </footer>
         </div>
       </main>
     </div>
@@ -240,6 +248,7 @@ const adminUiPrefsScriptHref = isDevAdminPage
     </template>
     <script>
       import '../scripts/sidebar-theme.ts';
+      import '../scripts/site-runtime.ts';
       import '../scripts/sidebar-rail-nav.ts';
       import '../scripts/sidebar-floating-actions.ts';
       import '../scripts/sidebar-reading.ts';

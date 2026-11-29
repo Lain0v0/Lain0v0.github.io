@@ -39,6 +39,7 @@ export const sanitizeSchema = {
     'mark',
     'dialog',
     'button',
+    'iframe',
     'svg',
     'path',
     'rect'
@@ -102,6 +103,18 @@ export const sanitizeSchema = {
       'dataLang',
       'data-lang'
     ],
+    iframe: mergeAttrs(getSchemaAttrs('iframe'), [
+      'src',
+      'title',
+      'width',
+      'height',
+      'allow',
+      'allowfullscreen',
+      'frameborder',
+      'scrolling',
+      'referrerpolicy',
+      'loading'
+    ]),
     button: mergeAttrs(getSchemaAttrs('button'), [
       'type',
       'disabled',
