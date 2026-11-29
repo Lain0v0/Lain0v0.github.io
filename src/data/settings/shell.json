@@ -1,6 +1,6 @@
 {
-  "brandTitle": "Whono",
-  "quote": "A minimal Astro theme\nfor essays, notes, and docs.\nDesigned for reading,\nopen-source.",
+  "brandTitle": "琳琳小屋",
+  "quote": "在互联网海域漂浮的水母，\n虽然透明但偶尔会发出虹色荧光。",
   "nav": [
     {
       "id": "essay",
@@ -10,31 +10,31 @@
       "order": 1
     },
     {
-      "id": "bits",
-      "label": "絮语",
-      "ornament": "·",
-      "visible": true,
-      "order": 2
-    },
-    {
-      "id": "memo",
-      "label": "小记",
-      "ornament": "·",
-      "visible": true,
-      "order": 3
-    },
-    {
       "id": "archive",
       "label": "归档",
       "ornament": "·",
       "visible": true,
-      "order": 4
+      "order": 2
     },
     {
       "id": "about",
       "label": "关于",
       "ornament": "·",
       "visible": true,
+      "order": 3
+    },
+    {
+      "id": "bits",
+      "label": "絮语",
+      "ornament": "·",
+      "visible": false,
+      "order": 4
+    },
+    {
+      "id": "memo",
+      "label": "小记",
+      "ornament": "·",
+      "visible": false,
       "order": 5
     }
   ]

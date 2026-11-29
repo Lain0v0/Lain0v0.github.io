@@ -1,11 +1,11 @@
 {
-  "title": "Astro Themes by Whono",
-  "description": "一个极简双栏 Astro 主题的展示站",
+  "title": "琳琳小屋",
+  "description": "记录和分享折腾、游戏、绘画的过程",
   "defaultLocale": "zh-CN",
   "footer": {
-    "startYear": 2025,
+    "startYear": 2024,
     "showCurrentYear": true,
-    "copyright": "Whono · Theme Demo · by cxro"
+    "copyright": "橙琳Rinn"
   },
   "adminOverview": {
     "publicVisible": true,
@@ -17,14 +17,23 @@
     "appleTouchIcon": null
   },
   "socialLinks": {
-    "github": "https://github.com/cxro/astro-whono",
-    "x": "https://twitter.com/yourname",
-    "email": "Astro@Whono.me",
+    "github": "https://github.com/Lain0v0",
+    "x": null,
+    "email": "rinn@orinnge.com",
     "presetOrder": {
-      "github": 1,
-      "x": 2,
-      "email": 3
+      "github": 3,
+      "x": 4,
+      "email": 2
     },
-    "custom": []
+    "custom": [
+      {
+        "id": "bilibili",
+        "label": "哔哩哔哩",
+        "href": "https://space.bilibili.com/1999650",
+        "iconKey": "bilibili",
+        "visible": true,
+        "order": 1
+      }
+    ]
   }
 }
