@@ -142,7 +142,7 @@ BD 因为会修复 TV 新番中的一些错误，直接使用 TV 版的字幕，
 
 使用的是 Docker 的 Web 端硬链接工具，[官网地址](https://hlink.likun.me/）。
 
-如何使用 Docker 搭建可以参考我之前这篇文章 [《Docker-Compose 的日常使用》](/archive/docker-compose-use/)。
+如何使用 Docker 搭建可以参考我之前这篇文章 [《Docker-Compose 的日常使用》](/posts/docker-compose-use/)。
 
 创建如下配置文件，设置需要包括和排除的文件类型和文件夹：
 
@@ -428,7 +428,7 @@ export default {
 
 ### 安装
 
-同样是使用 Docker-compose，安装方法参考 [《Docker-Compose 的日常使用》](/archive/docker-compose-use/)。
+同样是使用 Docker-compose，安装方法参考 [《Docker-Compose 的日常使用》](/posts/docker-compose-use/)。
 
 我的 yaml 文件配置如下：
 

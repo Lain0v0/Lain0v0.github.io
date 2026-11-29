@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/about.css';
+
+const title = '舞单';
+const description = '琳琳小屋的舞蹈歌单收藏';
+---
+
+<BaseLayout title={title} description={description} bodyClass="about-page">
+  <div class="page-header page-header--about">
+    <div class="page-heading">
+      <h1 class="page-title">{title}</h1>
+    </div>
+  </div>
+
+  <div class="about-body prose">
+    <p>舞单正在重做中，这里先占个位置。</p>
+    <p>原站的舞单与 PyPyDance 歌单会在之后恢复。</p>
+  </div>
+</BaseLayout>

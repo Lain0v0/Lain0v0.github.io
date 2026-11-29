@@ -46,7 +46,7 @@ export const ADMIN_SITE_FAVICON_SLOT_LABELS: Record<SiteFaviconSlot, string> = {
   appleTouchIcon: '触摸图标（PNG）'
 };
 
-export const ADMIN_NAV_IDS = ['essay', 'bits', 'memo', 'archive', 'about', 'timeline'] as const satisfies readonly SidebarNavId[];
+export const ADMIN_NAV_IDS = ['essay', 'bits', 'memo', 'archive', 'dancelist', 'timeline', 'about'] as const satisfies readonly SidebarNavId[];
 export const ADMIN_PAGE_IDS = ['essay', 'archive', 'bits', 'memo', 'about'] as const satisfies readonly PageId[];
 export const ADMIN_SOCIAL_CUSTOM_LIMIT = 8;
 

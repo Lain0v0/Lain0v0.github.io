@@ -31,8 +31,8 @@
       "order": 4
     },
     {
-      "id": "about",
-      "label": "关于",
+      "id": "dancelist",
+      "label": "舞单",
       "ornament": "·",
       "visible": true,
       "order": 5
@@ -43,6 +43,13 @@
       "ornament": "·",
       "visible": true,
       "order": 6
+    },
+    {
+      "id": "about",
+      "label": "关于",
+      "ornament": "·",
+      "visible": true,
+      "order": 7
     }
   ]
 }

@@ -81,6 +81,42 @@ const yearRange = footerShowCurrentYear && currentYear > footerStartYear
 const base = import.meta.env.BASE_URL ?? '/';
 const withBase = createWithBase(base);
 const faviconLinks = getSiteFaviconLinks(settings.site.favicon);
+// 原站音乐播放器曲目（APlayer + 本地文件）
+const musicTracks = [
+  {
+    name: 'spiral',
+    artist: 'LONGMAN',
+    url: '/music/LONGMAN - spiral.mp3',
+    cover: '/music/LONGMAN - spiral.jpg',
+    lrc: '/music/LONGMAN - spiral.lrc'
+  },
+  {
+    name: 'LOVE 2000',
+    artist: '八奈見杏菜',
+    url: '/music/八奈見杏菜(CV- 遠野ひかる) - LOVE 2000.mp3',
+    cover: '/music/八奈見杏菜(CV- 遠野ひかる) - LOVE 2000.jpg',
+    lrc: '/music/八奈見杏菜(CV- 遠野ひかる) - LOVE 2000.lrc'
+  },
+  {
+    name: 'skirt',
+    artist: 'aiko',
+    url: '/music/aiko - skirt.mp3',
+    cover: '/music/aiko - skirt.jpg',
+    lrc: '/music/aiko - skirt.lrc'
+  },
+  {
+    name: 'Anytime Anywhere',
+    artist: 'milet',
+    url: '/music/milet - Anytime Anywhere.mp3',
+    cover: '/music/milet - Anytime Anywhere.jpg',
+    lrc: '/music/milet - Anytime Anywhere.lrc'
+  }
+].map((track) => ({
+  ...track,
+  url: withBase(track.url),
+  cover: withBase(track.cover),
+  lrc: withBase(track.lrc)
+}));
 const bodyClassNames = typeof bodyClass === 'string' ? bodyClass.split(/\s+/).filter(Boolean) : [];
 const isAdminPage = bodyClassNames.includes('admin-page');
 const isDev = import.meta.env.DEV;
@@ -173,6 +209,9 @@ const adminUiPrefsScriptHref = isDevAdminPage
     {faviconLinks.map((link) => (
       <link rel={link.rel} type={link.type} sizes={link.sizes} href={withBase(link.href)} />
     ))}
+    {!isAdminPage ? (
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css" />
+    ) : null}
     <title>{fullTitle}</title>
     {metaDescription && <meta name="description" content={metaDescription} />}
     {canonical && <link rel="canonical" href={canonical} />}
@@ -239,11 +278,11 @@ const adminUiPrefsScriptHref = isDevAdminPage
           <slot />
           <footer class="site-footer">
             <div class="site-footer__line">
-              <span>© {yearRange} {footerCopyright}</span>
-              <span class="site-footer__sep" aria-hidden="true">·</span>
-              <a class="site-footer__link" href={withBase('/sitemap-index.xml')}>网站地图</a>
-              <span class="site-footer__sep" aria-hidden="true">·</span>
-              <span>Love U：<span data-site-runtime data-start={siteStartedAt}>{siteRuntimeInitial}</span></span>
+              <a class="site-footer__link site-footer__link--left" href={withBase('/sitemap-index.xml')}>网站地图</a>
+              <span class="site-footer__copyright">© {yearRange} {footerCopyright}</span>
+              <span class="site-footer__runtime">
+                Love U：<span data-site-runtime data-start={siteStartedAt}>{siteRuntimeInitial}</span>
+              </span>
             </div>
           </footer>
         </div>
@@ -261,6 +300,34 @@ const adminUiPrefsScriptHref = isDevAdminPage
         <UiIcon name="chevron-up" class="icon" />
       </button>
     </template>
+    {!isAdminPage ? (
+      <>
+        <div id="site-music-player" class="site-music-player"></div>
+        <script is:inline src="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js"></script>
+        <script is:inline define:vars={{ musicTracks }}>
+          (() => {
+            const mount = document.getElementById('site-music-player');
+            if (!mount || typeof window.APlayer === 'undefined') return;
+            new window.APlayer({
+              container: mount,
+              fixed: true,
+              mini: true,
+              autoplay: false,
+              theme: '#f8f4fc',
+              loop: 'all',
+              order: 'random',
+              preload: 'auto',
+              volume: 0.15,
+              mutex: true,
+              listFolded: true,
+              listMaxHeight: '500px',
+              lrcType: 3,
+              audio: musicTracks
+            });
+          })();
+        </script>
+      </>
+    ) : null}
     <script>
       import '../scripts/sidebar-theme.ts';
       import '../scripts/site-runtime.ts';
