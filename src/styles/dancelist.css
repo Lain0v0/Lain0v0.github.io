@@ -1,7 +1,10 @@
 /* 舞单页：只展示收藏的舞蹈封面与编号，不做筛选。 */
 
-.dancelist-page .page-header {
-  align-items: flex-end;
+/* 只在桌面宽度下让标题与副标题底部对齐；≤900px 是竖排布局，交给 layout.css 左对齐。 */
+@media (min-width: 901px) {
+  .dancelist-page .page-header {
+    align-items: flex-end;
+  }
 }
 
 .dancelist-toolbar {
@@ -17,6 +20,11 @@
 
 .dancelist-toolbar__count {
   white-space: nowrap;
+}
+
+.dancelist-toolbar__updated {
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
 }
 
 .dancelist-mode {
@@ -66,9 +74,10 @@
 
 .dancelist-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 12px;
-  margin: 12px 0 0;
+  /* 卡片保持固定的舒适尺寸：窗口变宽只增加列数，不会把每张卡摊薄变小。 */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+  margin: 14px 0 0;
 }
 
 .dance-card {
@@ -129,14 +138,14 @@
   justify-content: space-between;
   gap: 8px;
   min-width: 0;
-  padding: 7px 10px 8px;
+  padding: 9px 12px 10px;
 }
 
 .dance-card__name {
   flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.4;
   white-space: nowrap;
@@ -147,28 +156,31 @@
   flex: 0 0 auto;
   color: var(--text);
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   line-height: 1.4;
 }
 
-@media (max-width: 640px) {
+/* 窄屏固定两列：避免 minmax 掉到单列时出现一张巨卡。 */
+@media (max-width: 760px) {
   .dancelist-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 12px;
   }
+}
 
+@media (max-width: 640px) {
   .dance-card__body {
-    padding: 6px 8px 7px;
+    padding: 7px 9px 8px;
   }
 
   .dance-card__name {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .dance-card__number {
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .dance-card__dancer {

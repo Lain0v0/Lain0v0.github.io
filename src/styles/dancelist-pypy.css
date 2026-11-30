@@ -1,7 +1,10 @@
 /* PyPy 舞库：搜索 / 收藏 / 备注。 */
 
-.pypy-page .page-header {
-  align-items: flex-end;
+/* 只在桌面宽度下让标题与副标题底部对齐；≤900px 是竖排布局，交给 layout.css 左对齐。 */
+@media (min-width: 901px) {
+  .pypy-page .page-header {
+    align-items: flex-end;
+  }
 }
 
 .pypy-app {

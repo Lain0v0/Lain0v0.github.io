@@ -1,12 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { createWithBase } from '../../utils/format';
+import { getDataUpdatedDate } from '../../lib/data-updated-date';
 import '../../styles/dancelist.css';
 import dances from '../../data/dancelist.json';
 
 const withBase = createWithBase(import.meta.env.BASE_URL ?? '/');
 const title = '舞单';
 const description = '琳琳小屋收藏的舞蹈，按编号随时翻。';
+const updatedDate = getDataUpdatedDate('src/data/dancelist.json');
 ---
 
 <BaseLayout title={title} description={description} bodyClass="dancelist-page" wide>
@@ -18,7 +20,12 @@ const description = '琳琳小屋收藏的舞蹈，按编号随时翻。';
   </div>
 
   <div class="dancelist-toolbar">
-    <span class="dancelist-toolbar__count">共 {dances.length} 支舞</span>
+    <span class="dancelist-toolbar__count">共 {dances.length} 支舞{updatedDate ? (
+        <span class="dancelist-toolbar__updated">
+          {' · 更新于 '}
+          <time datetime={updatedDate}>{updatedDate}</time>
+        </span>
+      ) : null}</span>
     <div class="dancelist-mode" role="group" aria-label="编号来源">
       <span class="dancelist-mode__label">编号</span>
       <button class="dancelist-mode__btn is-active" type="button" data-number-mode="pypy" aria-pressed="true">PYPY</button>
