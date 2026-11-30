@@ -93,7 +93,8 @@ describe('admin-console/content-source-index', () => {
       essay: 2,
       bits: 1,
       memo: 0,
-      about: 0
+      about: 0,
+      timeline: 0
     });
     expect(manifest.essay.every((filePath) => filePath.endsWith('.md'))).toBe(true);
     expect(manifest.essay.some((filePath) => filePath.endsWith('.mdx'))).toBe(false);

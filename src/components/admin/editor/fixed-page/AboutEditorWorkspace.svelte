@@ -50,9 +50,7 @@ import { FIXED_PAGE_EDITOR_COPY } from './fixed-page-editor-copy';
 import type { AboutEditorIslandProps } from './about-editor-island-props';
 
 const PAGE_ACTIONS_HOST_SELECTOR = '[data-admin-editor-page-actions-host]';
-const OUTLINE_PANEL_ID = 'admin-about-editor-outline-panel';
-const SYNTAX_PANEL_ID = 'admin-about-editor-syntax-panel';
-const ABOUT_EDITOR_SIDE_PANEL_PREFERENCE_STORAGE_KEY = `${ADMIN_EDITOR_SIDE_PANEL_PREFERENCE_STORAGE_KEY}:about`;
+const SIDE_PANEL_PREFERENCE_STORAGE_KEY_PREFIX = ADMIN_EDITOR_SIDE_PANEL_PREFERENCE_STORAGE_KEY;
 
 let {
   endpoint,
@@ -61,11 +59,17 @@ let {
   returnHref,
   entryId,
   revision,
-  initialBody
+  initialBody,
+  collection = 'about'
 }: AboutEditorIslandProps = $props();
 
-const editorAdapter = getContentEditorAdapter('about');
-const collection = 'about' as const;
+// about 与 timeline 共用这套固定页编辑器，只有关于页有专属指令（友链 / FAQ）。
+const isAboutCollection = collection === 'about';
+const OUTLINE_PANEL_ID = `admin-${collection}-editor-outline-panel`;
+const SYNTAX_PANEL_ID = `admin-${collection}-editor-syntax-panel`;
+const SIDE_PANEL_PREFERENCE_STORAGE_KEY = `${SIDE_PANEL_PREFERENCE_STORAGE_KEY_PREFIX}:${collection}`;
+
+const editorAdapter = getContentEditorAdapter(collection);
 const exportHref = $derived(buildContentExportHref(exportEndpoint, collection, entryId));
 
 const createInitialSnapshot = () => ({
@@ -95,7 +99,7 @@ const readDevAdminEditorDefaults = () =>
 const shell = createEditorShellController({
   layoutStorageKey: ADMIN_EDITOR_LAYOUT_STORAGE_KEY,
   displayPreferenceStorageKey: ADMIN_EDITOR_DISPLAY_PREFERENCE_STORAGE_KEY,
-  sidePanelPreferenceStorageKey: ABOUT_EDITOR_SIDE_PANEL_PREFERENCE_STORAGE_KEY,
+  sidePanelPreferenceStorageKey: SIDE_PANEL_PREFERENCE_STORAGE_KEY,
   readAdminDefaults: readDevAdminEditorDefaults,
   normalizeOutlineTab: createFallbackOutlineTabNormalizer('essays', 'headings')
 });
@@ -469,7 +473,7 @@ $effect(() => {
     toolbarPreset="full"
     imageToolEnabled={editorAdapter.capabilities.bodyImageInsert}
     galleryToolEnabled={editorAdapter.capabilities.bodyGalleryInsert}
-    aboutDirectiveToolsEnabled
+    aboutDirectiveToolsEnabled={isAboutCollection}
     outlineOpen={shell.outlineOpen}
     outlineVisible={shell.outlineVisible}
     outlineToggleLabel={shell.outlineToggleLabel}
@@ -545,7 +549,7 @@ $effect(() => {
     getWriteFieldLabel={editorAdapter.getWriteFieldLabel}
     mediaEditEnabled={editorAdapter.capabilities.bodyImageInsert}
     galleryEditEnabled={editorAdapter.capabilities.bodyGalleryInsert}
-    aboutDirectiveHighlightEnabled
+    aboutDirectiveHighlightEnabled={isAboutCollection}
     {previewHtml}
     {previewBusy}
     previewArticleClass="about-body"

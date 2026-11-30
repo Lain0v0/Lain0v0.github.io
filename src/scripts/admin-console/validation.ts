@@ -46,11 +46,15 @@ type ValidationContext = {
   inputPageBitsTitle: HTMLInputElement;
   inputPageMemoTitle: HTMLInputElement;
   inputPageAboutTitle: HTMLInputElement;
+  inputPageTimelineTitle: HTMLInputElement;
+  inputPageDancelistTitle: HTMLInputElement;
   inputPageEssaySubtitle: HTMLInputElement;
   inputPageArchiveSubtitle: HTMLInputElement;
   inputPageBitsSubtitle: HTMLInputElement;
   inputPageMemoSubtitle: HTMLInputElement;
   inputPageAboutSubtitle: HTMLInputElement;
+  inputPageTimelineSubtitle: HTMLInputElement;
+  inputPageDancelistSubtitle: HTMLInputElement;
   inputArticleMetaShowDate: HTMLInputElement;
   inputArticleMetaDateLabel: HTMLInputElement;
   inputArticleMetaShowTags: HTMLInputElement;
@@ -86,7 +90,7 @@ type ValidationContext = {
 
 const CUSTOM_ITEM_PATH_RE = /^site\.socialLinks\.custom\[(\d+)\](?:\.(id|label|href|iconKey|order|visible))?$/;
 const NAV_PATH_RE = /^shell\.nav(?:(?:\.([a-z]+))|\[(\d+)\])(?:\.(id|label|ornament|order|visible))?$/;
-const PAGE_TITLE_INPUT_KEYS = ['essay', 'archive', 'bits', 'memo', 'about'] as const;
+const PAGE_TITLE_INPUT_KEYS = ['essay', 'archive', 'bits', 'memo', 'about', 'timeline', 'dancelist'] as const;
 
 export const createValidation = ({
   form,
@@ -119,11 +123,15 @@ export const createValidation = ({
   inputPageBitsTitle,
   inputPageMemoTitle,
   inputPageAboutTitle,
+  inputPageTimelineTitle,
+  inputPageDancelistTitle,
   inputPageEssaySubtitle,
   inputPageArchiveSubtitle,
   inputPageBitsSubtitle,
   inputPageMemoSubtitle,
   inputPageAboutSubtitle,
+  inputPageTimelineSubtitle,
+  inputPageDancelistSubtitle,
   inputArticleMetaShowDate,
   inputArticleMetaDateLabel,
   inputArticleMetaShowTags,
@@ -178,14 +186,18 @@ export const createValidation = ({
     archive: () => inputPageArchiveTitle,
     bits: () => inputPageBitsTitle,
     memo: () => inputPageMemoTitle,
-    about: () => inputPageAboutTitle
+    about: () => inputPageAboutTitle,
+    timeline: () => inputPageTimelineTitle,
+    dancelist: () => inputPageDancelistTitle
   };
   const pageSubtitleTargets: Record<(typeof PAGE_TITLE_INPUT_KEYS)[number], () => HTMLElement | null> = {
     essay: () => inputPageEssaySubtitle,
     archive: () => inputPageArchiveSubtitle,
     bits: () => inputPageBitsSubtitle,
     memo: () => inputPageMemoSubtitle,
-    about: () => inputPageAboutSubtitle
+    about: () => inputPageAboutSubtitle,
+    timeline: () => inputPageTimelineSubtitle,
+    dancelist: () => inputPageDancelistSubtitle
   };
 
   /* 字体卡片组本身不可聚焦，聚焦目标退到组内选中（或首个）radio。 */

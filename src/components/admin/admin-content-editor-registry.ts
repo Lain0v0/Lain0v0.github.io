@@ -2,6 +2,7 @@ import type { AdminContentWriteCollectionKey } from '../../lib/admin-console/con
 import { getAdminContentCollectionCapability } from '../../lib/admin-console/content-collections';
 import { getAdminContentEntryEditHref } from '../../lib/admin-console/content-routes';
 import type { AdminAboutEditorPayload } from '../../lib/admin-console/content-about-contract';
+import type { AdminTimelineEditorPayload } from '../../lib/admin-console/content-timeline-contract';
 import {
   type AdminBitsEditorPayload,
   type AdminContentWorkspaceEditorPayload,
@@ -83,7 +84,9 @@ type BuildBitsIslandPropsInput = BuildBaseIslandPropsInput<AdminBitsEditorPayloa
 };
 
 type BuildMemoIslandPropsInput = BuildBaseIslandPropsInput<AdminMemoEditorPayload>;
-type BuildAboutIslandPropsInput = BuildBaseIslandPropsInput<AdminAboutEditorPayload>;
+type BuildFixedPageIslandPropsInput = BuildBaseIslandPropsInput<
+  AdminAboutEditorPayload | AdminTimelineEditorPayload
+>;
 
 type BuildIslandPropsInput<Payload extends AdminContentWorkspaceEditorPayload> =
   Payload extends AdminEssayEditorPayload
@@ -91,8 +94,10 @@ type BuildIslandPropsInput<Payload extends AdminContentWorkspaceEditorPayload> =
     : Payload extends AdminBitsEditorPayload
       ? BuildBitsIslandPropsInput
       : Payload extends AdminAboutEditorPayload
-        ? BuildAboutIslandPropsInput
-        : BuildMemoIslandPropsInput;
+        ? BuildFixedPageIslandPropsInput
+        : Payload extends AdminTimelineEditorPayload
+          ? BuildFixedPageIslandPropsInput
+          : BuildMemoIslandPropsInput;
 
 export type AdminContentEditorPageRegistration<
   Collection extends AdminContentWriteCollectionKey = AdminContentWriteCollectionKey,
@@ -285,7 +290,8 @@ const buildAboutEditorIslandProps = ({
   payload,
   endpoints,
   returnHref
-}: BuildAboutIslandPropsInput): AboutEditorIslandProps => ({
+}: BuildFixedPageIslandPropsInput): AboutEditorIslandProps => ({
+  collection: payload.collection,
   endpoint: endpoints.endpoint,
   exportEndpoint: endpoints.exportEndpoint,
   previewEndpoint: endpoints.previewEndpoint,
@@ -368,6 +374,18 @@ const CONTENT_EDITOR_PAGE_REGISTRY = {
     usesImagePicker: getAdminContentCollectionCapability('about').imagePicker,
     resolveReturnHref: ({ collectionHref }) => collectionHref,
     buildIslandProps: buildAboutEditorIslandProps
+  },
+  timeline: {
+    collection: 'timeline',
+    workspaceClassName: 'admin-content-edit-page--about',
+    articleClassName: 'admin-content-editor--about',
+    island: 'about',
+    styleSlots: ['about', 'adminContentEditor', 'adminContentEditorAbout'],
+    outlineKind: 'none',
+    infoTrigger: null,
+    usesImagePicker: getAdminContentCollectionCapability('timeline').imagePicker,
+    resolveReturnHref: ({ collectionHref }) => collectionHref,
+    buildIslandProps: buildAboutEditorIslandProps
   }
 } as const satisfies {
   [Collection in AdminContentWriteCollectionKey]: AdminContentEditorPageRegistration<
@@ -423,6 +441,14 @@ export const buildAdminContentEditorIslandProps = ({
 
   if (payload.collection === 'about') {
     return CONTENT_EDITOR_PAGE_REGISTRY.about.buildIslandProps({
+      payload,
+      endpoints,
+      returnHref
+    });
+  }
+
+  if (payload.collection === 'timeline') {
+    return CONTENT_EDITOR_PAGE_REGISTRY.timeline.buildIslandProps({
       payload,
       endpoints,
       returnHref

@@ -80,6 +80,10 @@ export type AdminThemeControls = RequiredElements<{
   inputPageMemoSubtitle: HTMLInputElement | null;
   inputPageAboutTitle: HTMLInputElement | null;
   inputPageAboutSubtitle: HTMLInputElement | null;
+  inputPageTimelineTitle: HTMLInputElement | null;
+  inputPageTimelineSubtitle: HTMLInputElement | null;
+  inputPageDancelistTitle: HTMLInputElement | null;
+  inputPageDancelistSubtitle: HTMLInputElement | null;
   inputArticleMetaShowDate: HTMLInputElement | null;
   inputArticleMetaDateLabel: HTMLInputElement | null;
   inputArticleMetaShowTags: HTMLInputElement | null;
@@ -174,6 +178,10 @@ export const queryAdminThemeControls = (): AdminThemeControls | null => {
     inputPageMemoSubtitle: byId<HTMLInputElement>('page-memo-subtitle'),
     inputPageAboutTitle: byId<HTMLInputElement>('page-about-title'),
     inputPageAboutSubtitle: byId<HTMLInputElement>('page-about-subtitle'),
+    inputPageTimelineTitle: byId<HTMLInputElement>('page-timeline-title'),
+    inputPageTimelineSubtitle: byId<HTMLInputElement>('page-timeline-subtitle'),
+    inputPageDancelistTitle: byId<HTMLInputElement>('page-dancelist-title'),
+    inputPageDancelistSubtitle: byId<HTMLInputElement>('page-dancelist-subtitle'),
     inputArticleMetaShowDate: byId<HTMLInputElement>('ui-article-meta-show-date'),
     inputArticleMetaDateLabel: byId<HTMLInputElement>('ui-article-meta-date-label'),
     inputArticleMetaShowTags: byId<HTMLInputElement>('ui-article-meta-show-tags'),

@@ -2,11 +2,14 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { createWithBase } from '../../utils/format';
 import { getDataUpdatedDate } from '../../lib/data-updated-date';
+import { getThemeSettings } from '../../lib/theme-settings';
 import '../../styles/dancelist.css';
 import dances from '../../data/dancelist.json';
 
 const withBase = createWithBase(import.meta.env.BASE_URL ?? '/');
-const title = '舞单';
+const { settings } = getThemeSettings();
+const title = settings.page.dancelist.title || '舞单';
+const subtitle = settings.page.dancelist.subtitle;
 const description = '琳琳小屋收藏的舞蹈，按编号随时翻。';
 const updatedDate = getDataUpdatedDate('src/data/dancelist.json');
 ---
@@ -15,7 +18,7 @@ const updatedDate = getDataUpdatedDate('src/data/dancelist.json');
   <div class="page-header page-header--about">
     <div class="page-heading">
       <h1 class="page-title">{title}</h1>
-      <span class="page-subtitle">喜欢的舞，按编号随时翻</span>
+      {subtitle ? <span class="page-subtitle">{subtitle}</span> : null}
     </div>
   </div>
 

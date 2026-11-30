@@ -50,7 +50,8 @@ const isAdminContentWorkspaceEditorPayload = (
   payload.collection === 'essay'
   || payload.collection === 'bits'
   || payload.collection === 'memo'
-  || payload.collection === 'about';
+  || payload.collection === 'about'
+  || payload.collection === 'timeline';
 
 const readAdminContentWorkspaceEditorPayload: ReadEditorPayload = async (collection, entryId) => {
   const payload = await readAdminContentEntryEditorPayload(collection, entryId);

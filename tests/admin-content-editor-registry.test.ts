@@ -308,6 +308,7 @@ describe('admin content editor page registry', () => {
       initialArticleInfoOpen: true
     });
     expect(aboutProps).toEqual({
+      collection: 'about',
       endpoint: endpoints.endpoint,
       exportEndpoint: endpoints.exportEndpoint,
       previewEndpoint: endpoints.previewEndpoint,

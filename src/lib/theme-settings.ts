@@ -194,6 +194,8 @@ export interface PageSettings {
   bits: BitsPageSettings;
   memo: MemoPageSettings;
   about: PageHeadingSettings;
+  timeline: PageHeadingSettings;
+  dancelist: PageHeadingSettings;
 }
 
 export interface ArticleMetaSettings {
@@ -555,6 +557,14 @@ const DEFAULT_PAGE: PageSettings = {
   about: {
     title: LEGACY_ABOUT_TITLE,
     subtitle: null
+  },
+  timeline: {
+    title: '足迹',
+    subtitle: '琳琳小屋的站点配置与更新记录'
+  },
+  dancelist: {
+    title: '舞单',
+    subtitle: '喜欢的舞，按编号随时翻'
   }
 };
 
@@ -1201,6 +1211,8 @@ export const getThemeSettings = (): ThemeSettingsResolved => {
   const pageBitsDefaultAuthorJson = isRecord(pageBitsJson?.defaultAuthor) ? pageBitsJson.defaultAuthor : undefined;
   const pageMemoJson = isRecord(pageJson?.memo) ? pageJson.memo : undefined;
   const pageAboutJson = isRecord(pageJson?.about) ? pageJson.about : undefined;
+  const pageTimelineJson = isRecord(pageJson?.timeline) ? pageJson.timeline : undefined;
+  const pageDancelistJson = isRecord(pageJson?.dancelist) ? pageJson.dancelist : undefined;
 
   const title = resolveValue(
     asNonEmptyString(siteJson?.title),
@@ -1410,6 +1422,26 @@ export const getThemeSettings = (): ThemeSettingsResolved => {
     undefined,
     DEFAULT_PAGE.about.subtitle
   );
+  const timelineTitle = resolveValue(
+    asNullableString(pageTimelineJson?.title),
+    undefined,
+    DEFAULT_PAGE.timeline.title
+  );
+  const timelineSubtitle = resolveValue<string | null>(
+    asNullableString(pageTimelineJson?.subtitle),
+    undefined,
+    DEFAULT_PAGE.timeline.subtitle
+  );
+  const dancelistTitle = resolveValue(
+    asNullableString(pageDancelistJson?.title),
+    undefined,
+    DEFAULT_PAGE.dancelist.title
+  );
+  const dancelistSubtitle = resolveValue<string | null>(
+    asNullableString(pageDancelistJson?.subtitle),
+    undefined,
+    DEFAULT_PAGE.dancelist.subtitle
+  );
 
   const uiCodeBlock = isRecord(uiJson?.codeBlock) ? uiJson.codeBlock : undefined;
   const uiReadingMode = isRecord(uiJson?.readingMode) ? uiJson.readingMode : undefined;
@@ -1611,6 +1643,14 @@ export const getThemeSettings = (): ThemeSettingsResolved => {
         about: {
           title: aboutTitle.value,
           subtitle: aboutSubtitle.value
+        },
+        timeline: {
+          title: timelineTitle.value,
+          subtitle: timelineSubtitle.value
+        },
+        dancelist: {
+          title: dancelistTitle.value,
+          subtitle: dancelistSubtitle.value
         }
       },
       ui: {
@@ -1798,7 +1838,9 @@ const buildEditableThemeSettingsSnapshot = (
         }
       },
       memo: { ...resolved.settings.page.memo },
-      about: { ...resolved.settings.page.about }
+      about: { ...resolved.settings.page.about },
+      timeline: { ...resolved.settings.page.timeline },
+      dancelist: { ...resolved.settings.page.dancelist }
     },
     ui: {
       codeBlock: { ...resolved.settings.ui.codeBlock },

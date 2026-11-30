@@ -129,6 +129,12 @@ const extractWriteInput = (body: unknown): WriteInput => {
     issues.push({ path: 'body', message });
   }
 
+  if (rawCollection === 'timeline' && !hasBody) {
+    const message = 'timeline 保存请求缺少 body 字段';
+    errors.push(message);
+    issues.push({ path: 'body', message });
+  }
+
   if (isFrontmatterWriteCollection(rawCollection) && !hasFrontmatter) {
     const message = '请求体缺少 frontmatter 字段';
     errors.push(message);

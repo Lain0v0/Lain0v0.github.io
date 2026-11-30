@@ -89,6 +89,10 @@ type FormCodecContext = {
   inputPageMemoSubtitle: HTMLInputElement;
   inputPageAboutTitle: HTMLInputElement;
   inputPageAboutSubtitle: HTMLInputElement;
+  inputPageTimelineTitle: HTMLInputElement;
+  inputPageTimelineSubtitle: HTMLInputElement;
+  inputPageDancelistTitle: HTMLInputElement;
+  inputPageDancelistSubtitle: HTMLInputElement;
   inputArticleMetaShowDate: HTMLInputElement;
   inputArticleMetaDateLabel: HTMLInputElement;
   inputArticleMetaShowTags: HTMLInputElement;
@@ -214,6 +218,10 @@ export const createFormCodec = ({
   inputPageMemoSubtitle,
   inputPageAboutTitle,
   inputPageAboutSubtitle,
+  inputPageTimelineTitle,
+  inputPageTimelineSubtitle,
+  inputPageDancelistTitle,
+  inputPageDancelistSubtitle,
   inputArticleMetaShowDate,
   inputArticleMetaDateLabel,
   inputArticleMetaShowTags,
@@ -548,6 +556,14 @@ export const createFormCodec = ({
         about: {
           title: normalizeOptionalSingleLine(inputPageAboutTitle.value),
           subtitle: normalizeOptionalSingleLine(inputPageAboutSubtitle.value)
+        },
+        timeline: {
+          title: normalizeOptionalSingleLine(inputPageTimelineTitle.value),
+          subtitle: normalizeOptionalSingleLine(inputPageTimelineSubtitle.value)
+        },
+        dancelist: {
+          title: normalizeOptionalSingleLine(inputPageDancelistTitle.value),
+          subtitle: normalizeOptionalSingleLine(inputPageDancelistSubtitle.value)
         }
       },
       ui: {
@@ -645,6 +661,10 @@ export const createFormCodec = ({
     inputPageMemoSubtitle.value = settings.page.memo?.subtitle || '';
     inputPageAboutTitle.value = settings.page.about?.title || '';
     inputPageAboutSubtitle.value = settings.page.about?.subtitle || '';
+    inputPageTimelineTitle.value = settings.page.timeline?.title || '';
+    inputPageTimelineSubtitle.value = settings.page.timeline?.subtitle || '';
+    inputPageDancelistTitle.value = settings.page.dancelist?.title || '';
+    inputPageDancelistSubtitle.value = settings.page.dancelist?.subtitle || '';
     inputPageBitsAuthorName.value = settings.page.bits?.defaultAuthor?.name || '';
     inputPageBitsAuthorAvatar.value = settings.page.bits?.defaultAuthor?.avatar || '';
     inputHomeShowHero.checked = (settings.home.heroPresetId || 'default') !== 'none';

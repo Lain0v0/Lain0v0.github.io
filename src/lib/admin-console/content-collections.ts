@@ -1,4 +1,4 @@
-export type AdminContentCollectionKey = 'essay' | 'bits' | 'memo' | 'about';
+export type AdminContentCollectionKey = 'essay' | 'bits' | 'memo' | 'about' | 'timeline';
 
 export type AdminContentFixedPageCapability = {
   entryId: 'index';
@@ -29,7 +29,7 @@ export type AdminContentCollectionCapability = {
   deleteUnsupportedReason: string | null;
 };
 
-export const ADMIN_CONTENT_COLLECTION_KEYS = ['essay', 'bits', 'memo', 'about'] as const satisfies readonly AdminContentCollectionKey[];
+export const ADMIN_CONTENT_COLLECTION_KEYS = ['essay', 'bits', 'memo', 'about', 'timeline'] as const satisfies readonly AdminContentCollectionKey[];
 
 export const ADMIN_CONTENT_COLLECTION_CAPABILITIES = {
   essay: {
@@ -125,6 +125,31 @@ export const ADMIN_CONTENT_COLLECTION_CAPABILITIES = {
     imagePicker: false,
     readonlyReason: null,
     deleteUnsupportedReason: 'about 是固定单页内容，不支持从 Content Console 删除'
+  },
+  timeline: {
+    collection: 'timeline',
+    label: '足迹',
+    consoleSectionHref: '/timeline/',
+    fixedPage: {
+      entryId: 'index',
+      sourcePath: 'src/content/timeline/index.md'
+    },
+    visible: true,
+    entryWritable: true,
+    writable: true,
+    exportable: true,
+    deletable: false,
+    draftStatus: false,
+    create: false,
+    multiEntry: false,
+    articleFilters: false,
+    pagination: false,
+    bodySearch: true,
+    bodyImageUpload: false,
+    imageUpload: false,
+    imagePicker: false,
+    readonlyReason: null,
+    deleteUnsupportedReason: 'timeline 是固定单页内容，不支持从 Content Console 删除'
   }
 } as const satisfies Record<AdminContentCollectionKey, AdminContentCollectionCapability>;
 

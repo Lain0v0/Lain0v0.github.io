@@ -109,7 +109,9 @@ const selectedEntryTitle = selectedEntryEditorPayload
     ? memoPublicTitle
     : selectedEntryEditorPayload.collection === 'about'
       ? '关于'
-      : selectedEntryEditorPayload.values.title
+      : selectedEntryEditorPayload.collection === 'timeline'
+        ? '足迹'
+        : selectedEntryEditorPayload.values.title
   : '';
 const selectedEntryDescription = selectedEntryEditorPayload && 'description' in selectedEntryEditorPayload.values
   ? selectedEntryEditorPayload.values.description

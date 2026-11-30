@@ -596,6 +596,14 @@ export const canonicalizeAdminThemeSettings = (
       about: {
         title: normalizeOptionalSingleLine(String(isRecord(page.about) ? page.about.title ?? '' : '')),
         subtitle: normalizeOptionalSingleLine(String(isRecord(page.about) ? page.about.subtitle ?? '' : ''))
+      },
+      timeline: {
+        title: normalizeOptionalSingleLine(String(isRecord(page.timeline) ? page.timeline.title ?? '' : '')),
+        subtitle: normalizeOptionalSingleLine(String(isRecord(page.timeline) ? page.timeline.subtitle ?? '' : ''))
+      },
+      dancelist: {
+        title: normalizeOptionalSingleLine(String(isRecord(page.dancelist) ? page.dancelist.title ?? '' : '')),
+        subtitle: normalizeOptionalSingleLine(String(isRecord(page.dancelist) ? page.dancelist.subtitle ?? '' : ''))
       }
     },
     ui: {
@@ -698,7 +706,9 @@ export const createAdminWritableThemeSettingsGroups = (
       }
     },
     memo: { ...settings.page.memo },
-    about: { ...settings.page.about }
+    about: { ...settings.page.about },
+    timeline: { ...settings.page.timeline },
+    dancelist: { ...settings.page.dancelist }
   },
   ui: {
     codeBlock: { ...settings.ui.codeBlock },

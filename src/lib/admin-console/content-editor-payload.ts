@@ -5,6 +5,11 @@ import {
   type AdminAboutEditorValues
 } from './content-about-contract';
 import {
+  buildAdminTimelineEditorPayload,
+  type AdminTimelineEditorPayload,
+  type AdminTimelineEditorValues
+} from './content-timeline-contract';
+import {
   getAdminContentCollectionCapability,
   type AdminContentEntryWriteCollectionKey
 } from './content-collections';
@@ -53,13 +58,15 @@ export type AdminContentEditorValues =
   | AdminEssayEditorValues
   | AdminBitsEditorValues
   | AdminMemoEditorValues
-  | AdminAboutEditorValues;
+  | AdminAboutEditorValues
+  | AdminTimelineEditorValues;
 
 export type AdminContentWorkspaceEditorValues =
   | AdminEssayEditorValues
   | AdminBitsEditorValues
   | AdminMemoEditorValues
-  | AdminAboutEditorValues;
+  | AdminAboutEditorValues
+  | AdminTimelineEditorValues;
 
 export type AdminEssayEditorPayload = {
   collection: 'essay';
@@ -104,13 +111,15 @@ export type AdminContentEditorPayload =
   | AdminEssayEditorPayload
   | AdminBitsEditorPayload
   | AdminMemoEditorPayload
-  | AdminAboutEditorPayload;
+  | AdminAboutEditorPayload
+  | AdminTimelineEditorPayload;
 
 export type AdminContentWorkspaceEditorPayload =
   | AdminEssayEditorPayload
   | AdminBitsEditorPayload
   | AdminMemoEditorPayload
-  | AdminAboutEditorPayload;
+  | AdminAboutEditorPayload
+  | AdminTimelineEditorPayload;
 
 const getStringArray = (value: unknown): string[] =>
   Array.isArray(value)
@@ -214,6 +223,10 @@ export const buildAdminContentEntryEditorPayloadFromState = (
 
   if (collection === 'about') {
     return buildAdminAboutEditorPayload(state);
+  }
+
+  if (collection === 'timeline') {
+    return buildAdminTimelineEditorPayload(state);
   }
 
   return {

@@ -25,17 +25,17 @@ import {
 
 describe('admin content collection capabilities', () => {
   it('keeps about fixed-page writable without entering delete/upload capabilities', () => {
-    expect(ADMIN_CONTENT_COLLECTION_KEYS).toEqual(['essay', 'bits', 'memo', 'about']);
-    expect(ADMIN_CONTENT_COLLECTIONS).toEqual(['essay', 'bits', 'memo', 'about']);
-    expect(ADMIN_CONTENT_SCOPE_OPTIONS.map((option) => option.value)).toEqual(['all', 'essay', 'bits', 'memo', 'about']);
+    expect(ADMIN_CONTENT_COLLECTION_KEYS).toEqual(['essay', 'bits', 'memo', 'about', 'timeline']);
+    expect(ADMIN_CONTENT_COLLECTIONS).toEqual(['essay', 'bits', 'memo', 'about', 'timeline']);
+    expect(ADMIN_CONTENT_SCOPE_OPTIONS.map((option) => option.value)).toEqual(['all', 'essay', 'bits', 'memo', 'about', 'timeline']);
 
-    expect(ADMIN_CONTENT_ENTRY_WRITE_COLLECTION_KEYS).toEqual(['essay', 'bits', 'memo', 'about']);
-    expect(ADMIN_CONTENT_WRITE_COLLECTION_KEYS).toEqual(['essay', 'bits', 'memo', 'about']);
+    expect(ADMIN_CONTENT_ENTRY_WRITE_COLLECTION_KEYS).toEqual(['essay', 'bits', 'memo', 'about', 'timeline']);
+    expect(ADMIN_CONTENT_WRITE_COLLECTION_KEYS).toEqual(['essay', 'bits', 'memo', 'about', 'timeline']);
     expect(ADMIN_CONTENT_CREATABLE_COLLECTION_KEYS).toEqual(['essay', 'bits']);
     expect(ADMIN_CONTENT_DELETABLE_COLLECTION_KEYS).toEqual(['essay', 'bits']);
     expect(ADMIN_CONTENT_IMAGE_UPLOAD_COLLECTION_KEYS).toEqual(['essay', 'bits', 'memo']);
     expect(ADMIN_CONTENT_BODY_IMAGE_UPLOAD_COLLECTION_KEYS).toEqual(['essay', 'memo']);
-    expect(ADMIN_CONTENT_EXPORTABLE_COLLECTION_KEYS).toEqual(['essay', 'bits', 'memo', 'about']);
+    expect(ADMIN_CONTENT_EXPORTABLE_COLLECTION_KEYS).toEqual(['essay', 'bits', 'memo', 'about', 'timeline']);
 
     expect(isAdminContentEntryWriteCollectionKey('about')).toBe(true);
     expect(isAdminContentWriteCollectionKey('about')).toBe(true);
@@ -50,6 +50,10 @@ describe('admin content collection capabilities', () => {
     expect(getAdminContentFixedPageCapability('about')).toEqual({
       entryId: 'index',
       sourcePath: 'src/content/about/index.md'
+    });
+    expect(getAdminContentFixedPageCapability('timeline')).toEqual({
+      entryId: 'index',
+      sourcePath: 'src/content/timeline/index.md'
     });
     expect(getAdminContentCollectionCapability('essay').create).toBe(true);
     expect(getAdminContentCollectionCapability('about')).toMatchObject({

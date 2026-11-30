@@ -6,11 +6,16 @@ import type {
 } from '../../../../lib/admin-console/content-editor-payload';
 import type { AdminContentWriteCollectionKey } from '../../../../lib/admin-console/content-collections';
 import type { AdminAboutEditorValues } from '../../../../lib/admin-console/content-about-contract';
+import type { AdminTimelineEditorValues } from '../../../../lib/admin-console/content-timeline-contract';
 import { getAdminContentCollectionCapability } from '../../../../lib/admin-console/content-collections';
 import {
   getAdminAboutWriteFieldLabel,
   isAdminAboutFrontmatterIssuePath
 } from '../../../../lib/admin-console/content-about-contract';
+import {
+  getAdminTimelineWriteFieldLabel,
+  isAdminTimelineFrontmatterIssuePath
+} from '../../../../lib/admin-console/content-timeline-contract';
 import { hasOwn } from '../../../../lib/admin-console/content-entry-utils';
 
 type ContentEditorCapabilities = {
@@ -70,6 +75,8 @@ const cloneMemoValues = (value: AdminMemoEditorValues): AdminMemoEditorValues =>
 });
 
 const cloneAboutValues = (): AdminAboutEditorValues => ({});
+
+const cloneTimelineValues = (): AdminTimelineEditorValues => ({});
 
 export const isEssayEditorValues = (value: AdminContentWorkspaceEditorValues | null): value is AdminEssayEditorValues =>
   Boolean(value && 'publishedAt' in value && 'updatedAt' in value && 'archive' in value && 'cover' in value && 'badge' in value);
@@ -253,18 +260,38 @@ const ABOUT_ADAPTER: ContentEditorAdapter<AdminAboutEditorValues> = {
   getDeleteTitle: () => '关于'
 };
 
+const TIMELINE_ADAPTER: ContentEditorAdapter<AdminTimelineEditorValues> = {
+  collection: 'timeline',
+  capabilities: buildContentEditorCapabilities('timeline', {
+    body: true,
+    preview: true,
+    bodyImageInsert: false,
+    bodyGalleryInsert: false,
+    imageArray: false,
+    essayOutline: false
+  }),
+  frontmatterIssuePaths: new Set<string>(),
+  isFrontmatterIssuePath: isAdminTimelineFrontmatterIssuePath,
+  cloneValues: cloneTimelineValues,
+  isEqualValues: isEqualContentEditorValues,
+  getWriteFieldLabel: getAdminTimelineWriteFieldLabel,
+  getDeleteTitle: () => '足迹'
+};
+
 type ContentEditorAdapterMap = {
   essay: ContentEditorAdapter<AdminEssayEditorValues>;
   bits: ContentEditorAdapter<AdminBitsEditorValues>;
   memo: ContentEditorAdapter<AdminMemoEditorValues>;
   about: ContentEditorAdapter<AdminAboutEditorValues>;
+  timeline: ContentEditorAdapter<AdminTimelineEditorValues>;
 };
 
 const CONTENT_EDITOR_ADAPTERS = {
   essay: ESSAY_ADAPTER,
   bits: BITS_ADAPTER,
   memo: MEMO_ADAPTER,
-  about: ABOUT_ADAPTER
+  about: ABOUT_ADAPTER,
+  timeline: TIMELINE_ADAPTER
 } as const satisfies ContentEditorAdapterMap;
 
 export const getContentEditorAdapter = <Collection extends AdminContentWriteCollectionKey>(

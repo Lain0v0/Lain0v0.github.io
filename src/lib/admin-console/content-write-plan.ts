@@ -11,6 +11,7 @@ import {
 } from './frontmatter';
 import { findMissingMarkdownBodyLocalImageReferences } from './essay-image-references';
 import { buildAdminAboutWritePlan } from './content-about-contract';
+import { buildAdminTimelineWritePlan } from './content-timeline-contract';
 import {
   buildEssayFrontmatterFromValues,
   parseAdminEssayEditorInput,
@@ -629,6 +630,13 @@ export const buildAdminContentWritePlanFromState = async (
     return {
       state,
       ...buildAdminAboutWritePlan(state, bodyInput)
+    };
+  }
+
+  if (collection === 'timeline') {
+    return {
+      state,
+      ...buildAdminTimelineWritePlan(state, bodyInput)
     };
   }
 

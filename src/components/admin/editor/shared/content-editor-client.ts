@@ -70,6 +70,10 @@ export type ContentEditorSaveInput = ContentEditorSaveBaseInput & (
       collection: 'about';
       body: string;
     }
+  | {
+      collection: 'timeline';
+      body: string;
+    }
 );
 
 export type ContentEditorSaveOutcome = ContentEditorRequestOutcome & {

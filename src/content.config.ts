@@ -170,4 +170,9 @@ const about = defineCollection({
   schema: z.looseObject({})
 });
 
-export const collections = { essay, bits, memo, about };
+const timeline = defineCollection({
+  loader: glob({ pattern: 'index.md', base: './src/content/timeline' }),
+  schema: z.looseObject({})
+});
+
+export const collections = { essay, bits, memo, about, timeline };

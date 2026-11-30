@@ -381,11 +381,40 @@ const createAboutSourceIndexItem: FrontmatterAdapter = (record) => {
   });
 };
 
+const createTimelineSourceIndexItem: FrontmatterAdapter = (record) => {
+  const bodyDerived = getBodyDerived(record);
+  const sourceError = record.sourceError;
+  const { label } = getFileSourceDateMeta(record.sourceModifiedAt);
+  const hasSourceError = record.sourceError !== null;
+
+  return createBaseItem(record, {
+    title: '足迹',
+    slug: 'timeline',
+    publicHref: '/timeline/',
+    isDraft: false,
+    archive: null,
+    date: null,
+    dateLabel: hasSourceError ? SOURCE_ERROR_DATE_LABEL : label,
+    year: null,
+    tags: [],
+    searchHaystack: buildSearchHaystack([
+      '足迹',
+      record.entryId,
+      record.publicEntryId,
+      'timeline',
+      bodyDerived?.text,
+      sourceError
+    ]),
+    sourceError
+  });
+};
+
 const FRONTMATTER_ADAPTERS: Record<AdminContentCollectionKey, FrontmatterAdapter> = {
   essay: createEssaySourceIndexItem,
   bits: createBitsSourceIndexItem,
   memo: createMemoSourceIndexItem,
-  about: createAboutSourceIndexItem
+  about: createAboutSourceIndexItem,
+  timeline: createTimelineSourceIndexItem
 };
 
 // Manifest 排序不决定最终列表顺序，仅保证不同系统上的请求快照顺序稳定。
@@ -403,7 +432,7 @@ const readSourceRecord = async (
   let sourceModifiedAt: Date | null = null;
 
   try {
-    if (collection === 'about') {
+    if (collection === 'about' || collection === 'timeline') {
       const sourceStats = await stat(sourcePath);
       sourceModifiedAt = sourceStats.mtime;
     }

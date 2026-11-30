@@ -33,14 +33,16 @@ const COLLECTION_LABELS: Record<AdminContentCollectionKey, string> = {
   essay: '随笔',
   bits: '絮语',
   memo: '小记',
-  about: '关于'
+  about: '关于',
+  timeline: '足迹'
 };
 
 const defaultManifest: AdminContentSourceManifest = {
   essay: ['src/content/essay/essay-a.md', 'src/content/essay/essay-b.md'],
   bits: ['src/content/bits/bits-a.md'],
   memo: ['src/content/memo/index.md'],
-  about: ['src/content/about/index.md']
+  about: ['src/content/about/index.md'],
+  timeline: ['src/content/timeline/index.md']
 };
 
 let sourceItemsByCollection: Record<AdminContentCollectionKey, AdminContentIndexItem[]>;
@@ -124,6 +126,24 @@ const createDefaultItems = (): Record<AdminContentCollectionKey, AdminContentInd
       tags: [],
       searchHaystack: '关于 about index friends contact'
     })
+  ],
+  timeline: [
+    createItem({
+      collection: 'timeline',
+      collectionLabel: '足迹',
+      id: 'index',
+      publicEntryId: 'index',
+      title: '足迹',
+      slug: 'timeline',
+      relativePath: 'src/content/timeline/index.md',
+      publicHref: '/timeline/',
+      archive: null,
+      date: null,
+      dateLabel: '固定单页',
+      year: null,
+      tags: [],
+      searchHaystack: '足迹 timeline index changelog'
+    })
   ]
 });
 
@@ -171,6 +191,10 @@ const setSourceItems = (
       ...item,
       searchHaystack: `${item.searchHaystack} about body text`
     })),
+    timeline: sourceItemsByCollection.timeline.map((item) => ({
+      ...item,
+      searchHaystack: `${item.searchHaystack} timeline body text`
+    })),
     ...bodyItems
   };
 };
@@ -181,6 +205,7 @@ const setSourceCounts = (counts: Partial<AdminContentSourceCountMap> = {}) => {
     bits: 1,
     memo: 1,
     about: 1,
+    timeline: 1,
     ...counts
   };
 };
@@ -323,7 +348,7 @@ describe('admin-console/content', () => {
     expect(mockedSourceIndex.loadAdminContentSourceIndex).toHaveBeenCalledTimes(1);
     expect(mockedSourceIndex.loadAdminContentSourceIndex).toHaveBeenCalledWith(defaultManifest, 'essay');
     expect(mockedSourceIndex.loadAdminContentSourceIndexWithBody).not.toHaveBeenCalled();
-    expect(pageData.totalCount).toBe(5);
+    expect(pageData.totalCount).toBe(6);
     expect(pageData.mode).toBe('collection');
     expect(pageData.pagination).toEqual({
       page: 1,
@@ -334,11 +359,12 @@ describe('admin-console/content', () => {
       hasNext: false
     });
     expect(pageData.collectionOptions).toEqual([
-      { value: 'all', label: '全部内容', count: 5 },
+      { value: 'all', label: '全部内容', count: 6 },
       { value: 'essay', label: '随笔', count: 2 },
       { value: 'bits', label: '絮语', count: 1 },
       { value: 'memo', label: '小记', count: 1 },
-      { value: 'about', label: '关于', count: 1 }
+      { value: 'about', label: '关于', count: 1 },
+      { value: 'timeline', label: '足迹', count: 1 }
     ]);
     expect('tagOptions' in pageData).toBe(false);
     expect(pageData.sections).toHaveLength(1);
@@ -385,7 +411,7 @@ describe('admin-console/content', () => {
     expect(pageData.filterState.page).toBe(1);
     expect(pageData.pagination).toBeNull();
     expect(mockedSourceIndex.loadAdminContentSourceIndexWithBody).not.toHaveBeenCalled();
-    expect(mockedSourceIndex.loadAdminContentSourceIndex).toHaveBeenCalledTimes(4);
+    expect(mockedSourceIndex.loadAdminContentSourceIndex).toHaveBeenCalledTimes(5);
     expect(pageData.filteredCount).toBe(1);
     expect(pageData.sections.find((section) => section.collection === 'essay')?.items[0]?.id)
       .toBe('admin-console-guide');

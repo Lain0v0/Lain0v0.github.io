@@ -22,5 +22,13 @@
   "about": {
     "title": "关于",
     "subtitle": null
+  },
+  "timeline": {
+    "title": "足迹",
+    "subtitle": "琳琳小屋的站点配置与更新记录"
+  },
+  "dancelist": {
+    "title": "舞单",
+    "subtitle": "喜欢的舞，按编号随时翻"
   }
 }

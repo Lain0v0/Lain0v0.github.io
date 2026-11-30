@@ -493,6 +493,10 @@ export const getAdminContentPublicFallbackLabel = (item: AdminContentIndexItem):
     return 'about 当前使用固定公开路由 /about/';
   }
 
+  if (item.collection === 'timeline') {
+    return 'timeline 当前使用固定公开路由 /timeline/';
+  }
+
   if (item.collection === 'bits') {
     const anchorId = getBitAnchorId(item.slug ?? item.id);
     return `公开定位依赖 /bits/ 分页与锚点（${anchorId}）`;
