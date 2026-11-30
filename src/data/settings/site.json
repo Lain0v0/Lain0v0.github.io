@@ -1,6 +1,6 @@
 {
   "title": "琳琳小屋",
-  "description": "记录和分享折腾、游戏、绘画的过程",
+  "description": "记录和分享折腾、游戏、绘画的过程，主要有Docker服务、媒体库搭建、VRChat改模、方便自己的一些小工具等等。",
   "defaultLocale": "zh-CN",
   "footer": {
     "startYear": 2024,
@@ -18,7 +18,7 @@
   },
   "socialLinks": {
     "github": "https://github.com/Lain0v0",
-    "x": null,
+    "x": "https://x.com/lain0v0",
     "email": "rinn@orinnge.com",
     "presetOrder": {
       "github": 3,
@@ -28,7 +28,7 @@
     "custom": [
       {
         "id": "bilibili",
-        "label": "哔哩哔哩",
+        "label": "Bilibili",
         "href": "https://space.bilibili.com/1999650",
         "iconKey": "bilibili",
         "visible": true,

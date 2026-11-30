@@ -1,55 +1,55 @@
 {
   "brandTitle": "琳琳小屋",
-  "quote": "在互联网海域漂浮的水母，\n虽然透明但偶尔会发出虹色荧光。",
+  "quote": "沉迷跳舞中\nINTP-T\n写得长一点排版好看",
   "nav": [
     {
       "id": "essay",
-      "label": "随笔",
+      "label": "笔记",
       "ornament": "·",
-      "visible": true,
-      "order": 1
+      "order": 1,
+      "visible": true
     },
     {
       "id": "bits",
-      "label": "絮语",
+      "label": "吐槽",
       "ornament": "·",
-      "visible": true,
-      "order": 2
+      "order": 2,
+      "visible": true
     },
     {
       "id": "memo",
       "label": "小记",
       "ornament": "·",
-      "visible": true,
-      "order": 3
+      "order": 3,
+      "visible": true
     },
     {
       "id": "archive",
       "label": "归档",
       "ornament": "·",
-      "visible": true,
-      "order": 4
+      "order": 4,
+      "visible": true
     },
     {
       "id": "dancelist",
       "label": "舞单",
       "ornament": "·",
-      "visible": true,
-      "order": 5
+      "order": 5,
+      "visible": true
     },
     {
       "id": "timeline",
       "label": "足迹",
       "ornament": "·",
-      "visible": true,
-      "order": 6
+      "order": 6,
+      "visible": true
     },
     {
       "id": "about",
       "label": "关于",
       "ornament": "·",
-      "visible": true,
-      "order": 7
+      "order": 7,
+      "visible": true
     }
   ]
 }

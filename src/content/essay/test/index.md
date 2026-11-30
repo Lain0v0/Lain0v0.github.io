@@ -1,12 +1,16 @@
 ---
-title: "这是一个测试文章"
-description: "主要是为了测试stack主题的文章以及各种部件的使用效果"
-date: "2024-11-08T15:30:32+08:00"
-updatedAt: "2025-03-25T16:40:16+08:00"
-tags: ["测试"]
-slug: "test"
-cover: "/covers/test.webp"
+{
+  title: 这是一个测试文章,
+  date: 2024-11-08,
+  publishedAt: 2024-11-08T15:30:32+08:00,
+  updatedAt: 2024-11-08,
+  tags: [ Test ],
+  slug: test,
+  cover: public/covers/test.webp,
+  description: 主要是为了测试stack主题的文章以及各种部件的使用效果
+}
 ---
+
 普通文字有什么效果呢
 
 ## 大标题

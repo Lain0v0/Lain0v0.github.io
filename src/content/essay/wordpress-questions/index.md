@@ -1,10 +1,12 @@
 ---
 title: "WordPress建站初期常见问题"
 description: "主要讲述了WordPress初期容易遇上的错误以及解决方法"
-date: "2024-11-15T14:47:51+08:00"
-updatedAt: "2025-03-25T16:40:23+08:00"
-tags: ["建站"]
+date: "2024-11-15"
+updatedAt: "2024-11-15"
+tags:
+  - Blog
 slug: "wordpress-questions"
+publishedAt: 2024-11-15T14:47:51+08:00
 ---
 ## 自带插件不能删除
 

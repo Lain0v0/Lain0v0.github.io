@@ -1,11 +1,14 @@
 ---
 title: "个人博客搭建（Wordpress、Halo）"
 description: "本文介绍了如何通过云服务器主机，使用Docker-compose搭建Wordpress、Halo个人博客网站"
-date: "2024-11-11T19:08:07+08:00"
+date: "2024-11-11"
 updatedAt: "2025-03-25T16:39:35+08:00"
-tags: ["建站", "Docker", "Nginx"]
+tags:
+  - Docker
+  - Blog
 slug: "dynamic-blog-setup"
 cover: "/covers/dynamic-blog-setup.webp"
+publishedAt: 2024-11-11T19:08:07+08:00
 ---
 日常折腾时，受[初之音](https://www.himiku.com/)大佬的博客的启发，想着自己也可以搭建一个用来整合知识，这样就不用每过一段时间想更新或重新建立一遍曾经搭建好的东西的时候，再从头开始查找资料，甚至书签里保存的网页资料再也打不开。  
 

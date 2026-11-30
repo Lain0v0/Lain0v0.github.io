@@ -1,11 +1,14 @@
 ---
 title: "我的动漫媒体库搭建指北"
 description: "本文讲述了动漫媒体库从准备到整理搭建最后到观看的全过程"
-date: "2025-10-08T16:27:20+08:00"
+date: "2025-10-08"
 updatedAt: "2025-10-08T16:57:42+08:00"
-tags: ["动漫", "Emby", "Mpv", "Docker", "Nas"]
+tags:
+  - Anime
+  - Docker
 slug: "anime-video"
 cover: "/covers/anime-video.webp"
+publishedAt: 2025-10-08T16:27:20+08:00
 ---
 自从 2021 年买了 NAS，就一直想着可以收藏超级多的动漫，搭建成自己的动漫库，即便不能每一部都看完，但也能满足自己的收集癖好，算是实现童年的一个小小梦想。
 

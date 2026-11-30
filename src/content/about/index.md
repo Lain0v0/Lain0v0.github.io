@@ -1,65 +1,12 @@
 欢迎来到琳琳小屋！
 
-这里主要分享一些自己的折腾记录，不记下来忘记的超级快！现在想想，甚至 hugo 搭建博客的流程我都已经忘记的差不多了！
+这里主要分享一些自己的折腾记录，各种笔记，不记下来忘记的超级快！
 
-偶尔会分享一些自己做东西的教程、绘画、以及日常生活之类的，很杂，想到什么就写什么。
+现在想想，甚至之前 hugo 搭建博客的流程我都已经忘记的差不多了！
 
-有空的时候才会更新。
+会分享一些自己做东西的教程、绘画、以及日常生活之类的，很杂，想到什么就写什么。
 
-## 薛定谔の身份
-
-- **中文**：橙琳
-  ~~自从某个游戏开始用被叫习惯了一直沿用至今，以至于叫这个名字比叫本名反应还快~~
-- **国际**：Rinn
-  ~~由于 VRChat 各个国家的人都有，使用英文名比较方便，原先的都被占用了，用习惯后固定下来~~
-- **历史**：Lain0v0
-  ~~玲音同款名字，取在英文名之前，以前发作品的以及自己画的 Logo 都是用的这个 id，不好再更改了~~
-
-> "在互联网海域漂浮的水母，虽然透明但偶尔会发出虹色荧光"
-
-## 爱好
-
-### 折腾
-
-沉迷于 NAS 里搭建各种「感觉或许会有什么用的各种自动化」的服务：
-
-- 搭了漫画库[LANraragi](https://github.com/Difegue/LANraragi)，但基本没什么时间看
-- 搭了动漫影视库[Emby](https://emby.media/)，也只有吃饭的时间看一集（然而现在都是点一集沙雕动画看）
-- 用[FreshRSS](https://github.com/FreshRSS/FreshRSS)配合[RSSHub](https://github.com/DIYgod/RSSHub)替代了 B 站的推送机制，终于追更不会错过想看的内容了（之前用的[Tiny Tiny RSS](https://tt-rss.org/)，但是不能用内网订阅链接，所以放弃了）
-- 最实用的还是[Vaultwarden 密码管理器](https://registry.hub.docker.com/r/vaultwarden/server)（超级方便好用离不开了）
-
-### 绘画
-
-- **擅长**：  
-  日常风景  
-  室内场所
-
-- **苦手**：  
-  人物画不了一点，在努力练习中
-
-### 跳舞
-
-- 常驻地点：VRChat 公开舞蹈房后排靠前位置（为了画面大看的清）
-- 最喜欢跳 J-pop，大部分是[みこ](https://www.youtube.com/@miko02xx)和[ぺんた](https://www.youtube.com/@AsibutoPenta)的编舞
-- 喜欢跳健身舞，[Golfy](https://www.youtube.com/@GolfyDanceFitness)、[Marshall](https://www.youtube.com/@TheFitnessMarshall)、[FitDance](https://www.youtube.com/@FitDanceLife)、[TML](https://www.youtube.com/@markkramerpastrana1555)、[SOUTHVIBES](https://www.youtube.com/@repmacad)、[MYLEE](https://www.youtube.com/@MYLEEDance)、[Song](https://www.youtube.com/@song-vrchat)等等等等来者不拒
-- 舞蹈的喜好主要看编舞动作是否逻辑顺畅，不喜欢突然多次的大范围无规则无法预见的变换动作
-
-### 跑步
-
-马拉松预备役，正在挑战「从追番宅到运动系」的究极进化：
-
-- 马拉松进度条：████░░░░░░ 15.8km/42.195km（附带喜马拉雅里上万集的有声小说）
-- 终极目标：边跑全马边在脑内播放《强风吹拂》BGM
-
-### 游戏
-
-| 游戏类型 | 当前进度 | 特殊技能 | 备注 |
-| --- | --- | --- | --- |
-| 格斗游戏 | 街霸 6 之从不训练 | 急急急好急 | 基本只玩这一个格斗游戏 |
-| 种田游戏 | 星露谷养老计划 | 玩了很久还像个萌新 | 只要是种田都爱！ |
-| 生存建造 | 幸福工厂传送带艺术家 | 蜘蛛网编织大师 | 无法抗拒自动化游戏的诱惑 |
-| 射击游戏 | 专业战地记者竞选 | 人体描边主义画派 | 因为太菜偶尔玩玩 cs2 之类 |
-| 主机游戏 | 啥都玩一玩 | 啥都玩不好 | 通关就是胜利！ |
+有空就更新，但拖延，写了很多东西也没形成系统的文章，后续会慢慢补上。
 
 ## 朋友们
 
@@ -73,11 +20,33 @@
 聆听心中最初的声音
 :::
 
-## 次元链接协议
+## 名字
 
-**跨宇宙通讯**：[rinn@orinnge.com](mailto:rinn@orinnge.com)
-**主宇宙入口**：[琳琳小屋](https://orinnge.com/)
+- **中文**：橙琳 <span style="font-size:.75em;color:var(--text-faint)">=> 以前玩时之歌开始，认识了很多朋友，被叫习惯了一直沿用至今</span>
+  
+- **国际**：Rinn <span style="font-size:.75em;color:var(--text-faint)">=> 在 VRChat 跳舞，使用英文名比较方便，用习惯后固定下来</span>
 
-其他社交根据熟悉程度开放。
+- **历史**：Lain0v0 <span style="font-size:.75em;color:var(--text-faint)">=> 玲音同款名字，取在英文名之前，发作品都是用的这个，不好再更改了</span>
+  
+## 爱好
 
-_页面最后更新：当灵感追上拖延症的时刻_
+- **折腾**：沉迷于 NAS 里搭建各种「感觉或许会有什么用的各种自动化」的服务：
+  - 漫画：[LANraragi](https://github.com/Difegue/LANraragi)，[komga](https://github.com/gotson/komga)，一个放本子一个放正经漫画。
+  - 动漫：[emby](https://emby.media/)，[jellyfin](https://github.com/jellyfin/jellyfin)，吃饭的时间看一集（然而现在都是点一集沙雕动画看）。
+  - 用[RSSHub](https://github.com/DIYgod/RSSHub)替代了 B 站的推送，防止错过想看的内容了（之前用的[Tiny Tiny RSS](https://tt-rss.org/)，但是不能用内网订阅链接，放弃，后续用了一段时间[FreshRSS](https://github.com/FreshRSS/FreshRSS)），如今已经转到[MrRSS](https://github.com/DevXDojo/MrRSS)，相当好用。
+  - 以前用[Vaultwarden](https://registry.hub.docker.com/r/vaultwarden/server)，但随着插件更新越来越卡，现在转[KeePassXC](https://keepassxc.org/)。
+
+- **绘画**：主画风景室内，以及3D建模，但一旦把爱好当工作，热情就消退了。
+
+- **跳舞**：如今的最爱，只在 VRChat 舞蹈房，技术没啥进步，但很多年了。舞蹈的喜好主要看编舞动作是否逻辑顺畅，不喜欢突然多次的大范围无规则无法预见的变换动作。
+  - 喜欢 J-pop，大部分是[みこ](https://www.youtube.com/@miko02xx)和[ぺんた](https://www.youtube.com/@AsibutoPenta)的编舞，但是一下点太多就会开始厌烦。
+  - 喜欢健身舞，[Golfy](https://www.youtube.com/@GolfyDanceFitness)、[Marshall](https://www.youtube.com/@TheFitnessMarshall)、[FitDance](https://www.youtube.com/@FitDanceLife)、[TML](https://www.youtube.com/@markkramerpastrana1555)、[SOUTHVIBES](https://www.youtube.com/@repmacad)、[MYLEE](https://www.youtube.com/@MYLEEDance)、[Song](https://www.youtube.com/@song-vrchat)等等来者不拒
+
+- **跑步**：已跑过半马，拿了奖牌圆梦了，如今只跑跑5km短途。
+
+- **游戏**：格斗、种田、建造、自动化，各种主机游戏，梦幻、冒险岛等怀旧游戏。
+
+## 联系方式
+
+**应该没人找，就先邮箱吧**：[rinn@orinnge.com](mailto:rinn@orinnge.com)
+**主页**：[琳琳小屋](https://orinnge.com/)
