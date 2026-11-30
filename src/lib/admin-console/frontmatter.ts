@@ -14,17 +14,24 @@ export type FrontmatterPatch = {
   action: 'set' | 'delete';
 };
 
-const detectLineEnding = (sourceText: string): '\n' | '\r\n' =>
-  sourceText.includes('\r\n') ? '\r\n' : '\n';
+/** 起始行的换行符：frontmatter 改写时沿用它，正文的混用换行不被牵连。 */
+const OPENING_MARKER = /^---(?:\r\n|\n)/;
+
+const detectLineEnding = (sourceText: string): '\n' | '\r\n' => {
+  const openingMatch = OPENING_MARKER.exec(sourceText);
+  if (openingMatch) return openingMatch[0].endsWith('\r\n') ? '\r\n' : '\n';
+  return sourceText.includes('\r\n') ? '\r\n' : '\n';
+};
 
 const trimLineEnding = (value: string): string =>
   value.endsWith('\r') ? value.slice(0, -1) : value;
 
 export const splitMarkdownFrontmatter = (sourceText: string): MarkdownFrontmatterSection => {
   const lineEnding = detectLineEnding(sourceText);
-  const openingMarker = `---${lineEnding}`;
+  // 起始标记两种换行都认：正文混用换行（Git for Windows 留下的 CRLF）不该让整块 frontmatter 失效。
+  const openingMatch = OPENING_MARKER.exec(sourceText);
 
-  if (!sourceText.startsWith(openingMarker) && sourceText !== '---') {
+  if (!openingMatch && sourceText !== '---') {
     return {
       hasFrontmatter: false,
       frontmatterBlock: '',
@@ -34,8 +41,8 @@ export const splitMarkdownFrontmatter = (sourceText: string): MarkdownFrontmatte
     };
   }
 
-  let index = sourceText === '---' ? 3 : openingMarker.length;
-  const frontmatterStart = sourceText === '---' ? 4 : openingMarker.length;
+  let index = openingMatch ? openingMatch[0].length : 3;
+  const frontmatterStart = openingMatch ? openingMatch[0].length : 4;
 
   while (index <= sourceText.length) {
     const lineEnd = sourceText.indexOf('\n', index);

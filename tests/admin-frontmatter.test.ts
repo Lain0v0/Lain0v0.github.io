@@ -103,6 +103,40 @@ describe('admin-console/frontmatter', () => {
     expect(splitMarkdownFrontmatter(next).bodyText).toBe(source);
   });
 
+  it('parses frontmatter when the body mixes CRLF line endings', () => {
+    const body = ['## 正文', '', '第一段。', ''].join('\r\n');
+    const source = ['---', 'title: 混用换行', 'tags:', '  - 建站', '---', ''].join('\n') + body;
+    const section = splitMarkdownFrontmatter(source);
+
+    expect(section.hasFrontmatter).toBe(true);
+    expect(section.lineEnding).toBe('\n');
+    expect(getFrontmatter(source).title).toBe('混用换行');
+    expect(getFrontmatter(source).tags).toEqual(['建站']);
+    expect(section.bodyText).toBe(body);
+  });
+
+  it('keeps mixed-line-ending bodies byte-identical when only frontmatter changes', () => {
+    const body = ['## 正文', '', '第一段。', ''].join('\r\n');
+    const source = ['---', 'title: 旧标题', '---', ''].join('\n') + body;
+
+    const next = patchMarkdownFrontmatter(source, [
+      { path: ['title'], value: '新标题', action: 'set' }
+    ]);
+
+    expect(splitMarkdownFrontmatter(next).bodyText).toBe(body);
+    expect(getFrontmatter(next).title).toBe('新标题');
+  });
+
+  it('parses CRLF frontmatter with an LF body', () => {
+    const source = ['---', 'title: CRLF 头', '---'].join('\r\n') + '\r\n' + '正文\n';
+    const section = splitMarkdownFrontmatter(source);
+
+    expect(section.hasFrontmatter).toBe(true);
+    expect(section.lineEnding).toBe('\r\n');
+    expect(getFrontmatter(source).title).toBe('CRLF 头');
+    expect(section.bodyText).toBe('正文\n');
+  });
+
   it('keeps timezone date values intact when they are updated', () => {
     const source = ['---', 'date: 2025-02-03T01:01:45+08:00', '---', '', 'body', ''].join('\n');
 
