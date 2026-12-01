@@ -141,7 +141,7 @@ describe('admin-console/content-source-index', () => {
       title: 'Source Essay',
       slug: 'source-essay',
       relativePath: 'src/content/essay/Space Name.md',
-      publicHref: '/archive/source-essay/',
+      publicHref: '/posts/source-essay/',
       isDraft: false,
       archive: false,
       dateLabel: '2026-05-01',

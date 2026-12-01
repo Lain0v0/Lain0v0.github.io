@@ -350,11 +350,18 @@ describe('theme-settings revision semantics', () => {
     expect(getThemeSettingsRevision(mutated)).not.toBe(getThemeSettingsRevision(resolved));
   });
 
-  it('resolves favicon slots to null defaults and emits the default three-link set', () => {
+  it('resolves favicon slots to null defaults and emits the default three-link set', async () => {
+    // 站点 site.json 已经配置了真实 favicon，这里用临时夹具显式写回三个 null 槽位。
+    const settingsDir = await createTempSettingsFixture();
+    const sitePath = path.join(settingsDir, 'site.json');
+    const siteJson = JSON.parse(await readFile(sitePath, 'utf8')) as Record<string, any>;
+    siteJson.favicon = { svg: null, png: null, appleTouchIcon: null };
+    await writeFile(sitePath, `${JSON.stringify(siteJson, null, 2)}\n`, 'utf8');
+
     const resolved = getThemeSettings();
 
     expect(resolved.settings.site.favicon).toEqual({ svg: null, png: null, appleTouchIcon: null });
-    // demo site.json 显式写了三个 null 槽位，来源应标记为 new（显式配置的默认态）。
+    // site.json 显式写了三个 null 槽位，来源应标记为 new（显式配置的默认态）。
     expect(resolved.sources.site.faviconPng).toBe('new');
     expect(getSiteFaviconLinks(resolved.settings.site.favicon)).toEqual([
       { rel: 'icon', type: 'image/svg+xml', sizes: 'any', href: 'favicon.svg' },

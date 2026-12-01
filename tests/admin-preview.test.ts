@@ -204,9 +204,22 @@ describe('admin preview api', () => {
     const { renderAdminMarkdownPreview } = await import('../src/lib/admin-console/preview');
     const { splitMarkdownFrontmatter } = await import('../src/lib/admin-console/frontmatter');
 
-    const markdownGuide = splitMarkdownFrontmatter(
-      await readFile('src/content/essay/markdown-guide.md', 'utf8')
-    ).bodyText;
+    // 站点已替换掉主题 demo 文章，这里用固定 fixture 覆盖 callout / 代码块 / 图片三种结构。
+    const markdownGuide = [
+      ':::note[提示]',
+      '这是 callout 内容。',
+      ':::',
+      '',
+      '```ts',
+      'const answer: number = 42;',
+      'console.log(answer);',
+      '```',
+      '',
+      '<figure class="figure">',
+      '  <img src="/images/archive/demo-archive-02.webp" alt="示例图" />',
+      '  <figcaption class="figure-caption">示例图</figcaption>',
+      '</figure>'
+    ].join('\n');
     const memo = splitMarkdownFrontmatter(
       await readFile('src/content/memo/index.md', 'utf8')
     ).bodyText;
@@ -308,7 +321,9 @@ describe('admin preview api', () => {
     expect(payload.result.html).not.toContain('about-site-info__eyebrow');
     expect(payload.result.html).not.toContain('src="/author/avatar.webp"');
     expect(payload.result.html).toContain('class="contact-list"');
-    expect(payload.result.html).toContain('href="https://github.com/cxro/astro-whono"');
+    expect(payload.result.html).toContain(
+      `href="${getThemeSettings().settings.site.socialLinks.github}"`
+    );
     expect(payload.result.html).toContain(`href="mailto:${getThemeSettings().settings.site.socialLinks.email}"`);
     expect(payload.result.html).not.toContain('data-about-contact-links');
     expect(payload.result.html).not.toContain('javascript:alert');
