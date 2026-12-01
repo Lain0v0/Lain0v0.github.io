@@ -6,7 +6,7 @@ import { closeSync, openSync, readFileSync, unlinkSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 
-const upstreamRef = process.argv[2] ?? 'upstream/main';
+const THEME_REF_CANDIDATES = ['theme/main', 'upstream/main'];
 let seq = 0;
 
 // 用临时文件接输出，避免管道 stdio（部分受限环境里 spawn + pipe 会 EPERM）。
@@ -24,9 +24,17 @@ const git = (args) => {
   }
 };
 
+const upstreamRef = process.argv[2] ?? THEME_REF_CANDIDATES.find((candidate) =>
+  git(['rev-parse', '--verify', '--quiet', candidate + '^{commit}'])
+);
+if (!upstreamRef) {
+  console.error('[theme:sync-report] 找不到主题引用，已尝试：' + THEME_REF_CANDIDATES.join('、'));
+  console.error('[theme:sync-report] 先 git fetch theme，或手动指定：npm run theme:sync-report -- theme/main');
+  process.exit(1);
+}
 const upstreamCommit = git(['rev-parse', '--verify', '--quiet', upstreamRef + '^{commit}']);
 if (!upstreamCommit) {
-  console.error('[theme:sync-report] 找不到 ' + upstreamRef + '，先执行：git fetch upstream');
+  console.error('[theme:sync-report] 找不到 ' + upstreamRef + '，先执行：git fetch theme');
   process.exit(1);
 }
 
