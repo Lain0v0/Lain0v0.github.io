@@ -1,16 +1,16 @@
 # 与上游主题的差异清单
 
 > 本文件由 `npm run theme:custom-report` 生成，**不要手改**。
-> 主题来源：`upstream/main`，合并基点：`e7615a7f`，生成时间：2026-12-01。
+> 主题来源：`theme/main`，合并基点：`e7615a7f`，生成时间：2026-12-01。
 
 ## 总览
 
 | 口径 | 数量 |
 |---|---|
-| 全部改动文件 | 238 |
+| 全部改动文件 | 254 |
 | 其中源码 | 57 |
-| 其中内容/资源/测试 | 177 |
-| 新增 | 164 |
+| 其中内容/资源/测试 | 179 |
+| 新增 | 180 |
 | 修改 | 60 |
 | 删除 | 13 |
 
@@ -21,7 +21,7 @@
 | 文件 | 状态 | 区域 |
 |---|---|---|
 | astro.config.mjs | M (+1/-1) | 数据与配置 |
-| package.json | M (+2/-1) | 数据与配置 |
+| package.json | M (+3/-1) | 数据与配置 |
 | site.config.mjs | M (+10/-20) | 数据与配置 |
 | src/components/admin/admin-content-edit-dev-state.ts | M (+2/-1) | 布局与组件 |
 | src/components/admin/admin-content-editor-registry.ts | M (+30/-4) | 布局与组件 |
@@ -78,13 +78,14 @@
 | src/styles/dancelist.css | A (+190/-0) | 样式 |
 | src/utils/site-runtime.ts | A (+14/-0) | 其他 |
 
-### 内容、资源与测试（177）
+### 内容、资源与测试（179）
 
 | 文件 | 状态 | 区域 |
 |---|---|---|
 | public/apple-touch-icon.png | M (+-/--) | 静态资源 |
+| public/author/avatar.png | A (+-/--) | 静态资源 |
 | public/author/avatar.webp | M (+-/--) | 静态资源 |
-| public/covers/anime-video.webp | A (+-/--) | 静态资源 |
+| public/CNAME | A (+1/-0) | 静态资源 |
 | public/covers/avatar-fit.webp | A (+-/--) | 静态资源 |
 | public/covers/dynamic-blog-setup.webp | A (+-/--) | 静态资源 |
 | public/covers/test.webp | A (+-/--) | 静态资源 |
@@ -117,6 +118,7 @@
 | public/favicon-32x32.png | M (+-/--) | 静态资源 |
 | public/favicon.ico | A (+-/--) | 静态资源 |
 | public/friends/chenglin.webp | A (+-/--) | 静态资源 |
+| public/images/memo/anime-video.webp | A (+-/--) | 静态资源 |
 | public/media/essay/avatar-fit/jiaozhun.gif | A (+-/--) | 静态资源 |
 | public/music/八奈見杏菜(CV- 遠野ひかる) - LOVE 2000.jpg | A (+-/--) | 静态资源 |
 | public/music/八奈見杏菜(CV- 遠野ひかる) - LOVE 2000.lrc | A (+96/-0) | 静态资源 |
@@ -235,7 +237,7 @@
 | src/content/essay/public-ip/index.md | A (+162/-0) | 内容 |
 | src/content/essay/public-ip/transmission登录.webp | A (+-/--) | 内容 |
 | src/content/essay/public-ip/WanIP.webp | A (+-/--) | 内容 |
-| src/content/essay/test/index.md | A (+49/-0) | 内容 |
+| src/content/essay/test/index.md | A (+239/-0) | 内容 |
 | src/content/essay/test/test.webp | A (+-/--) | 内容 |
 | src/content/essay/theme-console-guide.md | D (+0/-211) | 内容 |
 | src/content/essay/theme-console/theme-console-article.webp | D (+-/--) | 内容 |
@@ -246,11 +248,11 @@
 | src/content/essay/theme-console/theme-console-typography.webp | D (+-/--) | 内容 |
 | src/content/essay/wordpress-questions/缺少模组.webp | A (+-/--) | 内容 |
 | src/content/essay/wordpress-questions/index.md | A (+245/-0) | 内容 |
-| src/content/memo/index.md | M (+9/-60) | 内容 |
-| src/content/timeline/index.md | A (+29/-0) | 内容 |
+| src/content/memo/index.md | M (+10/-61) | 内容 |
+| src/content/timeline/index.md | A (+30/-0) | 内容 |
 | src/data/dancelist.json | A (+3682/-0) | 数据与配置 |
 | src/data/settings/home.json | M (+3/-3) | 数据与配置 |
-| src/data/settings/page.json | M (+9/-1) | 数据与配置 |
+| src/data/settings/page.json | M (+14/-6) | 数据与配置 |
 | src/data/settings/shell.json | M (+28/-14) | 数据与配置 |
 | src/data/settings/site.json | M (+22/-13) | 数据与配置 |
 | src/data/songs.json | A (+1/-0) | 数据与配置 |
@@ -263,6 +265,6 @@
 ## 按区域查看 diff
 
 ```powershell
-git diff upstream/main...HEAD -- src/pages
-git diff upstream/main...HEAD -- src/styles
+git diff theme/main...HEAD -- src/pages
+git diff theme/main...HEAD -- src/styles
 ```
