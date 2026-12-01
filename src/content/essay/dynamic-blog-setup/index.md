@@ -9,6 +9,7 @@ tags:
 slug: "dynamic-blog-setup"
 cover: "/covers/dynamic-blog-setup.webp"
 publishedAt: 2024-11-11T19:08:07+08:00
+badge: 攻略
 ---
 日常折腾时，受[初之音](https://www.himiku.com/)大佬的博客的启发，想着自己也可以搭建一个用来整合知识，这样就不用每过一段时间想更新或重新建立一遍曾经搭建好的东西的时候，再从头开始查找资料，甚至书签里保存的网页资料再也打不开。  
 

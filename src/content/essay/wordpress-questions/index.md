@@ -7,6 +7,7 @@ tags:
   - Blog
 slug: "wordpress-questions"
 publishedAt: 2024-11-15T14:47:51+08:00
+badge: 攻略
 ---
 ## 自带插件不能删除
 

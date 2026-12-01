@@ -9,6 +9,7 @@ tags:
 slug: "avatar-fit"
 cover: "/covers/avatar-fit.webp"
 publishedAt: 2024-12-31T18:06:42+08:00
+badge: 攻略
 ---
 <div class="video-wrapper">
 <iframe src="https://player.bilibili.com/player.html?bvid=BV1nDcEe1EM7&page=1&high_quality=1&as_wide=1&autoplay=0" title="Bilibili 视频" scrolling="no" frameborder="0" allowfullscreen="true"></iframe>

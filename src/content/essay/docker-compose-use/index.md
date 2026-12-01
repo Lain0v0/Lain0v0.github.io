@@ -7,6 +7,7 @@ tags:
   - Docker
 slug: "docker-compose-use"
 publishedAt: 2025-09-28T16:58:09+08:00
+badge: 攻略
 ---
 ## 前言
 

@@ -9,6 +9,7 @@ tags:
 slug: "anime-video"
 cover: "/covers/anime-video.webp"
 publishedAt: 2025-10-08T16:27:20+08:00
+badge: 攻略
 ---
 自从 2021 年买了 NAS，就一直想着可以收藏超级多的动漫，搭建成自己的动漫库，即便不能每一部都看完，但也能满足自己的收集癖好，算是实现童年的一个小小梦想。
 
