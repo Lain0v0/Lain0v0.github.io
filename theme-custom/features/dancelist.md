@@ -2,6 +2,8 @@
 
 **目的**：全宽浏览收藏的 460 支舞，卡片固定尺寸、可切 PYPY/WANNA 编号、显示数据「更新于」日期。上游主题没有这个页面。
 
+**数据维护**：用工作区根目录的 `dancelist-manager/`（独立 Node 工具，双击 `启动工具.cmd`）。不要手写 460 条 JSON；工具会做备份、校验和隐藏标记。
+
 ## 文件
 
 | 类型 | 文件 |
@@ -21,6 +23,8 @@
 - 页头：`@media (min-width: 901px)` 里的 `.dancelist-page .page-header`（窄屏交给 layout.css 左对齐）。
 - 编号切换：`dancelist-numbers.ts` 的 `MODE_KEY = 'orinnge.dancelist.mode'`。
 - 更新日期：`index.astro` 的 `getDataUpdatedDate('src/data/dancelist.json')` → `data-updated-date.ts`。
+- 隐藏过滤：`index.astro` 的 `type Dance` + `visibleDances = (dances as Dance[]).filter((d) => !d.hidden)`；计数和 `map` 都用 `visibleDances`。
+- `hidden` 只写 `true`、不写 `false`；隐藏卡片仍在 JSON 里，方便恢复。
 
 ## 合并主题时
 
