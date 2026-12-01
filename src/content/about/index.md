@@ -30,7 +30,7 @@
   
 ## 爱好
 
-- **折腾**：沉迷于 NAS 里搭建各种「感觉或许会有什么用的各种自动化」的服务：
+- **折腾**：沉迷于搭建各种「感觉或许会有什么用的」的服务：
   - 漫画：[LANraragi](https://github.com/Difegue/LANraragi)，[komga](https://github.com/gotson/komga)，一个放本子一个放正经漫画。
   - 动漫：[emby](https://emby.media/)，[jellyfin](https://github.com/jellyfin/jellyfin)，吃饭的时间看一集（然而现在都是点一集沙雕动画看）。
   - 用[RSSHub](https://github.com/DIYgod/RSSHub)替代了 B 站的推送，防止错过想看的内容了（之前用的[Tiny Tiny RSS](https://tt-rss.org/)，但是不能用内网订阅链接，放弃，后续用了一段时间[FreshRSS](https://github.com/FreshRSS/FreshRSS)），如今已经转到[MrRSS](https://github.com/DevXDojo/MrRSS)，相当好用。

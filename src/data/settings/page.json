@@ -1,18 +1,18 @@
 {
   "essay": {
-    "title": "随笔",
-    "subtitle": "随笔与杂记"
+    "title": "笔记",
+    "subtitle": "笔记与杂记"
   },
   "archive": {
     "title": "归档",
     "subtitle": null
   },
   "bits": {
-    "title": "絮语",
-    "subtitle": "生活不只是长篇",
+    "title": "吐槽",
+    "subtitle": "一些碎碎念",
     "defaultAuthor": {
       "name": "橙琳Rinn",
-      "avatar": "author/avatar.webp"
+      "avatar": "author/avatar.png"
     }
   },
   "memo": {
