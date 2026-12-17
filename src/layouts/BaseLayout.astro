@@ -3,6 +3,7 @@ import Sidebar from '../components/Sidebar.astro';
 import UiIcon from '../components/UiIcon.astro';
 import globalStylesHref from '../styles/global.css?url';
 import { hasSiteUrl, siteStartedAt } from '../../site.config.mjs';
+import musicData from '../data/music.json';
 import { createWithBase } from '../utils/format';
 import {
   ADMIN_DEFAULT_SIDEBAR_NAV_MODE_STORAGE_KEY,
@@ -84,40 +85,15 @@ const base = import.meta.env.BASE_URL ?? '/';
 const withBase = createWithBase(base);
 const faviconLinks = getSiteFaviconLinks(settings.site.favicon);
 // 原站音乐播放器曲目（APlayer + 本地文件）
-const musicTracks = [
-  {
-    name: 'spiral',
-    artist: 'LONGMAN',
-    url: '/music/LONGMAN - spiral.mp3',
-    cover: '/music/LONGMAN - spiral.jpg',
-    lrc: '/music/LONGMAN - spiral.lrc'
-  },
-  {
-    name: 'LOVE 2000',
-    artist: '八奈見杏菜',
-    url: '/music/八奈見杏菜(CV- 遠野ひかる) - LOVE 2000.mp3',
-    cover: '/music/八奈見杏菜(CV- 遠野ひかる) - LOVE 2000.jpg',
-    lrc: '/music/八奈見杏菜(CV- 遠野ひかる) - LOVE 2000.lrc'
-  },
-  {
-    name: 'skirt',
-    artist: 'aiko',
-    url: '/music/aiko - skirt.mp3',
-    cover: '/music/aiko - skirt.jpg',
-    lrc: '/music/aiko - skirt.lrc'
-  },
-  {
-    name: 'Anytime Anywhere',
-    artist: 'milet',
-    url: '/music/milet - Anytime Anywhere.mp3',
-    cover: '/music/milet - Anytime Anywhere.jpg',
-    lrc: '/music/milet - Anytime Anywhere.lrc'
-  }
-].map((track) => ({
-  ...track,
+// 曲目数据独立维护在 src/data/music.json，新增/修改可用 D:\Blog\music-manager。
+const musicLrcType = musicData.some((track) => Boolean(track.lrc)) ? 3 : 0;
+const musicTracks = musicData.map((track) => ({
+  name: track.name,
+  artist: track.artist,
   url: withBase(track.url),
-  cover: withBase(track.cover),
-  lrc: withBase(track.lrc)
+  ...(track.cover ? { cover: withBase(track.cover) } : {}),
+  // APlayer 1.10.1 在 lrcType: 3 时缺 lrc 会用 undefined 发起 XHR，缺歌词的曲目用空 LRC 兜底。
+  lrc: withBase(track.lrc || '/music/empty.lrc')
 }));
 const bodyClassNames = typeof bodyClass === 'string' ? bodyClass.split(/\s+/).filter(Boolean) : [];
 const resolvedBodyClass = [...bodyClassNames, wide ? 'wide-page' : null].filter(Boolean).join(' ') || undefined;
@@ -317,7 +293,7 @@ const adminUiPrefsScriptHref = isDevAdminPage
       <>
         <div id="site-music-player" class="site-music-player"></div>
         <script is:inline src="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js"></script>
-        <script is:inline define:vars={{ musicTracks }}>
+        <script is:inline define:vars={{ musicTracks, musicLrcType }}>
           (() => {
             const mount = document.getElementById('site-music-player');
             if (!mount || typeof window.APlayer === 'undefined') return;
@@ -334,7 +310,7 @@ const adminUiPrefsScriptHref = isDevAdminPage
               mutex: true,
               listFolded: true,
               listMaxHeight: '500px',
-              lrcType: 3,
+              lrcType: musicLrcType,
               audio: musicTracks
             });
           })();
