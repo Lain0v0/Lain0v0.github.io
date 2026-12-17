@@ -1,11 +1,11 @@
 ---
 {
   title: 梦幻西游合成旗点位,
-  description: 梦幻西游自用合成旗坐标，包括日常回家，山河画境，日常单人任务，无组队多开相关点位,
+  description: 梦幻西游自用合成旗坐标，包括日常回家，山河画境，日常单人任务，无组队多开相关点位。,
   date: 2025-12-10,
   publishedAt: 2025-12-10T13:55:00+08:00,
   updatedAt: 2026-08-23,
-  tags: [ "#Game" ],
+  tags: [ Game ],
   draft: false,
   archive: true,
   badge: 攻略
