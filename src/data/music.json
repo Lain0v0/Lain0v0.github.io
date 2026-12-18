@@ -2,28 +2,28 @@
   {
     "name": "spiral",
     "artist": "LONGMAN",
-    "url": "/music/LONGMAN - spiral.mp3",
+    "url": "/music/LONGMAN - spiral.opus",
     "cover": "/music/LONGMAN - spiral.jpg",
     "lrc": "/music/LONGMAN - spiral.lrc"
   },
   {
     "name": "LOVE 2000",
     "artist": "八奈見杏菜",
-    "url": "/music/八奈見杏菜(CV- 遠野ひかる) - LOVE 2000.mp3",
+    "url": "/music/八奈見杏菜(CV- 遠野ひかる) - LOVE 2000.opus",
     "cover": "/music/八奈見杏菜(CV- 遠野ひかる) - LOVE 2000.jpg",
     "lrc": "/music/八奈見杏菜(CV- 遠野ひかる) - LOVE 2000.lrc"
   },
   {
     "name": "skirt",
     "artist": "aiko",
-    "url": "/music/aiko - skirt.mp3",
+    "url": "/music/aiko - skirt.opus",
     "cover": "/music/aiko - skirt.jpg",
     "lrc": "/music/aiko - skirt.lrc"
   },
   {
     "name": "Anytime Anywhere",
     "artist": "milet",
-    "url": "/music/milet - Anytime Anywhere.mp3",
+    "url": "/music/milet - Anytime Anywhere.opus",
     "cover": "/music/milet - Anytime Anywhere.jpg",
     "lrc": "/music/milet - Anytime Anywhere.lrc"
   }
